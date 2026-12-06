@@ -56,3 +56,19 @@ test('no sideways scroll on a guide', async ({ page }) => {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
+
+test.describe('at 1280 px', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  for (const id of ['whatsapp-business-multiple-users', 'whatsapp-business-more-than-4-devices', 'whatsapp-app-vs-api-vs-shared-inbox']) {
+    test(`every table on ${id} shows all its columns without sideways scrolling`, async ({ page }, info) => {
+      test.skip(info.project.name === 'phone', 'a desktop width check');
+      await page.goto(`/guides/${id}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const boxes = await page.locator('[data-table-box]').evaluateAll((els) =>
+        els.map((el) => ({ scroll: el.scrollWidth, client: el.clientWidth })),
+      );
+      expect(boxes.length).toBeGreaterThan(0);
+      for (const b of boxes) expect(b.scroll).toBeLessThanOrEqual(b.client);
+    });
+  }
+});

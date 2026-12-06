@@ -126,6 +126,18 @@ const named = !isPlaceholder(founder);
     margin-block-start: var(--space-8);
     max-inline-size: var(--measure);
   }
+  /* From 980 px a comparison table may run wider than the reading measure, up to the full
+     content width of the page, so every column shows without sideways scrolling. On a phone it
+     keeps scrolling inside its own box. */
+  @media (min-width: 980px) {
+    .guide {
+      container-type: inline-size;
+    }
+    .guide .guide-body :global([data-table-box]) {
+      inline-size: 100cqi;
+      max-inline-size: 100cqi;
+    }
+  }
   .guide-sources {
     margin-block-start: var(--space-8);
   }

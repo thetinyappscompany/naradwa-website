@@ -2,7 +2,7 @@
 title: WhatsApp Business app vs API vs shared inbox
 question: 'WhatsApp Business app, the official API, or a shared inbox: which fits your team?'
 description: How the WhatsApp Business app, the official API and a shared inbox differ on people, customer groups and per-message charges, so you can pick one.
-answer: The WhatsApp Business app fits one person or a small team, on one phone and up to four linked devices. The official API fits software that sends messages for you, with per-message charges and without your customer groups; a shared inbox fits a team answering customers, groups included, on the number it already has.
+answer: The WhatsApp Business app fits one person or a small team, on one phone and up to four linked devices. The official API fits software that sends messages, with per-message charges, and as of December 2026 cannot be added into existing customer groups; a shared inbox fits a team answering customers, groups included, on its existing number.
 lastReviewed: 2026-12-06
 order: 3
 listed:
@@ -53,7 +53,7 @@ A shared inbox of this kind links your number the way WhatsApp Web is linked, us
 
 You keep your number, your chats and your groups, and WhatsApp charges no per-message fee on this route. The phone that owns the number must stay switched on and open WhatsApp from time to time.
 
-There is a rule to respect here too. WhatsApp says its products are not intended for automated messaging, and it may ban accounts that break its rules. A shared inbox is for conversations with customers. If what you need is software sending thousands of messages, the official API is the route made for that.
+There is a risk to weigh as well. A shared inbox linked the way WhatsApp Web is linked is an unofficial connection, not the official route. WhatsApp can restrict any number that sends automated messages, with any tool. Read [how NaradWa connects to WhatsApp](/how-naradwa-connects/) for the full picture before you choose this route.
 
 ## The three side by side
 
@@ -62,10 +62,10 @@ This table compares the three routes on people, groups, charges and the main cat
 | What matters | WhatsApp Business app | Official API | Shared inbox on a linked device |
 |---|---|---|---|
 | Who can reply at the same time | The phone and up to four linked devices | Each person with a login on the tool | Each person with a login |
-| Your existing customer groups | All of them | Not available; API groups are new, invite-only and up to 8 people | All of them |
+| Your existing customer groups | All of them | As of December 2026, the official API cannot be added into existing customer groups | All of them |
 | Charges from WhatsApp per message | None | Per delivered message, after 1,000 free service messages a month | None |
 | Who sees which chat | Every device sees every chat | Set in the tool | Set in the tool |
-| The main catch | Five screens at most | Fees, and no customer groups | The phone must stay on |
+| The main catch | Five screens at most | Fees, and as of December 2026 no existing customer groups | The phone must stay on |
 | Best for | One person or a small team | Software that sends messages for you | A team answering customers |
 
 ## Which fits your team
@@ -80,4 +80,4 @@ Two more guides go deeper: [how several people can use one WhatsApp Business num
 
 NaradWa is a shared inbox on your existing number. You link it by scanning a QR code, and your team works from their own laptop or phone. Every chat has one owner, and customer groups work too, including a group that several of your numbers are in.
 
-NaradWa is not the official WhatsApp Business API. It has no approved message templates, and it is not built for sending to thousands of people. Its own automatic messages are paced, limited per day and quiet at night. Read [how NaradWa connects to WhatsApp](/how-naradwa-connects/) for the full picture.
+NaradWa is not the official WhatsApp Business API. It has no approved message templates, and it is not built for sending to thousands of people. Its own automatic messages are paced, limited per day and quiet at night.

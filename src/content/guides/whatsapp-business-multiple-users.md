@@ -34,7 +34,7 @@ The WhatsApp Business app can link other devices, such as a laptop with WhatsApp
 
 So five screens can work the number together. Three things to know before you rely on it:
 
-- **Everyone sees every chat.** Each linked device shows the same list as the phone, so two people can answer the same customer, or each can think the other has it.
+- **Everyone sees every chat.** Each linked device shows the same chats as the phone, so two people can answer the same customer.
 - **The phone must stay in use.** WhatsApp logs linked devices out if the main phone stays unused for about two weeks.
 - **A sixth person has to wait.** Someone must give up their place first. If that is your problem, read [what to do when you need more than four linked devices](/guides/whatsapp-business-more-than-4-devices/).
 
@@ -50,7 +50,7 @@ Groups are the other catch. Meta lets one number run on both the Business app an
 
 A shared inbox of this kind links your number once, the way WhatsApp Web is linked, and then lets the whole team work it from their own logins. It takes one of the four linked-device places, so the device limit stops deciding how big your team can be.
 
-Your number, your chats and your groups stay as they are. The phone that owns the number must stay switched on and open WhatsApp from time to time, just as with WhatsApp Web. Some tools sold as shared inboxes use the official API instead, so ask any tool which route it uses.
+Your number, your chats and your groups stay as they are. The phone that owns the number must stay switched on and open WhatsApp from time to time, just as with WhatsApp Web. Ask any tool which route it uses.
 
 ## The four ways side by side
 

@@ -48,6 +48,11 @@ describe.each(paths)('%s', (path) => {
     expect(text.split(' ').length).toBeLessThanOrEqual(60);
   });
 
+  test('the answer is the element directly under the h1', () => {
+    const h1 = pageAt(path).root.querySelector('h1')!;
+    expect(h1.nextElementSibling?.hasAttribute('data-answer'), 'h1 + [data-answer]').toBe(true);
+  });
+
   test('the body has a table', () => {
     expect(pageAt(path).root.querySelector('[data-section="guide"] table')).not.toBeNull();
   });
@@ -77,4 +82,12 @@ describe.each(paths)('%s', (path) => {
   test('carries the read-depth marker', () => {
     expect(pageAt(path).root.querySelectorAll('[data-read-mark]')).toHaveLength(1);
   });
+});
+
+test('guide 3 keeps the date on its groups facts and claims no route "made for" anything', () => {
+  const g3 = pageAt('/guides/whatsapp-app-vs-api-vs-shared-inbox/');
+  const text = squash(g3.root.querySelector('[data-section="guide"]')!.text);
+  expect(text).toMatch(/as of December 2026/i);
+  expect(text).not.toContain('the route made for that');
+  expect(text).not.toContain('API groups are new');
 });

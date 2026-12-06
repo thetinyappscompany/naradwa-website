@@ -2,7 +2,7 @@
 title: More than 4 linked devices on WhatsApp Business
 question: What can you do when you need more than 4 linked devices on WhatsApp Business?
 description: WhatsApp Business allows one phone and up to four linked devices. The honest options when your team needs more, and the catch in each one.
-answer: WhatsApp's help pages allow one phone and up to four linked devices, and show up to 10 devices only for Meta Verified or Meta One subscribers, where it is offered. Past that, move to the official API with a software tool, or use a shared inbox that takes one linked-device place and gives each person a login.
+answer: WhatsApp's help pages allow one phone and up to four linked devices, and show up to 10 devices for Meta Verified or Meta One subscribers, where it is offered. Past that, move to the official API with a software tool, or use a shared inbox that takes one linked-device place and gives each person a login.
 lastReviewed: 2026-12-06
 order: 2
 sources:
@@ -26,19 +26,19 @@ The limit usually shows up on an ordinary morning. A new salesperson joins, open
 
 WhatsApp's help page for the Business app says: "You can use up to four linked devices and one phone at a time." A linked device is any laptop, computer or tablet that you link to the number from the phone, under Linked devices.
 
-One more rule from the same page: linked devices log out if the main phone stays unused for about two weeks. And a linked device shows the same chats as the phone, so anyone at one can read every customer's messages.
+One more rule from the same page: linked devices log out if the main phone stays unused for about two weeks. And a linked device shows the same chats as the phone.
 
 ## Option 1: take a place back
 
 On the phone, open WhatsApp, go to Linked devices and log out a device nobody uses any more. That frees a place for the new person.
 
-This costs nothing and takes a minute. It is also only a shuffle: the team still tops out at five screens, and someone is always waiting for a turn.
+This costs nothing. It is also only a shuffle: the team still tops out at five screens, and someone is always waiting for a turn.
 
 ## Option 2: a paid plan with more devices
 
 WhatsApp's multi-agent help page says the device limit depends on your plan, with "up to 10 devices" for Meta Verified or Meta One subscribers. The same page says this "may not be available to you yet", and it does not list countries.
 
-We found no current official price for India on WhatsApp's own pages, so we do not print one here. Check inside your Business app whether the plan is offered to you and what it costs. Even at ten devices, every device still sees every chat.
+We found no current official price for India on WhatsApp's own pages, so we do not print one here. Check inside your Business app whether the plan is offered to you and what it costs.
 
 ## Option 3: the official API with a tool on top
 
@@ -59,13 +59,13 @@ This table sets the four options against what a growing team needs.
 | What matters | Take a place back | Paid plan | Official API with a tool | Shared inbox on one linked device |
 |---|---|---|---|---|
 | Screens or people at once | Still the phone and four devices | Up to 10 devices, where offered | Each person with a login | Each person with a login |
-| Who sees which chat | Every device sees every chat | Every device sees every chat | Set in the tool | Set in the tool |
+| Who sees which chat | Every device sees every chat | Not described on WhatsApp's help page | Set in the tool | Set in the tool |
 | Your existing customer groups | All of them | All of them | Stay in the app only | All of them |
 | Charges from WhatsApp per message | None | None | Per delivered message, after 1,000 free service messages a month | None |
 | The catch | Someone always waits | May not be offered to you yet | The provider's fees, and groups | The phone must stay on |
 
 ## Where NaradWa fits
 
-NaradWa is a shared inbox of the fourth kind. You link each number once by scanning a QR code, and it takes one linked-device place on that phone. After that, your team works from their own laptop or phone, and NaradWa sets no limit of its own on how many people you add. Each chat has one owner, so a new salesperson can start the day she joins.
+NaradWa is a shared inbox of the fourth kind. You link each number once by scanning a QR code, and it takes one linked-device place on that phone. After that, your team works from their own laptop or phone, and NaradWa sets no limit of its own on how many people you add. Each chat has one owner, so a new salesperson can be given chats from her own login.
 
 NaradWa is not the official WhatsApp Business API and does not give you approved message templates. Read [how NaradWa connects to WhatsApp](/how-naradwa-connects/) to see what that means for your number. If you also want to know how several people share one number in the first place, start with [how several people can use one WhatsApp Business number](/guides/whatsapp-business-multiple-users/).
