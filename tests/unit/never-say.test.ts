@@ -56,8 +56,8 @@ test('AI is matched as a whole word, case-sensitively', () => {
 test('features that are not built stay banned, with their small allowances', () => {
   expect(rules('a chatbot', G6)).toEqual(['not-built']);
   expect(rules('webhooks', '/')).toEqual(['not-built']);
-  expect(rules('an export', '/')).toEqual(['not-built']);
-  expect(rules('exports', '/privacy/')).toEqual(['not-built']);
+  expect(rules('an export to Excel', '/')).toEqual(['not-built']);
+  expect(rules('export your chats', '/privacy/')).toEqual(['not-built']);
   expect(rules('reports', '/')).toEqual(['not-built']);
   expect(findBanned('reports', G6)).toEqual([]);
   expect(rules('analytics', G6)).toEqual(['not-built']);
@@ -147,5 +147,24 @@ test('the exact footer lines and button labels never trigger a rule, on any path
   for (const p of ['/', '/product/', '/pricing/', '/integrations/', '/terms/', '/privacy/', '/404/', G6, '/for/dispatch/']) {
     for (const l of lines) expect(findBanned(l, p)).toEqual([]);
     expect(findBanned(lines.join('\n'), p)).toEqual([]);
+  }
+});
+
+test('"no ban" is a whole phrase, not the start of "bank" or "banner"', () => {
+  for (const t of ['no bank', 'no banner', 'no bandwidth']) expect(findBanned(t, '/')).toEqual([]);
+  for (const t of ['no ban', 'no-ban', 'No Ban']) expect(rules(t, '/')).toEqual(['safe-claims']);
+});
+test('rival names match whole words only', () => {
+  for (const t of ['Swati', 'Kotwati']) expect(findBanned(`ask ${t} today`, '/')).toEqual([]);
+  for (const t of ['Wati', 'WATI', 'Periskope', 'TimelinesAI', 'Timelines AI', 'respond.io']) {
+    expect(rules(`ask ${t} today`, '/')).toContain('rivals');
+  }
+});
+test('export the feature is banned, export the trade word is not', () => {
+  for (const t of ['export shipments', 'import-export firm', 'exports to Dubai every month', 'an export house']) {
+    expect(findBanned(t, '/')).toEqual([]);
+  }
+  for (const t of ['export your chats', 'Export data', 'exporting the conversations', 'export to Excel']) {
+    expect(rules(t, '/')).toEqual(['not-built']);
   }
 });

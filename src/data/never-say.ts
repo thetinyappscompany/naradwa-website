@@ -46,7 +46,7 @@ export const neverSay: Rule[] = [
   { name: 'verified', patterns: [{ re: /\bverified\b/i, allow: [G2] }] },
   {
     name: 'safe-claims',
-    patterns: [{ re: /no ban|ban[- ]proof|anti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
+    patterns: [{ re: /\bno[- ]ban\b|ban[- ]proof|anti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
   },
   { name: 'bulk', patterns: [{ re: /\bbulk\b/i, allow: ['/', HC, '/for/*', G6] }] },
   { name: 'blast', patterns: [{ re: /\bblast|mass messag/i }] },
@@ -58,7 +58,8 @@ export const neverSay: Rule[] = [
       { re: /\breports?\b/i, allow: [G6] },
       { re: /\banalytics\b/i, allow: ['/privacy/'] },
       { re: /\bwebhooks?\b/i },
-      { re: /\bexports?\b/i },
+      { re: /\bexport(s|ed|ing)?\s+(your |the |all |of )?(chats?|data|contacts?|messages?|conversations?|history)\b/i },
+      { re: /\bexport to\b/i },
     ],
   },
   {
@@ -69,7 +70,7 @@ export const neverSay: Rule[] = [
     name: 'rivals',
     patterns: [
       {
-        re: /periskope|cooby|timelines\s?ai|wati\b|interakt|aisensy|doubletick|gallabox|zoko|delightchat|respond\.io|trengo|callbell|sleekflow|wassenger|eazybe|rocketsend|waapi|whapi/i,
+        re: /\b(periskope|cooby|timelines\s?ai|wati|interakt|aisensy|doubletick|gallabox|zoko|delightchat|respond\.io|trengo|callbell|sleekflow|wassenger|eazybe|rocketsend|waapi|whapi)\b/i,
       },
     ],
   },
