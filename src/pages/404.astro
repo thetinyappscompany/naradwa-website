@@ -1,0 +1,34 @@
+---
+// The page a visitor sees at a wrong address. Kept out of search and out of the site map.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="Page not found"
+  description="This page is not here. Go back to the NaradWa home page, or chat with us on WhatsApp or book a demo."
+  path="/404/"
+  page="Not found"
+  ogImage="/og/home.png"
+  noindex
+>
+  <Section id="not-found" narrow>
+    <h1>This page is not here</h1>
+    <p class="lede">The link may be old, or the address may have a typing mistake.</p>
+    <div class="actions"><CtaPair page="Not found" place="not-found" /></div>
+    <p class="home"><a href="/">Go to the home page</a></p>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+  .home {
+    margin-block-start: var(--space-5);
+  }
+</style>

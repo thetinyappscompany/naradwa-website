@@ -1,0 +1,28 @@
+---
+// Stub: Task 17 replaces this page with the real Guides page.
+import Base from '../../components/layout/Base.astro';
+import CtaPair from '../../components/ui/CtaPair.astro';
+import Section from '../../components/ui/Section.astro';
+---
+
+<Base
+  title="Guides for teams that use WhatsApp"
+  description="Plain guides for teams that talk to customers on WhatsApp. The first guides are being written and will be listed here."
+  path="/guides/"
+  page="Guides"
+>
+  <Section id="stub" narrow>
+    <h1>Guides for <em>WhatsApp teams</em></h1>
+    <p class="lede">This page will list our guides as they are written.</p>
+    <div class="actions"><CtaPair page="Guides" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

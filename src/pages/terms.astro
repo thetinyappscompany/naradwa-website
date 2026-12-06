@@ -1,0 +1,28 @@
+---
+// Stub: Task 16 replaces this page with the real Terms page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="Terms of use"
+  description="The terms for using this website and NaradWa. The full terms are being written."
+  path="/terms/"
+  page="Terms"
+>
+  <Section id="stub" narrow>
+    <h1>Terms of <em>use</em></h1>
+    <p class="lede">This page will hold our terms.</p>
+    <div class="actions"><CtaPair page="Terms" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

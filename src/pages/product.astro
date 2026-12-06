@@ -1,0 +1,28 @@
+---
+// Stub: Task 13 replaces this page with the real Product page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="Product: the shared WhatsApp inbox"
+  description="See how NaradWa gives your team one shared WhatsApp inbox for customer chats. The full product page is being written."
+  path="/product/"
+  page="Product"
+>
+  <Section id="stub" narrow>
+    <h1>Shared WhatsApp inbox, <em>made for teams</em></h1>
+    <p class="lede">This page will show what your team can do inside NaradWa.</p>
+    <div class="actions"><CtaPair page="Product" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

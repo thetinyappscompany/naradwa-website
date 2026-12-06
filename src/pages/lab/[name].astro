@@ -1,0 +1,30 @@
+---
+// The lab: each mock-up component alone on a page, for its browser tests. Built only when NW_LAB=1;
+// a release build makes no lab page at all.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../components/layout/Base.astro';
+import { labName } from '../../lib/lab';
+
+export const getStaticPaths = (() => {
+  if (process.env.NW_LAB !== '1') return [];
+  const mocks = import.meta.glob('../../components/mock/*.astro', { eager: true }) as Record<string, { default: any }>;
+  return Object.entries(mocks).map(([file, mod]) => ({
+    params: { name: labName(file) },
+    props: { Mock: mod.default, name: labName(file) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { Mock, name } = Astro.props;
+---
+
+<Base
+  title={`Lab: ${name}`}
+  description={`A test page that shows the ${name} mock-up on its own. It is not part of the public site.`}
+  path={`/lab/${name}/`}
+  page={`Lab ${name}`}
+  noindex
+>
+  <div data-lab>
+    <Mock />
+  </div>
+</Base>

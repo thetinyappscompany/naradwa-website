@@ -1,0 +1,28 @@
+---
+// Stub: Task 15 replaces this page with the real About page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="About NaradWa and The Tiny Apps Company"
+  description="Who is behind NaradWa, and where the name comes from. The full page is being written."
+  path="/about/"
+  page="About"
+>
+  <Section id="stub" narrow>
+    <h1>About <em>NaradWa</em></h1>
+    <p class="lede">This page will tell you who makes NaradWa and where the name comes from.</p>
+    <div class="actions"><CtaPair page="About" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

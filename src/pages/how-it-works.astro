@@ -1,0 +1,28 @@
+---
+// Stub: Task 14 replaces this page with the real How it works page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="How it works: from first chat to resolved"
+  description="See how a customer chat moves through NaradWa, from the first message to resolved. The full walk-through is being written."
+  path="/how-it-works/"
+  page="How it works"
+>
+  <Section id="stub" narrow>
+    <h1>How a chat moves <em>through NaradWa</em></h1>
+    <p class="lede">This page will walk through one customer chat from start to finish.</p>
+    <div class="actions"><CtaPair page="How it works" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

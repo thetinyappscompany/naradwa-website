@@ -1,0 +1,28 @@
+---
+// Stub: Task 15 replaces this page with the real Pricing page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="Pricing: talk to us"
+  description="There is no price list yet. Talk to us and we will tell you what NaradWa costs for your team."
+  path="/pricing/"
+  page="Pricing"
+>
+  <Section id="stub" narrow>
+    <h1>Pricing, <em>in plain words</em></h1>
+    <p class="lede">There is no price list yet, so please talk to us.</p>
+    <div class="actions"><CtaPair page="Pricing" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

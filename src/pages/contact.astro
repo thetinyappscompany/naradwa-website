@@ -1,0 +1,29 @@
+---
+// Stub: Task 14 replaces this page with the real Contact page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="Contact us"
+  description="Chat with us on WhatsApp or book a demo of NaradWa. The full contact page is being written."
+  path="/contact/"
+  page="Contact"
+>
+  <Section id="stub" narrow>
+    <h1>Talk to <em>us</em></h1>
+    <p class="lede">This page will have our contact details and the demo request form.</p>
+    <p id="demo" class="demo">Ask for a demo with the buttons below.</p>
+    <div class="actions"><CtaPair page="Contact" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>

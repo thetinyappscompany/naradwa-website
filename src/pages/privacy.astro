@@ -1,0 +1,28 @@
+---
+// Stub: Task 16 replaces this page with the real Privacy page.
+import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
+---
+
+<Base
+  title="Privacy notice"
+  description="How NaradWa treats the information you share with us. The full privacy notice is being written."
+  path="/privacy/"
+  page="Privacy"
+>
+  <Section id="stub" narrow>
+    <h1>Privacy <em>notice</em></h1>
+    <p class="lede">This page will hold our privacy notice.</p>
+    <div class="actions"><CtaPair page="Privacy" place="stub" /></div>
+  </Section>
+</Base>
+
+<style>
+  .lede {
+    margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+</style>
