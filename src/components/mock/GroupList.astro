@@ -1,0 +1,291 @@
+---
+// Customer groups in NaradWa. One group has two of our numbers in it (Sales and Support): it is one
+// chat, its chip shows the number you reply as and "+1" for the other, and the reply box's "Reply as"
+// chooser picks which number sends (product chapter 06, shared groups). The chooser is a picture of
+// the chooser, not a working control. Static: no script.
+import Icon from '../ui/Icon.astro';
+
+interface Group {
+  name: string;
+  last: string;
+  time: string;
+  number: 'Sales' | 'Support';
+  more?: number;
+  unread?: number;
+}
+
+const groups: Group[] = [
+  { name: 'Sharma Traders', last: 'Ramesh: Rate for 12 mm TMT?', time: '10:48', number: 'Sales', unread: 2 },
+  { name: 'Mehta Residence', last: 'Priya: Installation kab hoga?', time: '10:41', number: 'Sales', more: 1 },
+  { name: 'Kumar Electricals', last: 'Anil: Technician reached, thank you', time: '09:15', number: 'Support' },
+];
+---
+
+<div class="groups" data-mock="group-list">
+  <p class="sr-only">
+    Picture: three customer groups in NaradWa, each tagged with the number it is on. Mehta Residence has two of
+    your numbers in it, Sales and Support, and shows as one chat. In its reply box, "Reply as" lists both numbers,
+    with Sales chosen.
+  </p>
+  <div class="panel" aria-hidden="true">
+    <ul class="list">
+      {
+        groups.map((g) => (
+          <li class:list={['group', { on: g.more }]} data-group data-shared={g.more ? '' : undefined}>
+            <span class="av">
+              <Icon name="users-three" size={18} />
+            </span>
+            <b class="name">{g.name}</b>
+            <span class="last">{g.last}</span>
+            <span class="time">{g.time}</span>
+            <span class="tags">
+              <span class:list={['chip', `chip-${g.number.toLowerCase()}`]}>
+                <i />
+                {g.number}
+              </span>
+              {g.more && <span class="more">+{g.more}</span>}
+              {g.unread && <span class="unread">{g.unread}</span>}
+            </span>
+            {g.more && (
+              <div class="reply">
+                <div class="menu">
+                  <span class="menu-head">Reply as</span>
+                  <span class="opt picked">
+                    <span class="chip chip-sales">
+                      <i />
+                      Sales
+                    </span>
+                    <small>you reply as this</small>
+                    <Icon name="check" size={16} />
+                  </span>
+                  <span class="opt">
+                    <span class="chip chip-support">
+                      <i />
+                      Support
+                    </span>
+                  </span>
+                  <span class="menu-foot">Your choice is remembered for this group.</span>
+                </div>
+                <div class="box">
+                  <span class="typing">Type a message</span>
+                  <span class="chip chip-sales">
+                    <i />
+                    Sales
+                    <Icon name="caret-up" size={12} />
+                  </span>
+                  <span class="send">
+                    <Icon name="paper-plane-right" size={16} />
+                  </span>
+                </div>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .groups {
+    inline-size: 100%;
+    max-inline-size: 40rem; /* past this a row is mostly empty space */
+  }
+  .panel {
+    padding: var(--space-2);
+    border-radius: calc(var(--radius-card) - var(--space-2));
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .group {
+    max-inline-size: none; /* base.css caps a list item at the reading measure */
+    display: grid;
+    grid-template-columns: calc(var(--space-6) + var(--space-2)) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'av name time'
+      'av last tags';
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+    align-items: center;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+  /* The open chat: a forest edge, as in the inbox list. */
+  .group.on {
+    box-shadow:
+      inset 3px 0 0 var(--forest),
+      var(--shadow-sm);
+  }
+  .av {
+    grid-area: av;
+    inline-size: calc(var(--space-6) + var(--space-2));
+    block-size: calc(var(--space-6) + var(--space-2));
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bone);
+    color: var(--forest);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .name {
+    grid-area: name;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .last {
+    grid-area: last;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .time {
+    grid-area: time;
+    justify-self: end;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .tags {
+    grid-area: tags;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    block-size: var(--space-5);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--bone);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  /* Each number keeps one colour: a dot, never the text. */
+  .chip i {
+    inline-size: var(--space-2);
+    block-size: var(--space-2);
+    border-radius: 50%;
+  }
+  .chip-sales i {
+    background: var(--saf);
+  }
+  .chip-support i {
+    background: var(--forest);
+  }
+  .more {
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .unread {
+    min-inline-size: var(--space-5);
+    block-size: var(--space-5);
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-pill);
+    display: grid;
+    place-items: center;
+    background: var(--forest);
+    color: var(--on-forest);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The open shared group's reply box, with the Reply as menu open above it. */
+  .reply {
+    grid-column: 1 / -1;
+    margin-block-start: var(--space-2);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .menu {
+    justify-self: end;
+    inline-size: min(100%, 16rem);
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+  }
+  .menu-head,
+  .menu-foot {
+    padding: var(--space-1) var(--space-2);
+    color: var(--muted);
+  }
+  .menu-head {
+    font-weight: 600;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: calc(var(--radius) - var(--space-1));
+    color: var(--ink);
+  }
+  .opt .chip {
+    background: none;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+  .opt small {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .opt :global(.icon) {
+    margin-inline-start: auto;
+    color: var(--forest);
+  }
+  .picked {
+    background: var(--tint);
+  }
+  .box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    block-size: var(--space-7);
+    padding-inline: var(--space-3) var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--bone);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .typing {
+    flex: 1;
+    min-inline-size: 0;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .box .chip {
+    background: var(--paper);
+  }
+  .send {
+    flex: none;
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+</style>

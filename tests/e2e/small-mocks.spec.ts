@@ -1,0 +1,183 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+// The six supporting mock-ups, each on its own lab page (Task 10).
+
+const seconds = (t: string) => {
+  const [m, s] = t.trim().split(':').map(Number);
+  return m * 60 + s;
+};
+
+const boardRows = (page: Page) =>
+  page.locator('[data-mock="waiting-board"] [data-row]').evaluateAll((rows) =>
+    rows.map((row) => ({
+      clock: row.querySelector('[data-clock]')?.textContent ?? '',
+      late: row.hasAttribute('data-late'),
+      alert: row.querySelector('[data-alert]')?.textContent?.trim() ?? '',
+    })),
+  );
+
+test('waiting board never shows two rows past 5:00', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/lab/waiting-board/');
+  await page.locator('[data-mock="waiting-board"]').scrollIntoViewIfNeeded();
+  let sawLate = false;
+  let sawCalm = false;
+  for (let i = 0; i < 50; i++) {
+    const rows = await boardRows(page);
+    expect(rows).toHaveLength(3);
+    const past = rows.filter((r) => seconds(r.clock) >= 300);
+    expect(past.length, `sample ${i}: ${rows.map((r) => r.clock).join(' ')}`).toBeLessThanOrEqual(1);
+    for (const r of past) {
+      expect(r.late, `the row at ${r.clock} is marked late`).toBe(true);
+      expect(r.alert).toBe('Ananya alerted');
+    }
+    for (const r of rows.filter((r) => seconds(r.clock) < 300)) expect(r.late, `the row at ${r.clock} is not late`).toBe(false);
+    if (past.length) sawLate = true;
+    else sawCalm = true;
+    await page.waitForTimeout(1000);
+  }
+  // It plays: a row crossed 5:00 during the run, and the board started again.
+  expect(sawLate).toBe(true);
+  expect(sawCalm).toBe(true);
+});
+
+test('waiting board stops its clocks while it is off screen', async ({ page }) => {
+  await page.goto('/lab/waiting-board/');
+  await page.locator('[data-mock="waiting-board"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    document.body.style.paddingBlockEnd = '300vh';
+    scrollTo(0, document.documentElement.scrollHeight);
+  });
+  await page.waitForTimeout(500);
+  const before = (await boardRows(page)).map((r) => r.clock).join(' ');
+  await page.waitForTimeout(2500);
+  const after = (await boardRows(page)).map((r) => r.clock).join(' ');
+  expect(after).toBe(before);
+});
+
+test.describe('scripts off', () => {
+  test.use({ javaScriptEnabled: false });
+  test('lit lines are readable with scripts off', async ({ page }) => {
+    await page.goto('/lab/lit-lines/');
+    const words = page.locator('[data-mock="lit-lines"] [data-word]');
+    expect(await words.count()).toBeGreaterThan(20);
+    const opacities = await words.evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+    expect(opacities.every((o) => o === '1')).toBe(true);
+    const asides = await page.locator('[data-mock="lit-lines"] aside').evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+    expect(asides).toEqual(['1', '1', '1']);
+  });
+});
+
+test('lit lines: each sentence is one sentence to a screen reader, and lights up once it is on screen', async ({ page }) => {
+  await page.goto('/lab/lit-lines/');
+  const mock = page.locator('[data-mock="lit-lines"]');
+  // The accessibility tree holds each sentence whole, once; the lit word-by-word copy is not in it.
+  const tree = await mock.ariaSnapshot();
+  for (const sentence of [
+    'When a salesperson leaves, the chats stay with the company.',
+    'When a customer waits, you see it before they complain.',
+    'When three people open a chat, one of them replies.',
+  ]) {
+    expect(tree.split(sentence).length - 1, sentence).toBe(1);
+  }
+  expect(tree).toContain("Every conversation lives in your company's own NaradWa, not on someone's handset.");
+  const last = mock.locator('[data-line]').last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toHaveAttribute('data-lit', '');
+  await expect(last.locator('[data-word]').last()).toHaveCSS('opacity', '1');
+});
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('record flow shows all three cards with reduced motion', async ({ page }) => {
+    await page.goto('/lab/record-flow/');
+    const cards = page.locator('[data-mock="record-flow"] [data-card]');
+    await expect(cards).toHaveCount(3);
+    for (const [i, text] of ['Message', 'Opened in Helpdesk', 'Customer record'].entries()) {
+      const card = cards.nth(i);
+      await expect(card).toContainText(text);
+      await expect(card).toBeVisible();
+      await expect(card).toHaveCSS('opacity', '1');
+      await expect(card).toHaveCSS('transform', 'none');
+    }
+  });
+
+  test('lit lines are at full strength with reduced motion', async ({ page }) => {
+    await page.goto('/lab/lit-lines/');
+    const opacities = await page
+      .locator('[data-mock="lit-lines"] [data-word]')
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+    expect(opacities.length).toBeGreaterThan(20);
+    expect(opacities.every((o) => o === '1')).toBe(true);
+  });
+
+  test('the board and the presence card hold their finished picture', async ({ page }) => {
+    await page.goto('/lab/waiting-board/');
+    const first = await boardRows(page);
+    expect(first.filter((r) => r.late)).toHaveLength(1);
+    await page.waitForTimeout(1500);
+    expect(await boardRows(page)).toEqual(first);
+
+    await page.goto('/lab/presence-card/');
+    const card = page.locator('[data-mock="presence-card"]');
+    await expect(card.locator('[data-note]')).toHaveCSS('opacity', '1');
+    await expect(card.locator('[data-note]')).toContainText('can we give him 30 days credit?');
+  });
+});
+
+test('presence card moves from viewing to writing a note to the note', async ({ page }) => {
+  await page.goto('/lab/presence-card/');
+  const card = page.locator('[data-mock="presence-card"]');
+  await card.scrollIntoViewIfNeeded();
+  const status = card.locator('[data-status]');
+  await expect(status).toHaveText('Rohit is viewing');
+  await expect(status).toHaveText('Rohit is writing a note', { timeout: 5000 });
+  await expect(card.locator('[data-note]')).toHaveCSS('opacity', '1', { timeout: 6000 });
+});
+
+test('every mock-up gives a text equivalent and hides its picture from screen readers', async ({ page }) => {
+  for (const name of ['waiting-board', 'presence-card', 'record-flow', 'group-list', 'phone-frame']) {
+    await page.goto(`/lab/${name}/`);
+    const mock = page.locator(`[data-mock="${name}"]`);
+    await expect(mock).toHaveCount(1);
+    await expect(mock.locator('[aria-hidden="true"]').first()).toBeAttached();
+    const text = (await mock.locator('.sr-only').first().textContent())?.trim() ?? '';
+    expect(text.length, `${name} text equivalent`).toBeGreaterThan(20);
+  }
+});
+
+test('the group list shows three groups, one shared by two numbers with a Reply as chooser', async ({ page }) => {
+  await page.goto('/lab/group-list/');
+  const mock = page.locator('[data-mock="group-list"]');
+  await expect(mock.locator('[data-group]')).toHaveCount(3);
+  await expect(mock.locator('[data-group][data-shared]')).toHaveCount(1);
+  await expect(mock.locator('[data-shared]')).toContainText('Reply as');
+  // A picture of the chooser, not a control: nothing in it takes focus.
+  expect(await mock.locator('button, a, input, select, [tabindex]').count()).toBe(0);
+});
+
+test('no mock-up pushes the page sideways', async ({ page }) => {
+  for (const name of ['waiting-board', 'presence-card', 'record-flow', 'group-list', 'phone-frame', 'lit-lines']) {
+    await page.goto(`/lab/${name}/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name).toBe(true);
+  }
+});
+
+for (const name of ['waiting-board', 'presence-card', 'record-flow', 'group-list', 'phone-frame', 'lit-lines']) {
+  test(`axe finds no serious or critical issue on /lab/${name}/`, async ({ page }) => {
+    await page.goto(`/lab/${name}/`);
+    await page.evaluate(() => document.fonts.ready);
+    // Check the finished picture: bring every part on screen once (so lines light and cards arrive),
+    // then let the fades end. A word or card mid-fade is a moment of motion, not the page's text.
+    for (const part of await page.locator('[data-mock] :is([data-line], [data-card], [data-row], [data-group])').all()) {
+      await part.scrollIntoViewIfNeeded();
+    }
+    await page.waitForTimeout(2000);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  });
+}

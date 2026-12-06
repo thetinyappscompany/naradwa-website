@@ -1,0 +1,229 @@
+---
+// Three chats waiting for a reply, each with a running clock. The third crosses the 5:00 limit and
+// shows "Ananya alerted"; the board starts again before a second row could cross (sample A, #board).
+// Server-rendered in its finished state (the third row already past 5:00); src/scripts/waiting-board.ts
+// rewinds it and lets the clocks run only when motion is allowed and the board is on screen.
+import Icon from '../ui/Icon.astro';
+
+interface Row {
+  initials: string;
+  name: string;
+  number: string;
+  owner?: string;
+  alert?: string;
+  /** Seconds waited when the clocks start. */
+  start: number;
+  tone: 'saf' | 'forest' | 'plain';
+}
+
+const LIMIT = 300; // 5:00
+const AHEAD = 11; // the finished picture is 11 seconds into the run: the third row has just crossed
+
+const rows: Row[] = [
+  { initials: 'KR', name: 'Kavya Reddy', number: 'Support number', owner: 'Rohit', start: 18, tone: 'saf' },
+  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales number', owner: 'Ananya', start: 161, tone: 'forest' },
+  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales number', alert: 'Ananya alerted', start: 293, tone: 'plain' },
+];
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+---
+
+<div class="board" data-mock="waiting-board" data-limit={LIMIT}>
+  <p class="sr-only">
+    Picture: three customer chats waiting for a reply, each with a clock that counts how long the customer has
+    waited. Greenleaf Agro has waited past the five-minute limit, so Ananya is alerted.
+  </p>
+  <ol class="rows" aria-hidden="true">
+    {
+      rows.map((r) => (
+        <li
+          class="row"
+          data-row
+          data-start={r.start}
+          data-alerts={r.alert ? '' : undefined}
+          data-late={r.start + AHEAD >= LIMIT ? '' : undefined}
+        >
+          <span class:list={['av', `av-${r.tone}`]}>{r.initials}</span>
+          <b class="name">{r.name}</b>
+          <span class="number">{r.number}</span>
+          {r.owner && (
+            <span class="own">
+              <span class="mini">{r.owner[0]}</span>
+              {r.owner}
+            </span>
+          )}
+          {r.alert && (
+            <span class="alert" data-alert>
+              <Icon name="bell-ringing" size={14} />
+              {r.alert}
+            </span>
+          )}
+          <span class="clock" data-clock>
+            {clock(r.start + AHEAD)}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  import '../../scripts/waiting-board';
+</script>
+
+<style>
+  .board {
+    container-type: inline-size;
+    inline-size: 100%;
+  }
+  .rows {
+    list-style: none;
+    padding: var(--space-2);
+    display: grid;
+    gap: var(--space-2);
+    border-radius: calc(var(--radius-card) - var(--space-2));
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+
+  /* A narrow card (the usual case, one of three side by side): the owner drops out and the alert
+     takes the place of the number line. Every row keeps the same height, so nothing shifts. */
+  .row {
+    max-inline-size: none; /* base.css caps a list item at the reading measure */
+    display: grid;
+    grid-template-columns: var(--space-6) minmax(0, 1fr) auto;
+    grid-template-rows: auto var(--space-5);
+    grid-template-areas:
+      'av name clock'
+      'av sub clock';
+    column-gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+  .av {
+    grid-area: av;
+    inline-size: var(--space-6);
+    block-size: var(--space-6);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .av-saf {
+    background: var(--saf-soft);
+    color: var(--ink);
+  }
+  .av-forest {
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+  .av-plain {
+    background: var(--bone);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .name {
+    grid-area: name;
+    align-self: end;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .number {
+    grid-area: sub;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .own {
+    display: none;
+  }
+  .alert {
+    grid-area: sub;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    block-size: var(--space-5);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--saf-soft);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(var(--space-2));
+  }
+  .row[data-late] .alert {
+    opacity: 1;
+    transform: none;
+  }
+  .row[data-late] .number {
+    opacity: 0;
+  }
+  .clock {
+    grid-area: clock;
+    min-inline-size: 3.2em;
+    text-align: end;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  /* A wide board: the sample's one-line rows, with the owner (or the alert) in its own column. */
+  @container (min-width: 30rem) {
+    .row {
+      grid-template-columns: var(--space-6) minmax(0, 1fr) auto 3.2em;
+      grid-template-areas:
+        'av name tag clock'
+        'av sub tag clock';
+    }
+    .own {
+      grid-area: tag;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .alert {
+      grid-area: tag;
+    }
+    .row[data-late] .number {
+      opacity: 1;
+    }
+  }
+  .mini {
+    inline-size: var(--space-5);
+    block-size: var(--space-5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bone);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .alert {
+      transition:
+        opacity var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+    }
+    .number {
+      transition: opacity var(--dur) var(--ease);
+    }
+  }
+</style>
