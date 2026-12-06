@@ -1,0 +1,14 @@
+# Claims: About (`/about/`)
+
+Written to product version 0.10.3. Nothing is said about the founder, the team, the company's age, size or city. The founder's note prints only once `site.founder.note` is set by the founder.
+
+| Claim | Chapter |
+|---|---|
+| In many firms one office phone holds every customer chat, and nobody knows who replied; NaradWa was built for that. | 01-product-overview, "The problems it solves" (first two rows); 18-marketing-and-sales-messages, "Small and mid-size businesses" (their words) |
+| Our own company runs on NaradWa every day. | 01-product-overview, "Who it is for" (Our own team: first user, daily internal use); controller's wave-2 note for Task 15 |
+| NaradWa is made by The Tiny Apps Company. | Footer line set by the founder (constraints.md) |
+| A new install sends nothing automatic at night; every automatic message is paced and limited; an admin loosens what they need. | 01-product-overview, "Design principles" 1 |
+| Only a person's reply ends a customer's wait; auto-replies and alerts never count. | 01-product-overview, "Design principles" 2 |
+| Screens show a fact once; the first screen shows the essentials and the rest opens on demand. | 01-product-overview, "Design principles" 5 |
+| The linking screen says what kind of connection it is and what can get a number restricted. | 01-product-overview, "Design principles" 8 |
+| Narad Muni is the messenger who carries news between worlds; NaradWa carries the customer's message to the right person and the answer back. | 01-product-overview, "What NaradWa is" (The name). What "Wa" stands for is not said. |

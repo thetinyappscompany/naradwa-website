@@ -1,28 +1,142 @@
 ---
-// Stub: Task 15 replaces this page with the real About page.
+// About: why NaradWa exists, who makes it, and where the name comes from. Claims: docs/claims/about.md.
+// Nothing here is invented about the founder, the team or the company. The founder's own note
+// prints only once site.founder.note is set; until then the story reads complete without it.
+// The name story speaks of Narad the messenger only, never of what "Wa" stands for.
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import Card from '../components/ui/Card.astro';
+import Closing from '../components/ui/Closing.astro';
+import Grid from '../components/ui/Grid.astro';
+import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import { isPlaceholder, shown } from '../lib/placeholders';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { site } from '../site.config';
+
+const page = 'About';
+const path = '/about/';
+
+const f = site.founder;
+const hasNote = !isPlaceholder(f.note);
+const name = { text: shown(f.name, 'name'), placeholder: isPlaceholder(f.name) };
+const hasPhoto = !isPlaceholder(f.photo);
 ---
 
 <Base
   title="About NaradWa and The Tiny Apps Company"
-  description="Who is behind NaradWa, and where the name comes from. The full page is being written."
-  path="/about/"
-  page="About"
+  description="Why The Tiny Apps Company built NaradWa, the rules we follow when we build it, and the story of Narad the messenger behind the name."
+  path={path}
+  page={page}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }])]}
 >
-  <Section id="stub" narrow>
-    <h1>About <em>NaradWa</em></h1>
-    <p class="lede">This page will tell you who makes NaradWa and where the name comes from.</p>
-    <div class="actions"><CtaPair page="About" place="stub" /></div>
+  <Section id="story">
+    <PageHero
+      page={page}
+      label="About us"
+      lede="In many firms one office phone holds every customer chat, and nobody knows who replied. We built NaradWa for that."
+    >
+      <Fragment slot="title">Why we built <em>NaradWa</em>.</Fragment>
+      <p slot="after" class="after-line">Our own company runs on NaradWa every day.</p>
+    </PageHero>
+
+    {
+      hasNote && (
+        <figure class="note reveal" data-founder-note>
+          <blockquote>
+            <p>{f.note}</p>
+          </blockquote>
+          <figcaption>
+            {hasPhoto && <img src={f.photo} alt={name.placeholder ? 'The founder' : name.text} width="56" height="56" />}
+            <span>
+              <span data-placeholder={name.placeholder ? '' : undefined}>{name.text}</span>, {f.role}, {site.company}
+            </span>
+          </figcaption>
+        </figure>
+      )
+    }
   </Section>
+
+  <Section id="company" tone="paper">
+    <SectionHead
+      label="The company"
+      lede="NaradWa is made by The Tiny Apps Company. These are the rules behind every screen we add."
+    >
+      What we hold to when we <em>build it</em>.
+    </SectionHead>
+    <div class="reveal">
+      <Grid cols={2}>
+        <Card tone="bone">
+          <h3>Careful from the first day</h3>
+          <p>
+            A new install sends nothing automatic at night, and every automatic message is paced and limited. An admin
+            loosens only what they need.
+          </p>
+        </Card>
+        <Card tone="bone">
+          <h3>A person's reply counts</h3>
+          <p>Only a reply from a person ends a customer's wait. Auto-replies and alerts never count as an answer.</p>
+        </Card>
+        <Card tone="bone">
+          <h3>One fact, shown once</h3>
+          <p>Screens do not repeat themselves. The first screen shows what matters, and the rest opens when you ask.</p>
+        </Card>
+        <Card tone="bone">
+          <h3>Honest about WhatsApp</h3>
+          <p>
+            The screen where you link a number says plainly what kind of connection it is, and what can get a number
+            restricted. Read <a href="/how-naradwa-connects/">how NaradWa connects</a>.
+          </p>
+        </Card>
+      </Grid>
+    </div>
+  </Section>
+
+  <Section id="narad">
+    <SectionHead label="The name" lede="In Indian tradition, Narad Muni is the messenger who carries news between worlds.">
+      Named after <em>Narad</em>, the messenger.
+    </SectionHead>
+    <p class="body reveal">
+      NaradWa does that small job for your firm. It carries the customer's message to the right person in your team,
+      and the answer back. See <a href="/product/">how that works in the inbox</a>.
+    </p>
+  </Section>
+
+  <Closing page={page} />
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
+  .after-line {
+    color: var(--ink-2);
   }
-  .actions {
-    margin-block-start: var(--space-6);
+  .note {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-8);
+  }
+  .note blockquote p {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .note figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+  .note img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  [data-placeholder] {
+    color: var(--muted);
+  }
+  .body {
+    margin-block-start: 0;
+    color: var(--ink-2);
   }
 </style>

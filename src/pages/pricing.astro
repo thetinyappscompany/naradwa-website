@@ -1,28 +1,116 @@
 ---
-// Stub: Task 15 replaces this page with the real Pricing page.
+// Pricing: prices are not decided, so the page says to talk to us and what we ask in order to
+// quote. The price slot is drawn only when site.show.prices is on (empty until pricing is decided).
+// Claims: docs/claims/pricing.md. Never: an amount, "free", "trial" or a plan name.
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import Card from '../components/ui/Card.astro';
+import Closing from '../components/ui/Closing.astro';
+import Grid from '../components/ui/Grid.astro';
+import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Sources from '../components/ui/Sources.astro';
+import TrustLines from '../components/ui/TrustLines.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { site } from '../site.config';
+
+const page = 'Pricing';
+const path = '/pricing/';
+const seen = new Date('2026-12-06');
 ---
 
 <Base
-  title="Pricing: talk to us"
-  description="There is no price list yet. Talk to us and we will tell you what NaradWa costs for your team."
-  path="/pricing/"
-  page="Pricing"
+  title="Pricing"
+  description="NaradWa's price depends on your team. Tell us how many people reply to customers and how many WhatsApp numbers you use, and we will tell you."
+  path={path}
+  page={page}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }])]}
 >
-  <Section id="stub" narrow>
-    <h1>Pricing, <em>in plain words</em></h1>
-    <p class="lede">There is no price list yet, so please talk to us.</p>
-    <div class="actions"><CtaPair page="Pricing" place="stub" /></div>
+  <Section id="talk">
+    <PageHero
+      page={page}
+      label="Pricing"
+      lede="Prices are not on this page yet. Tell us about your team and we will tell you what NaradWa costs."
+    >
+      <Fragment slot="title">Pricing: <em>talk to us</em>.</Fragment>
+      <div slot="after" class="after">
+        <TrustLines />
+        <p class="after-line">To see what you would be paying for, read <a href="/product/">what NaradWa does</a>.</p>
+      </div>
+    </PageHero>
   </Section>
+
+  <Section id="what-we-ask" tone="paper">
+    <SectionHead label="What we ask" lede="Put these in your first message and our first reply can answer you properly.">
+      Two things help us <em>quote</em>.
+    </SectionHead>
+    <div class="reveal">
+      <Grid cols={2}>
+        <Card tone="bone">
+          <h3>How big is your team?</h3>
+          <p>How many people will read and reply to customer chats, in sales, support or accounts.</p>
+        </Card>
+        <Card tone="bone">
+          <h3>How many WhatsApp numbers?</h3>
+          <p>Count each number your customers write to, such as one for sales and one for support.</p>
+        </Card>
+      </Grid>
+    </div>
+  </Section>
+
+  <Section id="fact">
+    <SectionHead label="Good to know">WhatsApp charges no <span class="nowrap">per-message</span> fee on this route.</SectionHead>
+    <div class="fact reveal">
+      <p>
+        WhatsApp's per-message prices belong to its Business Platform. NaradWa does not use that route: it links your
+        number the way WhatsApp Web does. Read <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>
+        before you decide.
+      </p>
+      <p>This is about WhatsApp's charges only. What NaradWa costs is the answer we send you.</p>
+      <Sources
+        level={3}
+        items={[
+          {
+            label: 'Meta for Developers: Pricing on the WhatsApp Business Platform',
+            url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
+            seen,
+          },
+        ]}
+      />
+    </div>
+  </Section>
+
+  {
+    site.show.prices && (
+      <Section id="price-slot">
+        {/* Kept empty on purpose: its shape is designed when pricing is decided. */}
+      </Section>
+    )
+  }
+
+  <Closing page={page} line="Talk to us to get started.">
+    <Fragment slot="title">Ask what it costs for <em>your team</em>.</Fragment>
+  </Closing>
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
+  .after {
+    display: grid;
+    gap: var(--space-4);
   }
-  .actions {
-    margin-block-start: var(--space-6);
+  .after-line {
+    color: var(--ink-2);
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .fact {
+    display: grid;
+    gap: var(--space-5);
+    max-inline-size: var(--measure);
+  }
+  .fact > :global([data-sources]),
+  .fact > :global(:has([data-sources])) {
+    margin-block-start: var(--space-3);
   }
 </style>
