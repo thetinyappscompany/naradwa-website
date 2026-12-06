@@ -1,0 +1,44 @@
+# Claims: /product/
+
+Every product claim on the Product page, with the chapter of the product document (`docs/product/` in the NaradWa app repository, version 0.10.3) that proves it. None is marked "since 0.10.1" or later. The screenshots come from a local demo with made-up people only (`scripts/shots.mjs`).
+
+The table lists each claim and the chapter that proves it.
+
+| Claim | Chapter |
+|---|---|
+| A customer's message lands in the shared inbox, not on one handset | 01-product-overview, "The problems it solves"; 04-inbox-and-chats, "Inbox layout (laptop)" |
+| A chat carries the name of the number it came to (Sales or Support) | 03-numbers-and-connection, "Name, tag and colour"; 04-inbox-and-chats, "Chat list rows" |
+| The inbox shows how long the customer has waited for a person's reply, in minutes then hours | 04-inbox-and-chats, "Waiting (needs reply)" |
+| A phone alert goes to the people who can see the chat, even when NaradWa is closed | 11-phone-app-and-notifications, "Phone alerts for new messages" |
+| Assigning a chat: nobody replies twice, nobody forgets; everyone sees whose it is | 04-inbox-and-chats, "Assignment"; 18-marketing-and-sales-messages, "Messages by audience" |
+| Being given a chat lets a person see it even without access to the number | 04-inbox-and-chats, "Assignment"; 01-product-overview, "Design principles" 3 |
+| Bring in a teammate: they can read and reply in one chat; it stays with its owner | 04-inbox-and-chats, "Bring in a teammate (In this chat)" |
+| A private note sits in the chat, only the team sees it, it never goes to WhatsApp | 05-messaging, "Private notes and @mentions" |
+| Type @ in a note and pick a teammate; they get an alert and find the note | 05-messaging, "Private notes and @mentions" |
+| A note is not a reply; the customer still shows as waiting | 05-messaging, "Private notes and @mentions"; 04-inbox-and-chats, "Waiting (needs reply)" |
+| Type / and pick a saved reply; the first name fills itself in | 05-messaging, "Saved replies with /" and "Fill-in words (placeholders)" |
+| The words can be changed before Send | 05-messaging, "Saved replies with /" |
+| A saved reply can carry a file | 05-messaging, "Saved replies with /" |
+| Send later: write now, it goes at 10 tomorrow | 05-messaging, "Send later (scheduled messages)"; 18-marketing-and-sales-messages, "Feature to benefit lines" |
+| Resolving takes the chat off the open list, clears its flags and stops the waiting | 04-inbox-and-chats, "Chat status (Open, Pending, Snoozed, Resolved)" and "Waiting (needs reply)" |
+| A resolved chat opens again by itself when the customer writes | 04-inbox-and-chats, "Chat status", auto-reopen |
+| Pending means waiting on something; Snooze puts a chat away until a time | 04-inbox-and-chats, "Chat status" and "Snooze" |
+| A ticket or a lead from a chat with a click; works with CRM, Helpdesk and ERPNext | 10-integrations; 18-marketing-and-sales-messages, "Frappe and ERPNext users" |
+| Every chat keeps a trail: who assigned, who resolved, when a waiting alert went out | 04-inbox-and-chats, "Chat activity trail" |
+| Home shows assigned to me, unread, waiting for a reply, unassigned; a tile opens that list | 04-inbox-and-chats, "Home screen" |
+| Link a number by scanning a QR code with its phone, as for WhatsApp Web | 03-numbers-and-connection, "Link a number by QR code"; 01-product-overview, "What NaradWa is" |
+| Choose how much past history comes in: 7, 30 or 90 days | 03-numbers-and-connection, "Past chats (history) at linking" |
+| See whether each number is connected and how busy it was today | 03-numbers-and-connection, "Number status"; 04-inbox-and-chats, "Home screen" (Numbers) |
+| Decide who on the team may use each number | 03-numbers-and-connection, "Who can use a number" |
+| A group that Sales and Support are both in shows once; reply as either number | 06-groups, "Shared groups: one chat, +N and Reply as" |
+| Manage members and group settings; add one person to many groups; one message to many groups | 06-groups, "Manage group" and "Add people ... Add to groups"; 09-automation-and-bulk, "Group messages" |
+| Sales sees sales. Support sees support. The owner sees everything. | 18-marketing-and-sales-messages, "Feature to benefit lines" (Roles and access) |
+| Each person works the numbers you give them; assigning a chat opens it for that person | 03-numbers-and-connection, "Who can use a number"; 04-inbox-and-chats, "Assignment" |
+| Rules: assign new chats in turn, answer a keyword, flag a message that says refund, tell someone when a customer has waited too long | 09-automation-and-bulk, "Rules", "Auto-assignment", "Auto-replies", "Waiting timers and escalations"; 04-inbox-and-chats, "Flags" |
+| One switch pauses every automatic message | 09-automation-and-bulk, "The automatic send queue" |
+| Out-of-hours reply tells the customer when you open; the chat still waits for a person | 09-automation-and-bulk, "Auto-replies" and the chapter's second idea ("A machine is not a reply") |
+| Updates to many customers with their own first name, spaced out, daily limit, quiet at night | 09-automation-and-bulk, "Broadcasts" and "The automatic send queue" |
+| WhatsApp alerts from records: invoice due, order shipped, ticket updated | 09-automation-and-bulk, "WhatsApp alerts from your records"; 18-marketing-and-sales-messages |
+| Add NaradWa to the home screen of an Android phone or an iPhone from the browser | 11-phone-app-and-notifications, "Install NaradWa on a phone" |
+| Phone alerts for new messages and when a chat is given to you | 11-phone-app-and-notifications, "Phone alerts for new messages" and "Phone alerts about you" |
+| Record a voice note and send it from the phone | 11-phone-app-and-notifications, "Voice notes from the phone" |

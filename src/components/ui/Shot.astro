@@ -1,0 +1,66 @@
+---
+// One product screenshot in a tray: AVIF and WebP at 640, 960 and 1280 px wide, with its width
+// and height on the img, so the page keeps its place while the picture loads (no layout shift).
+// alt says what the picture shows; caption, when given, is a short visible line under it.
+// eager is for the one picture on the first screen: it loads at once, ahead of the rest.
+// narrow keeps a tall phone picture to a phone's width instead of filling the column.
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import Tray from './Tray.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+  narrow?: boolean;
+  sizes?: string;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  eager = false,
+  narrow = false,
+  sizes = '(min-width: 1280px) 640px, (min-width: 980px) 50vw, 100vw',
+} = Astro.props;
+---
+
+<figure class:list={['shot', { narrow }]} data-shot>
+  <Tray>
+    <Picture
+      src={src}
+      alt={alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 960, 1280].filter((w) => w <= src.width)}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </Tray>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .narrow {
+    max-inline-size: 22rem;
+    margin-inline: auto;
+  }
+  .shot :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  figcaption {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+</style>
