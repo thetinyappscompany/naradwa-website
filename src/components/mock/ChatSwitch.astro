@@ -172,7 +172,6 @@ const panel = `${uid}-panel`;
     font-weight: 600;
     color: var(--ink-2);
     white-space: nowrap;
-    transition: color var(--dur-fast) var(--ease);
   }
   .cs-tabs button[aria-selected='true'] {
     color: var(--ink);
@@ -447,7 +446,6 @@ const panel = `${uid}-panel`;
 
   @media (prefers-reduced-motion: reduce) {
     .cs-tabs::before,
-    .cs-tabs button,
     .is-before,
     .is-after,
     .cs-bub,
