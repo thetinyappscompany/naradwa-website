@@ -1,0 +1,169 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+// The before/after switch (ChatSwitch) on its lab page.
+const URL = '/lab/chat-switch/';
+const root = (page: Page) => page.locator('[data-mock="switch"]');
+const tab = (page: Page, name: 'One office phone' | 'With NaradWa') => page.getByRole('tab', { name, exact: true });
+
+/** From now on, record every real change of data-mode (a value set again to itself does not count). */
+async function watchModes(page: Page) {
+  await page.evaluate(() => {
+    const el = document.querySelector('[data-mock="switch"]')!;
+    const w = window as any;
+    w.__modes = [];
+    w.__modeWatch?.disconnect();
+    w.__modeWatch = new MutationObserver((records) => {
+      for (const r of records) {
+        const now = el.getAttribute('data-mode');
+        if (r.oldValue !== now) w.__modes.push(now);
+      }
+    });
+    w.__modeWatch.observe(el, { attributes: true, attributeFilter: ['data-mode'], attributeOldValue: true });
+  });
+}
+const modeChanges = (page: Page) => page.evaluate(() => (window as any).__modes.length as number);
+
+/** The script has started when it rewinds the server's finished picture to the "before" side. */
+async function started(page: Page) {
+  await page.goto(URL);
+  await expect(root(page)).toHaveAttribute('data-mode', 'before');
+}
+
+test.describe('scripts off', () => {
+  test.use({ javaScriptEnabled: false });
+  test('scripts off shows the NaradWa side', async ({ page }) => {
+    await page.goto(URL);
+    await expect(root(page)).toHaveAttribute('data-mode', 'after');
+    await expect(tab(page, 'With NaradWa')).toHaveAttribute('aria-selected', 'true');
+    await expect(tab(page, 'One office phone')).toHaveAttribute('aria-selected', 'false');
+  });
+});
+
+test('it flips by itself', async ({ page }) => {
+  await started(page);
+  await expect(root(page)).toHaveAttribute('data-mode', 'after', { timeout: 4500 });
+  await expect(tab(page, 'With NaradWa')).toHaveAttribute('aria-selected', 'true');
+});
+
+test('a click stops the flipping', async ({ page }) => {
+  await started(page);
+  await tab(page, 'One office phone').click();
+  await expect(root(page)).toHaveAttribute('data-mode', 'before');
+  await watchModes(page);
+  await page.waitForTimeout(9000);
+  await expect(root(page)).toHaveAttribute('data-mode', 'before');
+  expect(await modeChanges(page)).toBe(0);
+});
+
+test('arrow keys move the selection', async ({ page }) => {
+  await started(page);
+  const one = tab(page, 'One office phone');
+  const two = tab(page, 'With NaradWa');
+  await one.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(two).toHaveAttribute('aria-selected', 'true');
+  await expect(one).toHaveAttribute('aria-selected', 'false');
+  await expect(two).toBeFocused();
+  await expect(root(page)).toHaveAttribute('data-mode', 'after');
+  // Roving tabindex: only the selected tab is in the Tab order.
+  await expect(two).toHaveAttribute('tabindex', '0');
+  await expect(one).toHaveAttribute('tabindex', '-1');
+  await page.keyboard.press('ArrowLeft');
+  await expect(one).toHaveAttribute('aria-selected', 'true');
+  await expect(one).toBeFocused();
+  await expect(root(page)).toHaveAttribute('data-mode', 'before');
+});
+
+test('reduced motion stays on the NaradWa side', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(URL);
+  await expect(root(page)).toHaveAttribute('data-mode', 'after');
+  await watchModes(page);
+  await page.waitForTimeout(5000);
+  await expect(root(page)).toHaveAttribute('data-mode', 'after');
+  expect(await modeChanges(page)).toBe(0);
+  // The tabs still work, without movement.
+  await tab(page, 'One office phone').click();
+  await expect(root(page)).toHaveAttribute('data-mode', 'before');
+});
+
+test('it pauses off screen', async ({ page }) => {
+  await started(page);
+  // The lab page is short, so push the rest of the page down to scroll the switch out of view.
+  await page.evaluate(() => {
+    const spacer = document.createElement('div');
+    spacer.style.height = '4000px';
+    document.querySelector('[data-mock="switch"]')!.after(spacer);
+    scrollTo(0, document.documentElement.scrollHeight);
+  });
+  await expect(root(page)).not.toBeInViewport();
+  await page.waitForTimeout(300);
+  await watchModes(page);
+  await page.waitForTimeout(8000);
+  expect(await modeChanges(page)).toBe(0);
+  // Back on screen, it plays again.
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(() => modeChanges(page), { timeout: 4500 }).toBeGreaterThan(0);
+});
+
+test('switch_used is counted once', async ({ page }) => {
+  await started(page);
+  await page.evaluate(() => {
+    (window as any).__seen = [];
+    addEventListener('nw:track', (e) => (window as any).__seen.push((e as CustomEvent).detail));
+  });
+  await tab(page, 'One office phone').click();
+  await tab(page, 'With NaradWa').click();
+  await tab(page, 'One office phone').click();
+  await expect(root(page)).toHaveAttribute('data-mode', 'before');
+  const seen = await page.evaluate(() => (window as any).__seen);
+  expect(seen).toEqual([{ name: 'switch_used', page: 'Lab chat-switch', place: 'switch' }]);
+});
+
+test('one timer only, across hide and show', async ({ page }) => {
+  await started(page);
+  await page.evaluate(() => {
+    let state: DocumentVisibilityState = 'visible';
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state });
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => state === 'hidden' });
+    for (let i = 0; i < 3; i++) {
+      state = 'hidden';
+      document.dispatchEvent(new Event('visibilitychange'));
+      state = 'visible';
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+  });
+  await watchModes(page);
+  await page.waitForTimeout(12000);
+  const n = await modeChanges(page);
+  expect(n).toBeLessThanOrEqual(4);
+  expect(n).toBeGreaterThanOrEqual(2); // still playing, not stopped
+});
+
+test('only the side on show is read out', async ({ page }) => {
+  await started(page);
+  await tab(page, 'With NaradWa').click();
+  const panel = page.getByRole('tabpanel');
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toHaveAccessibleName('With NaradWa');
+  // The words for the side on show are there for a screen reader; the other side's are not.
+  await expect(panel.locator('[data-say="after"]')).toBeVisible();
+  await expect(panel.locator('[data-say="before"]')).toBeHidden();
+  await tab(page, 'One office phone').click();
+  await expect(panel).toHaveAccessibleName('One office phone');
+  await expect(panel.locator('[data-say="before"]')).toBeVisible();
+  await expect(panel.locator('[data-say="after"]')).toBeHidden();
+  await expect(page.locator('[data-mock="switch"] [aria-hidden="true"] :is(a, button, input, [tabindex])')).toHaveCount(0);
+});
+
+test('axe finds no serious or critical issue, on either side', async ({ page }) => {
+  await started(page);
+  for (const name of ['With NaradWa', 'One office phone'] as const) {
+    await tab(page, name).click();
+    await page.waitForTimeout(1500); // let the picture settle
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), name).toEqual([]);
+  }
+});
