@@ -9,6 +9,7 @@
     "build:lab": "cross-env NW_LAB=1 astro build",
     "preview": "astro preview --port 4798",
     "preview:lab": "cross-env NW_LAB=1 astro preview",
+    "golive": "node scripts/golive-check.mjs",
     "test:unit": "vitest run tests/unit",
     "test:site": "vitest run tests/site --passWithNoTests",
     "test:e2e": "playwright test",
