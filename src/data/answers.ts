@@ -23,7 +23,7 @@ export const ANSWERS: Answer[] = [
   {
     id: 'restricted',
     q: 'Can my number get banned?',
-    a: 'WhatsApp can restrict any number that sends bulk or automated messages, with any tool. NaradWa is built for conversations with customers. Its automatic messages are paced, limited per day, quiet at night, and can be paused with one switch. Use a dedicated business number, and chat normally for the first few weeks on a new number.',
+    a: 'WhatsApp can restrict any number that sends bulk or automated messages, with any tool. NaradWa is built for conversations with customers. Its automatic messages are paced, limited per day, quiet at night, and can be paused with one switch. Use a dedicated business number, and chat normally for the first week or two on a new number.',
     chapter: CH18,
   },
   {
@@ -65,7 +65,7 @@ export const ANSWERS: Answer[] = [
   {
     id: 'numbers-users',
     q: 'How many numbers and team members can we add?',
-    a: 'No limit is built into NaradWa. Tell us how big your team is and how many WhatsApp numbers you use.',
+    a: 'No limit is built into NaradWa.',
     chapter: CH18,
   },
 ];

@@ -70,6 +70,15 @@ test('the inactivity log-out is "about two weeks", never a hard 14 days', () => 
   expect(all).not.toMatch(/\b14\b|fourteen/i);
 });
 
+test('restricted keeps to the source: the first week or two, not a few weeks', () => {
+  expect(answer('restricted').a).toContain('first week or two');
+  expect(answer('restricted').a).not.toContain('few weeks');
+});
+
+test('numbers-users says only that no limit is built in', () => {
+  expect(answer('numbers-users').a).toBe('No limit is built into NaradWa.');
+});
+
 test('answer() throws on an unknown id', () => {
   expect(() => answer('nope')).toThrow();
 });
