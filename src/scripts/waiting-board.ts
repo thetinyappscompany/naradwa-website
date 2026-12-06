@@ -1,11 +1,13 @@
-// The waiting board's clocks (WaitingBoard.astro; sample A, #board). One second of play is one
-// second on the clocks. The row that alerts is marked late once it reaches the limit, and 25 seconds
-// later the board starts again, long before a second row could reach the limit.
+// The waiting board, time-lapsed (WaitingBoard.astro; sample A, #board; ruling R31): every step adds
+// one minute to every row, written "N min" as the product writes it. The row that alerts is marked
+// late when it reaches the limit (10 min, about 6 s into the loop, as the sample's 5:00 was about 7 s
+// in), and two steps later the board starts again, before a second row could reach the limit.
 // With reduced motion nothing runs and the server's finished picture stays. One interval per board,
 // running only while the board is on screen and the tab is showing.
-const RESTART_AFTER = 25;
+const STEP_MS = 2000;
+const RESTART_AFTER = 2; // steps past the limit
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const wait = (m: number) => `${m} min`;
 
 function play(board: HTMLElement) {
   const limit = Number(board.dataset.limit);
@@ -14,22 +16,22 @@ function play(board: HTMLElement) {
     clock: row.querySelector<HTMLElement>('[data-clock]')!,
     start: Number(row.dataset.start),
     alerts: row.hasAttribute('data-alerts'),
-    s: 0,
+    m: 0,
   }));
 
   const draw = () => {
     for (const r of rows) {
-      r.clock.textContent = clock(r.s);
-      r.row.toggleAttribute('data-late', r.s >= limit);
+      r.clock.textContent = wait(r.m);
+      r.row.toggleAttribute('data-late', r.m >= limit);
     }
   };
   const rewind = () => {
-    for (const r of rows) r.s = r.start;
+    for (const r of rows) r.m = r.start;
     draw();
   };
   const tick = () => {
-    if (rows.some((r) => r.alerts && r.s >= limit + RESTART_AFTER)) return rewind();
-    for (const r of rows) r.s += 1;
+    if (rows.some((r) => r.alerts && r.m >= limit + RESTART_AFTER)) return rewind();
+    for (const r of rows) r.m += 1;
     draw();
   };
 
@@ -37,7 +39,7 @@ function play(board: HTMLElement) {
   let onScreen = false;
   const sync = () => {
     const run = onScreen && !document.hidden;
-    if (run && !timer) timer = window.setInterval(tick, 1000);
+    if (run && !timer) timer = window.setInterval(tick, STEP_MS);
     if (!run && timer) {
       clearInterval(timer);
       timer = 0;

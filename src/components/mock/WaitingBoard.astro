@@ -1,8 +1,9 @@
 ---
-// Three chats waiting for a reply, each with a running clock. The third crosses the 5:00 limit and
-// shows "Ananya alerted"; the board starts again before a second row could cross (sample A, #board).
-// Server-rendered in its finished state (the third row already past 5:00); src/scripts/waiting-board.ts
-// rewinds it and lets the clocks run only when motion is allowed and the board is on screen.
+// Three chats waiting for a reply, each with its wait in whole minutes and the hourglass, as the
+// product shows it (ruling R31). The third reaches the 10-minute limit and shows "Ananya alerted";
+// the board starts again before a second row could reach it (sample A, #board, time-lapsed: one step
+// is one minute). Server-rendered in its finished state (the third row at 10 min, alerted);
+// src/scripts/waiting-board.ts rewinds it and plays only when motion is allowed and it is on screen.
 import Icon from '../ui/Icon.astro';
 
 interface Row {
@@ -11,27 +12,28 @@ interface Row {
   number: string;
   owner?: string;
   alert?: string;
-  /** Seconds waited when the clocks start. */
+  /** Minutes waited when the board starts. */
   start: number;
   tone: 'saf' | 'forest' | 'plain';
 }
 
-const LIMIT = 300; // 5:00
-const AHEAD = 11; // the finished picture is 11 seconds into the run: the third row has just crossed
+const LIMIT = 10; // minutes: the product's first waiting alert
+const AHEAD = 3; // the finished picture is 3 steps into the run: the third row has just reached 10 min
 
 const rows: Row[] = [
-  { initials: 'KR', name: 'Kavya Reddy', number: 'Support number', owner: 'Rohit', start: 18, tone: 'saf' },
-  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales number', owner: 'Ananya', start: 161, tone: 'forest' },
-  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales number', alert: 'Ananya alerted', start: 293, tone: 'plain' },
+  { initials: 'KR', name: 'Kavya Reddy', number: 'Support number', owner: 'Rohit', start: 1, tone: 'saf' },
+  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales number', owner: 'Ananya', start: 4, tone: 'forest' },
+  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales number', alert: 'Ananya alerted', start: 7, tone: 'plain' },
 ];
 
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const wait = (m: number) => `${m} min`;
 ---
 
 <div class="board" data-mock="waiting-board" data-limit={LIMIT}>
   <p class="sr-only">
-    Picture: three customer chats waiting for a reply, each with a clock that counts how long the customer has
-    waited. Greenleaf Agro has waited past the five-minute limit, so Ananya is alerted.
+    Picture: three customer chats waiting for a reply, each showing how many minutes the customer has waited:
+    Kavya Reddy 4 minutes, Dr. Farah Khan 7 minutes and Greenleaf Agro 10 minutes. Greenleaf Agro has reached the
+    ten-minute limit, so Ananya is alerted.
   </p>
   <ol class="rows" aria-hidden="true">
     {
@@ -58,8 +60,9 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
               {r.alert}
             </span>
           )}
-          <span class="clock" data-clock>
-            {clock(r.start + AHEAD)}
+          <span class="wait">
+            <Icon name="hourglass-medium" size={14} />
+            <span data-clock>{wait(r.start + AHEAD)}</span>
           </span>
         </li>
       ))
@@ -91,9 +94,11 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   /* A narrow card (the usual case, one of three side by side): the owner drops out and the alert
      takes the place of the number line. Every row keeps the same height, so nothing shifts. */
   .row {
+    --wait-w: calc(var(--space-8) + var(--space-2));
     max-inline-size: none; /* base.css caps a list item at the reading measure */
     display: grid;
-    grid-template-columns: var(--space-6) minmax(0, 1fr) auto;
+    /* The wait column has a fixed width, so nothing moves when 9 min becomes 10 min. */
+    grid-template-columns: var(--space-6) minmax(0, 1fr) var(--wait-w);
     grid-template-rows: auto var(--space-5);
     grid-template-areas:
       'av name clock'
@@ -171,10 +176,13 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   .row[data-late] .number {
     opacity: 0;
   }
-  .clock {
+  .wait {
     grid-area: clock;
-    min-inline-size: 3.2em;
-    text-align: end;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
     font-size: var(--text-sm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -184,7 +192,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   /* A wide board: the sample's one-line rows, with the owner (or the alert) in its own column. */
   @container (min-width: 30rem) {
     .row {
-      grid-template-columns: var(--space-6) minmax(0, 1fr) auto 3.2em;
+      grid-template-columns: var(--space-6) minmax(0, 1fr) auto var(--wait-w);
       grid-template-areas:
         'av name tag clock'
         'av sub tag clock';

@@ -3,10 +3,13 @@ import AxeBuilder from '@axe-core/playwright';
 
 // The six supporting mock-ups, each on its own lab page (Task 10).
 
-const seconds = (t: string) => {
-  const [m, s] = t.trim().split(':').map(Number);
-  return m * 60 + s;
+// The product writes every wait in whole minutes ("7 min"), never as a seconds clock (ruling R31).
+const minutes = (t: string) => {
+  const m = /^(\d+) min$/.exec(t.trim());
+  expect(m, `"${t}" is written as whole minutes`).not.toBeNull();
+  return Number(m![1]);
 };
+const LIMIT = 10;
 
 const boardRows = (page: Page) =>
   page.locator('[data-mock="waiting-board"] [data-row]').evaluateAll((rows) =>
@@ -17,29 +20,32 @@ const boardRows = (page: Page) =>
     })),
   );
 
-test('waiting board never shows two rows past 5:00', async ({ page }) => {
+test('waiting board never shows two rows past the 10 min limit, and starts again', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('/lab/waiting-board/');
   await page.locator('[data-mock="waiting-board"]').scrollIntoViewIfNeeded();
   let sawLate = false;
-  let sawCalm = false;
+  let restarted = false;
+  let previous: number[] | null = null;
   for (let i = 0; i < 50; i++) {
     const rows = await boardRows(page);
     expect(rows).toHaveLength(3);
-    const past = rows.filter((r) => seconds(r.clock) >= 300);
-    expect(past.length, `sample ${i}: ${rows.map((r) => r.clock).join(' ')}`).toBeLessThanOrEqual(1);
+    const waits = rows.map((r) => minutes(r.clock));
+    const past = rows.filter((r) => minutes(r.clock) >= LIMIT);
+    expect(past.length, `sample ${i}: ${rows.map((r) => r.clock).join(' / ')}`).toBeLessThanOrEqual(1);
     for (const r of past) {
       expect(r.late, `the row at ${r.clock} is marked late`).toBe(true);
       expect(r.alert).toBe('Ananya alerted');
     }
-    for (const r of rows.filter((r) => seconds(r.clock) < 300)) expect(r.late, `the row at ${r.clock} is not late`).toBe(false);
+    for (const r of rows.filter((r) => minutes(r.clock) < LIMIT)) expect(r.late, `the row at ${r.clock} is not late`).toBe(false);
     if (past.length) sawLate = true;
-    else sawCalm = true;
+    // The restart: the alerting row drops from past the limit back below it between two samples.
+    if (previous && previous[2] > LIMIT && waits[2] < LIMIT) restarted = true;
+    previous = waits;
     await page.waitForTimeout(1000);
   }
-  // It plays: a row crossed 5:00 during the run, and the board started again.
-  expect(sawLate).toBe(true);
-  expect(sawCalm).toBe(true);
+  expect(sawLate, 'a row reached the limit').toBe(true);
+  expect(restarted, 'the board started again').toBe(true);
 });
 
 test('waiting board stops its clocks while it is off screen', async ({ page }) => {
@@ -52,7 +58,7 @@ test('waiting board stops its clocks while it is off screen', async ({ page }) =
   });
   await page.waitForTimeout(500);
   const before = (await boardRows(page)).map((r) => r.clock).join(' ');
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(4500); // more than two steps of the time-lapse
   const after = (await boardRows(page)).map((r) => r.clock).join(' ');
   expect(after).toBe(before);
 });
@@ -84,9 +90,33 @@ test('lit lines: each sentence is one sentence to a screen reader, and lights up
   }
   expect(tree).toContain("Every conversation lives in your company's own NaradWa, not on someone's handset.");
   const last = mock.locator('[data-line]').last();
-  await last.scrollIntoViewIfNeeded();
+  await last.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await expect(last).toHaveAttribute('data-lit', '');
   await expect(last.locator('[data-word]').last()).toHaveCSS('opacity', '1');
+});
+
+test('a line taller than the lighting area still lights', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 300 });
+  await page.goto('/lab/lit-lines/');
+  const line = page.locator('[data-mock="lit-lines"] [data-line]').first();
+  const height = await line.evaluate((el) => el.getBoundingClientRect().height);
+  expect(height, 'the line is taller than 60% of the lighting area').toBeGreaterThan(300 * 0.7 * 0.6);
+  await line.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await expect(line).toHaveAttribute('data-lit', '', { timeout: 3000 });
+});
+
+test('record flow plays in the sample order once on screen: card, link, card, link, card', async ({ page }) => {
+  await page.goto('/lab/record-flow/');
+  const flow = page.locator('[data-mock="record-flow"]');
+  await flow.scrollIntoViewIfNeeded();
+  await expect(flow).toHaveAttribute('data-play', '');
+  const delays = await flow
+    .locator('[data-card], [data-link]')
+    .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).transitionDelay)));
+  expect(delays).toEqual([0.2, 0.5, 0.85, 1.1, 1.45]);
+  const cards = flow.locator('[data-card]');
+  for (let i = 0; i < 3; i++) await expect(cards.nth(i)).toHaveCSS('opacity', '1', { timeout: 4000 });
+  for (const link of await flow.locator('[data-link]').all()) await expect(link).toHaveCSS('transform', 'none');
 });
 
 test.describe('reduced motion', () => {
@@ -103,6 +133,7 @@ test.describe('reduced motion', () => {
       await expect(card).toHaveCSS('opacity', '1');
       await expect(card).toHaveCSS('transform', 'none');
     }
+    for (const link of await page.locator('[data-mock="record-flow"] [data-link]').all()) await expect(link).toHaveCSS('transform', 'none');
   });
 
   test('lit lines are at full strength with reduced motion', async ({ page }) => {
@@ -169,11 +200,13 @@ test('no mock-up pushes the page sideways', async ({ page }) => {
 for (const name of ['waiting-board', 'presence-card', 'record-flow', 'group-list', 'phone-frame', 'lit-lines']) {
   test(`axe finds no serious or critical issue on /lab/${name}/`, async ({ page }) => {
     await page.goto(`/lab/${name}/`);
+    await expect(page.locator(`[data-mock="${name}"]`)).toHaveCount(1);
     await page.evaluate(() => document.fonts.ready);
     // Check the finished picture: bring every part on screen once (so lines light and cards arrive),
     // then let the fades end. A word or card mid-fade is a moment of motion, not the page's text.
     for (const part of await page.locator('[data-mock] :is([data-line], [data-card], [data-row], [data-group])').all()) {
-      await part.scrollIntoViewIfNeeded();
+      await part.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(100);
     }
     await page.waitForTimeout(2000);
     const { violations } = await new AxeBuilder({ page }).analyze();

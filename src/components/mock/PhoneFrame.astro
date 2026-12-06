@@ -2,7 +2,9 @@
 // A phone outline around a picture of a phone screen. `label` is read out in place of the picture;
 // everything inside the frame is hidden from screen readers. Pass a screenshot (or any picture) in the
 // default slot; with nothing in the slot the frame shows a small, still view of the NaradWa inbox on
-// a phone: an alert at the top and three chats, one unread and one waiting. No script.
+// a phone: an alert at the top, three chats (one unread, one waiting) and the product's tab bar.
+// Waits are whole minutes with the hourglass, and the alert uses the product's notification words
+// (ruling R31). No script.
 import Icon from '../ui/Icon.astro';
 
 interface Props {
@@ -10,7 +12,7 @@ interface Props {
 }
 
 const {
-  label = 'Picture: the NaradWa inbox on a phone. An alert at the top says Greenleaf Agro has waited over 5 minutes. Below it, three chats: Meera Textiles with 2 unread messages, Greenleaf Agro with its waiting clock at 5:12, and Kavya Reddy, answered.',
+  label = 'Picture: the NaradWa inbox on a phone. An alert at the top says Greenleaf Agro has waited 10 minutes. Below it, three chats: Meera Textiles with 2 unread messages, Greenleaf Agro waiting for 12 minutes, and Kavya Reddy, answered. At the foot, the tabs Home, Inbox, Contacts, Broadcasts and Settings, with Inbox open.',
 } = Astro.props;
 
 const hasSlot = Astro.slots.has('default');
@@ -36,7 +38,7 @@ const hasSlot = Astro.slots.has('default');
             <div class="alert">
               <Icon name="bell-ringing" size={16} />
               <span>
-                <b>Greenleaf Agro</b> has waited over 5 min
+                <b>Greenleaf Agro</b> has waited 10 minutes
               </span>
             </div>
             <b class="title">Inbox</b>
@@ -58,9 +60,9 @@ const hasSlot = Astro.slots.has('default');
                 <span class="av av-plain">GA</span>
                 <b class="name">Greenleaf Agro</b>
                 <span class="last">Machine stopped again since morning</span>
-                <span class="time">10:42</span>
+                <span class="time">10:35</span>
                 <span class="clock">
-                  <Icon name="clock" size={11} />5:12
+                  <Icon name="hourglass-medium" size={12} />12 min
                 </span>
               </li>
               <li class="chat">
@@ -73,6 +75,13 @@ const hasSlot = Astro.slots.has('default');
                 </span>
               </li>
             </ul>
+            <div class="tabs">
+              <span class="tab"><Icon name="house" size={18} />Home</span>
+              <span class="tab on"><Icon name="tray" size={18} />Inbox</span>
+              <span class="tab"><Icon name="address-book" size={18} />Contacts</span>
+              <span class="tab"><Icon name="megaphone" size={18} />Broadcasts</span>
+              <span class="tab"><Icon name="gear" size={18} />Settings</span>
+            </div>
           </div>
         )
       }
@@ -270,5 +279,30 @@ const hasSlot = Astro.slots.has('default');
   }
   .done {
     color: var(--forest);
+  }
+  /* The product's tab bar on a phone, at the foot of the screen. */
+  .tabs {
+    margin-block-start: auto;
+    margin-inline: calc(-1 * var(--space-3));
+    margin-block-end: calc(-1 * var(--space-2));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: var(--space-2) var(--space-1) var(--space-4);
+    border-block-start: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .tab {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-inline-size: 0;
+    color: var(--muted);
+    font-size: calc(var(--text-xs) * 0.75); /* the phone screen is drawn at about three quarters of real size */
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tab.on {
+    color: var(--forest);
+    font-weight: 600;
   }
 </style>
