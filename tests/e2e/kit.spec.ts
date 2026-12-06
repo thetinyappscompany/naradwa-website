@@ -245,3 +245,22 @@ test.describe('plain hero', () => {
     await expect(page.locator('[data-section="closing"]')).toHaveCount(1);
   });
 });
+
+test('sources: each site name is marked as an address and nothing else is', async ({ page }) => {
+  await open(page);
+  const rows = page.locator('[data-sources] li');
+  const n = await rows.count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    const row = rows.nth(i);
+    await expect(row.locator('[data-ns-skip]')).toHaveCount(1);
+    const skip = row.locator('.seen [data-ns-skip]');
+    await expect(skip).toHaveCount(1);
+    const host = new URL((await row.locator('a').first().getAttribute('href')) ?? '').hostname.replace(/^www\./, '');
+    expect((await skip.textContent())?.trim()).toBe(host);
+    await expect(row.locator('a').first().locator('xpath=ancestor-or-self::*[@data-ns-skip]')).toHaveCount(0);
+    await expect(row.locator('time').locator('xpath=ancestor-or-self::*[@data-ns-skip]')).toHaveCount(0);
+    const seen = ((await row.locator('.seen').innerText()) ?? '').trim();
+    expect(seen).toMatch(/^\S+, seen on \d{1,2} \w+ \d{4}$/);
+  }
+});

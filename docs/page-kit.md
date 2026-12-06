@@ -268,6 +268,7 @@ Links have `rel="noopener"` and open in the same tab. The date is a `<time datet
 - Props: `items: { label: string; url: string; seen: Date }[]`, `title?: string = 'Sources'`,
   `level?: 2 | 3 = 2` (heading level). Slots: none.
 - Write `seen` as `new Date('2026-12-06')`.
+- The site name is marked so that a lower-case address such as `faq.whatsapp.com` does not trip the spelling check. Never wrap a `Sources` list (or anything else) in `data-ns-skip` yourself.
 
 ```astro
 <Sources items={[{ label: 'Digital Personal Data Protection Act, 2023', url: 'https://www.meity.gov.in/', seen: new Date('2026-12-06') }]} />

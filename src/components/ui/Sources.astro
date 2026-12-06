@@ -22,7 +22,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
         <li>
           <a href={s.url} rel="noopener">{s.label}</a>
           <span class="seen">
-            {host(s.url)}, seen on <time datetime={isoDate(s.seen)}>{longDate(s.seen)}</time>
+            <span data-ns-skip>{host(s.url)}</span>, seen on <time datetime={isoDate(s.seen)}>{longDate(s.seen)}</time>
           </span>
         </li>
       ))
