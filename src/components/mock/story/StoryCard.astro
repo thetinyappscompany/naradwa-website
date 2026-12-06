@@ -95,6 +95,13 @@ const resolved = staged || step === 5;
     padding: var(--space-3) var(--space-4);
     border-block-end: 1px solid var(--line);
   }
+  /* Under 360 px the avatar, the name and the pill together are wider than the screen, and the
+     step would stretch to fit them. Let the pill drop under the name inside the card instead. */
+  @media (max-width: 359.98px) {
+    .head {
+      flex-wrap: wrap;
+    }
+  }
   .who {
     min-inline-size: 0;
   }

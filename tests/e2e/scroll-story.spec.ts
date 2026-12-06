@@ -98,3 +98,24 @@ test('the waiting pill shows whole minutes, never a seconds clock', async ({ pag
     expect(t).not.toMatch(/\d:\d\d/);
   }
 });
+
+test('the story fits a 320 px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto(URL);
+  const root = page.locator('[data-mock="story"]');
+  await expect(root).toHaveAttribute('data-step', '5');
+  // The phone project is a mobile emulation whose innerWidth grows to whatever the page needs, so the
+  // test compares with 320 itself, not with innerWidth.
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= 320);
+  expect(await fits()).toBe(true);
+  await root.locator('article[data-n="3"]').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  expect(await fits()).toBe(true);
+  await root.locator('article[data-n="5"]').evaluate((el) => el.scrollIntoView({ block: 'end' }));
+  expect(await fits()).toBe(true);
+  const past = await root.evaluate((el) =>
+    [...el.querySelectorAll('*')]
+      .filter((e) => e.getBoundingClientRect().right > 321)
+      .map((e) => `${e.tagName.toLowerCase()}.${e.className}`),
+  );
+  expect(past).toEqual([]);
+});
