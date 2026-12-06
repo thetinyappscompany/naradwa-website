@@ -13,19 +13,51 @@ describe('/product/', () => {
     });
   });
 
-  it('shows at least six screenshots, each with real alt text', () => {
+  it('shows exactly six screenshots, each with real alt text', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const imgs = page.root.querySelectorAll('[data-shot] img');
-    expect(imgs.length).toBeGreaterThanOrEqual(6);
+    expect(imgs.length).toBe(6);
     for (const img of imgs) {
       expect((img.getAttribute('alt') ?? '').trim().length, img.getAttribute('src') ?? '').toBeGreaterThan(20);
+    }
+  });
+
+  it('describes each picture as it now is', () => {
+    const page = loadPages().find((p) => p.path === '/product/')!;
+    const alts = page.root.querySelectorAll('[data-shot] img').map((i) => i.getAttribute('alt') ?? '');
+    const alt = (re: RegExp) => alts.find((a) => re.test(a)) ?? '';
+    // The inbox: whose details show, and what reads Hidden.
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Hidden/);
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Vikram Rao/);
+    // The group: the menu, and the first member under it.
+    expect(alt(/Monsoon orders/)).toMatch(/Reply as/);
+    expect(alt(/Monsoon orders/)).toMatch(/Meera Iyer/);
+    // The phone: the list ends on Vikram Rao's Support chat.
+    expect(alt(/on a phone/)).toMatch(/Vikram Rao/);
+    // The saved-reply picture is gone.
+    expect(alts.some((a) => /saved replies/i.test(a))).toBe(false);
+  });
+
+  it('says whose view the main picture is and what it hides', () => {
+    const page = loadPages().find((p) => p.path === '/product/')!;
+    const cap = page.root.querySelector('[data-section="intro"] figcaption');
+    expect(cap?.text ?? '').toMatch(/sales teammate/i);
+    expect(cap?.text ?? '').toMatch(/Hidden/);
+  });
+
+  it('names the phone for the voice note, or says nothing of voice notes', () => {
+    const page = loadPages().find((p) => p.path === '/product/')!;
+    const lines = page.root.querySelectorAll('li, p').map((n) => n.text);
+    for (const line of lines.filter((l) => /voice note/i.test(l))) {
+      expect(line).toMatch(/Android/);
     }
   });
 
   it('says the team words exactly and nothing about roles', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const team = page.root.querySelector('[data-section="team"]')!;
-    expect(team.structuredText.replace(/\s+/g, ' ')).toContain('Sales sees sales. Support sees support. The owner sees everything.');
+    const words = team.structuredText.replace(/\s+/g, ' ').trim().replace(/^Team and access\s*/, '');
+    expect(words).toBe('Sales sees sales. Support sees support. The owner sees everything.');
     expect(team.querySelectorAll('img').length).toBe(0);
     expect(page.text).not.toMatch(/\b(Admin|Agent|Supervisor)\b/);
   });

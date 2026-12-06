@@ -18,7 +18,6 @@ import { breadcrumbJsonLd } from '../lib/seo';
 
 import inbox from '../assets/shots/inbox.png';
 import chatNote from '../assets/shots/chat-note.png';
-import savedReply from '../assets/shots/saved-reply.png';
 import home from '../assets/shots/home.png';
 import numbers from '../assets/shots/numbers.png';
 import groupReplyAs from '../assets/shots/group-reply-as.png';
@@ -47,7 +46,8 @@ const page = 'Product';
         src={inbox}
         eager
         sizes="(min-width: 1344px) 1280px, calc(100vw - 2 * var(--gutter))"
-        alt="The NaradWa inbox on a laptop. On the left, the list of chats, each tagged Sales or Support. In the middle, Aakash Shah's chat about a short delivery and his order. On the right, his details: email, company, open tickets, and buttons to create a ticket or a lead."
+        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Kavya Nair down to Vikram Rao, each tagged Sales or Support. In the middle, Aakash Shah's chat, from his request for a rate list to a short delivery and a part payment. On the right, his details: phone, email and company, two open tickets, his deals and the amount he owes both shown as Hidden, and buttons to link a record or create a ticket or a lead."
+        caption="Seen by a sales teammate: the ticket count shows, while his deals and the amount he owes read Hidden, because this person has no access to them in the CRM or ERPNext."
       />
     </div>
   </Section>
@@ -123,11 +123,14 @@ const page = 'Product';
     </Split>
   </Section>
 
-  <Section id="reply">
-    <Split flip weight="even">
-      <Eyebrow>The reply</Eyebrow>
-      <h2>Your best answer, <em>one key away</em>.</h2>
-      <p class="lede">Type / in the reply box and pick a saved reply. The customer's first name fills itself in.</p>
+  <Section id="reply" narrow>
+    <SectionHead
+      label="The reply"
+      lede="Type / in the reply box and pick a saved reply. The customer's first name fills itself in."
+    >
+      Your best answer, <em>one key away</em>.
+    </SectionHead>
+    <div class="reveal stack">
       <Checks
         items={[
           'The words drop into the box, and you can change them before you press Send.',
@@ -135,12 +138,7 @@ const page = 'Product';
           'Writing late at night? Use Send later and it goes at 10 tomorrow.',
         ]}
       />
-      <Shot
-        slot="visual"
-        src={savedReply}
-        alt="A slash typed in the reply box opens the list of saved replies. Each shows its short name and its words, with a small first name chip where the customer's name will go."
-      />
-    </Split>
+    </div>
   </Section>
 
   <Section id="resolved" tone="paper" narrow>
@@ -150,7 +148,7 @@ const page = 'Product';
     >
       Done, until the customer <em>writes again</em>.
     </SectionHead>
-    <div class="reveal resolved">
+    <div class="reveal stack">
       <Checks
         items={[
           'If Aakash writes again, the chat opens again by itself.',
@@ -165,14 +163,14 @@ const page = 'Product';
   </Section>
 
   <Section id="look-back">
-    <Split weight="even">
-      <Eyebrow>Looking back</Eyebrow>
-      <h2>See who did what, <em>and when</em>.</h2>
-      <p class="lede">Every chat keeps a trail: who assigned it, who resolved it, when a waiting alert went out.</p>
-      <p>
-        Home shows your day at a glance: chats assigned to you, unread, waiting for a reply and not yet assigned.
+    <Split flip weight="even">
+      <Eyebrow>Home</Eyebrow>
+      <h2>What is waiting for you, <em>right now</em>.</h2>
+      <p class="lede">
+        Home counts your open tasks and your chats: assigned to you, unread, waiting for a reply, not yet assigned.
         Tap a tile and the inbox opens on that list.
       </p>
+      <p>And to look back, every chat keeps a trail of who assigned it, who resolved it and when a waiting alert went out.</p>
       <Shot
         slot="visual"
         src={home}
@@ -182,7 +180,7 @@ const page = 'Product';
   </Section>
 
   <Section id="numbers" tone="paper">
-    <Split flip weight="text">
+    <Split weight="text">
       <Eyebrow>Your numbers</Eyebrow>
       <h2>Keep your numbers. <em>Scan</em> and start.</h2>
       <p class="lede">Link each WhatsApp number by scanning a QR code with its phone, as you would for WhatsApp Web.</p>
@@ -206,7 +204,7 @@ const page = 'Product';
   </Section>
 
   <Section id="groups">
-    <Split weight="even">
+    <Split flip weight="even">
       <Eyebrow>Customer groups</Eyebrow>
       <h2>One group, <em>one chat</em>.</h2>
       <p class="lede">When Sales and Support are both in a customer's group, NaradWa shows it once. Reply as either number.</p>
@@ -217,13 +215,13 @@ const page = 'Product';
       <Shot
         slot="visual"
         src={groupReplyAs}
-        alt="The Monsoon orders group, with Sales and Support both in it. The Reply as menu is open beside Send, offering Sales or Support, and says the choice is remembered for this group."
+        alt="The Monsoon orders group, with Sales and Support both in it. The Reply as menu is open above the reply box, offering Sales or Support, and says the choice is remembered for this group. Beside it, the chat's details list both numbers and the first member, Meera Iyer."
       />
     </Split>
   </Section>
 
   <Section id="team" tone="forest">
-    <SectionHead label="Team and access" lede="The owner sees everything. Each person works the numbers you give them, and any chat you assign them.">
+    <SectionHead label="Team and access" lede="The owner sees everything.">
       Sales sees sales. Support sees <em>support</em>.
     </SectionHead>
   </Section>
@@ -274,7 +272,7 @@ const page = 'Product';
       <Checks
         items={[
           'Phone alerts for new messages, and when a chat is given to you.',
-          'Record a voice note and send it from the phone.',
+          'On an Android phone, record a voice note and send it from the app.',
         ]}
       />
       <Shot
@@ -282,7 +280,7 @@ const page = 'Product';
         src={phoneInbox}
         narrow
         sizes="(min-width: 980px) 352px, min(352px, 100vw)"
-        alt="The NaradWa inbox on a phone: chats from Kavya Nair, Aakash Shah, Shah Traders dealers, Meera Iyer and others, each tagged Sales or Support, with Home, Inbox and Contacts along the bottom."
+        alt="The NaradWa inbox on a phone: chats from Kavya Nair, Aakash Shah, Shah Traders dealers, Meera Iyer, Arjun Mehta, Rohan Gupta and Vikram Rao, each tagged Sales or Support, with Home, Inbox and Contacts along the bottom."
       />
     </Split>
   </Section>
@@ -294,7 +292,7 @@ const page = 'Product';
   .hero-shot {
     margin-block-start: var(--space-8);
   }
-  .resolved {
+  .stack {
     display: grid;
     gap: var(--space-6);
     max-inline-size: var(--measure);

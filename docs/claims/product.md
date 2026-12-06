@@ -6,6 +6,7 @@ The table lists each claim and the chapter that proves it.
 
 | Claim | Chapter |
 |---|---|
+| Main picture's caption: seen by a sales teammate, the ticket count shows; deals and the amount owed read Hidden, because that person has no access to them in the CRM or ERPNext | 10-integrations, contact hub: "Money and 'open in app' links follow the signed-in user's own permission" ("Hidden", "No CRM access", "No ERPNext access"); 07-contacts-and-people, "Who sees money and email on the contact page". The picture is taken signed in as the demo's sales user. |
 | A customer's message lands in the shared inbox, not on one handset | 01-product-overview, "The problems it solves"; 04-inbox-and-chats, "Inbox layout (laptop)" |
 | A chat carries the name of the number it came to (Sales or Support) | 03-numbers-and-connection, "Name, tag and colour"; 04-inbox-and-chats, "Chat list rows" |
 | The inbox shows how long the customer has waited for a person's reply, in minutes then hours | 04-inbox-and-chats, "Waiting (needs reply)" |
@@ -24,8 +25,8 @@ The table lists each claim and the chapter that proves it.
 | A resolved chat opens again by itself when the customer writes | 04-inbox-and-chats, "Chat status", auto-reopen |
 | Pending means waiting on something; Snooze puts a chat away until a time | 04-inbox-and-chats, "Chat status" and "Snooze" |
 | A ticket or a lead from a chat with a click; works with CRM, Helpdesk and ERPNext | 10-integrations; 18-marketing-and-sales-messages, "Frappe and ERPNext users" |
+| Home counts your open tasks and your chats: assigned to you, unread, waiting for a reply, not yet assigned; a tile opens that list | 04-inbox-and-chats, "Home screen" |
 | Every chat keeps a trail: who assigned, who resolved, when a waiting alert went out | 04-inbox-and-chats, "Chat activity trail" |
-| Home shows assigned to me, unread, waiting for a reply, unassigned; a tile opens that list | 04-inbox-and-chats, "Home screen" |
 | Link a number by scanning a QR code with its phone, as for WhatsApp Web | 03-numbers-and-connection, "Link a number by QR code"; 01-product-overview, "What NaradWa is" |
 | Choose how much past history comes in: 7, 30 or 90 days | 03-numbers-and-connection, "Past chats (history) at linking" |
 | See whether each number is connected and how busy it was today | 03-numbers-and-connection, "Number status"; 04-inbox-and-chats, "Home screen" (Numbers) |
@@ -33,7 +34,6 @@ The table lists each claim and the chapter that proves it.
 | A group that Sales and Support are both in shows once; reply as either number | 06-groups, "Shared groups: one chat, +N and Reply as" |
 | Manage members and group settings; add one person to many groups; one message to many groups | 06-groups, "Manage group" and "Add people ... Add to groups"; 09-automation-and-bulk, "Group messages" |
 | Sales sees sales. Support sees support. The owner sees everything. | 18-marketing-and-sales-messages, "Feature to benefit lines" (Roles and access) |
-| Each person works the numbers you give them; assigning a chat opens it for that person | 03-numbers-and-connection, "Who can use a number"; 04-inbox-and-chats, "Assignment" |
 | Rules: assign new chats in turn, answer a keyword, flag a message that says refund, tell someone when a customer has waited too long | 09-automation-and-bulk, "Rules", "Auto-assignment", "Auto-replies", "Waiting timers and escalations"; 04-inbox-and-chats, "Flags" |
 | One switch pauses every automatic message | 09-automation-and-bulk, "The automatic send queue" |
 | Out-of-hours reply tells the customer when you open; the chat still waits for a person | 09-automation-and-bulk, "Auto-replies" and the chapter's second idea ("A machine is not a reply") |
@@ -41,4 +41,4 @@ The table lists each claim and the chapter that proves it.
 | WhatsApp alerts from records: invoice due, order shipped, ticket updated | 09-automation-and-bulk, "WhatsApp alerts from your records"; 18-marketing-and-sales-messages |
 | Add NaradWa to the home screen of an Android phone or an iPhone from the browser | 11-phone-app-and-notifications, "Install NaradWa on a phone" |
 | Phone alerts for new messages and when a chat is given to you | 11-phone-app-and-notifications, "Phone alerts for new messages" and "Phone alerts about you" |
-| Record a voice note and send it from the phone | 11-phone-app-and-notifications, "Voice notes from the phone" |
+| On an Android phone, record a voice note and send it from the app | 11-phone-app-and-notifications, "Voice notes from the phone" (Android checked 2026-11-25/26). Note: recording on an iPhone is still on the chapter's pending-check list, so the page names Android only. |

@@ -9,7 +9,7 @@
 // NW_DEMO_FILE, read at run time (the sales agent's entry). No login is written in this file.
 //
 // What the camera does, and nothing more: it signs in, opens screens, opens a chat, opens a menu
-// or the saved-reply list, scrolls a list and crops. It never sends, saves or changes anything.
+// or a list, scrolls and crops. It never sends, saves or changes anything.
 // The demo serves no live-update socket on this port, so the page's socket is answered here with
 // a bare "connected" handshake; otherwise the app shows its "Live updates paused" notice, which
 // is about the demo's set-up, not about the product.
@@ -86,14 +86,90 @@ const browser = await chromium.launch();
 try {
   const page = await newPage(browser, { width: 1440, height: 900 });
 
-  // inbox.png: the whole inbox, Aakash Shah's chat open, his details beside it. The window is
-  // a little shorter so the list ends on the made-up people's last chat.
-  await page.setViewportSize({ width: 1440, height: 846 });
+  // inbox.png: the whole inbox, Aakash Shah's chat open, his details beside it. The list is
+  // scrolled one row and the window cut to end on a whole row, the Vikram Rao chat on Support,
+  // so no person shows twice (he writes to both numbers) and no row is half hidden.
   await page.goto(`${BASE}/naradwa/inbox/${AAKASH}`);
   await settle(page, 5000);
   await tidyList(page, 250, 500);
-  await page.mouse.move(1439, 845); // out of the way: no hover menu on a message
-  await shot(page, 'inbox.png');
+  const rowBottom = await page
+    .getByText('Vikram Rao')
+    .first()
+    .evaluate((el) => el.closest('a, li, [role="option"], [role="button"]').getBoundingClientRect().bottom);
+  // The window is made taller than that row, so the round "new chat" button (which floats at the
+  // bottom of the list) sits below it, and the picture is cut at the row's foot.
+  await page.setViewportSize({ width: 1440, height: Math.round(rowBottom + 120) });
+  await settle(page, 1500);
+  // The conversation is scrolled (newest first) to the first place where no message is cut by the
+  // top edge, none sits under the floating date at the top, and none is cut by the picture's foot.
+  const chatScroll = await page
+    .getByText('The last delivery was short')
+    .first()
+    .evaluate((el, line) => {
+      let box = el.parentElement;
+      while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) {
+        box = box.parentElement;
+      }
+      const sticky = (n) => {
+        for (let e = n; e && e !== box; e = e.parentElement) if (getComputedStyle(e).position === 'sticky') return true;
+        return false;
+      };
+      const cards = [...box.querySelectorAll('*')].filter((n) => {
+        const cs = getComputedStyle(n);
+        return (
+          parseFloat(cs.borderTopLeftRadius) >= 10 &&
+          !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) &&
+          n.getBoundingClientRect().height >= 28 &&
+          n.textContent.trim() &&
+          !sticky(n)
+        );
+      });
+      const chips = [...box.querySelectorAll('*')].filter((n) => {
+        const cs = getComputedStyle(n);
+        return cs.position === 'sticky' && n.textContent.trim();
+      });
+      // The chat's title bar floats over the top of the conversation: its foot is the real top.
+      let bar = [...document.querySelectorAll('div, span, p')].find((n) => /^via\s/.test(n.textContent.trim()) && n.children.length === 0);
+      while (bar && bar.getBoundingClientRect().width < 600) bar = bar.parentElement;
+      const ok = () => {
+        const top = bar.getBoundingClientRect().bottom;
+        const clearTop = cards.every((n) => {
+          const r = n.getBoundingClientRect();
+          return !(r.top < top + 52 && r.bottom > top - 40);
+        });
+        const clearFoot = [...cards, ...chips].every((n) => {
+          const r = n.getBoundingClientRect();
+          return !(r.top < line && r.bottom > line - 8);
+        });
+        return clearTop && clearFoot;
+      };
+      for (let s = box.scrollHeight - box.clientHeight; s >= 0; s--) {
+        box.scrollTop = s;
+        if (ok()) return s;
+      }
+      return -1;
+    }, rowBottom);
+  console.log('chat scrolled to', chatScroll);
+  if (chatScroll < 0) throw new Error('No clean place to scroll the conversation to');
+  // The details beside it are scrolled so the picture's foot falls in the space under the notes box,
+  // the end of a section, rather than through a heading.
+  const panelScroll = await page
+    .getByText('Purchase Manager at Shah Traders')
+    .first()
+    .evaluate((el, line) => {
+      let box = el.parentElement;
+      while (box && !(box.scrollHeight > box.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(box).overflowY))) {
+        box = box.parentElement;
+      }
+      const note = box.querySelector('textarea');
+      const want = Math.max(0, box.scrollTop + note.getBoundingClientRect().bottom - (line - 10));
+      box.scrollTop = want;
+      return want;
+    }, rowBottom);
+  console.log('details scrolled to', panelScroll);
+  await settle(page, 800);
+  await page.mouse.move(1439, 10); // out of the way: no hover menu on a message
+  await shot(page, 'inbox.png', { x: 0, y: 0, width: 1440, height: Math.round(rowBottom) });
   await page.setViewportSize({ width: 1440, height: 900 });
   await settle(page, 800);
 
@@ -104,18 +180,18 @@ try {
   await page.getByRole('button', { name: 'Private note' }).click();
   await settle(page, 500);
 
-  // saved-reply.png: "/" in the reply box opens the saved replies. Nothing is picked or sent.
-  await page.getByLabel('Message', { exact: true }).fill('/');
-  await settle(page, 1500);
-  await shot(page, 'saved-reply.png', { x: 444, y: 462, width: 640, height: 438 });
-  await page.getByLabel('Message', { exact: true }).fill('');
-
   // group-reply-as.png: a group both numbers are in, as one chat; "Reply as" opened.
   await page.getByText(GROUP).first().click();
   await settle(page, 4000);
   await page.getByRole('button', { name: /^Reply as Sales/ }).click();
   await settle(page, 1000);
-  await shot(page, 'group-reply-as.png', { x: 444, y: 0, width: 988, height: 900 });
+  // Cut under the first member's whole row, inside the gap before the next one, so no row is half
+  // shown; the reply box above the cut stays whole.
+  const member = await page
+    .getByText('Meera Iyer')
+    .last()
+    .evaluate((el) => el.closest('li').getBoundingClientRect().bottom);
+  await shot(page, 'group-reply-as.png', { x: 444, y: 0, width: 988, height: Math.min(900, Math.round(member + 6)) });
   await page.keyboard.press('Escape');
 
   // home.png and numbers.png: the Home screen, and its list of numbers.
@@ -126,13 +202,14 @@ try {
   const note = page.getByText('Groups shared by several numbers are counted under each.');
   await note.scrollIntoViewIfNeeded();
   await settle(page, 800);
-  const top = (await sales.boundingBox()).y - 22;
+  // Start on the hairline above the Sales row, a clean line across the card.
+  const top = (await sales.evaluate((el) => el.closest('a, li, button, [role="button"]').getBoundingClientRect().top)) - 1;
   const bottom = (await note.boundingBox()).y + 40;
   await shot(page, 'numbers.png', { x: 381, y: top, width: 736, height: bottom - top });
   await page.context().close();
 
-  // phone-inbox.png: the same inbox on a phone.
-  const phone = await newPage(browser, { width: 390, height: 844 }, true);
+  // phone-inbox.png: the same inbox on a phone, cut before Vikram Rao's second chat shows.
+  const phone = await newPage(browser, { width: 390, height: 740 }, true);
   await phone.goto(`${BASE}/naradwa/inbox`);
   await settle(phone, 5000);
   await tidyList(phone, 195, 500);
