@@ -1,0 +1,149 @@
+---
+// One guide: the question as the h1, the short answer straight under it, the article from its
+// Markdown file, its sources and review date, then the closing card. Every guide in
+// src/content/guides/ gets a page here; nothing else needs to change to add one.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../components/layout/Base.astro';
+import Closing from '../../components/ui/Closing.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Prose from '../../components/ui/Prose.astro';
+import Reviewed from '../../components/ui/Reviewed.astro';
+import Section from '../../components/ui/Section.astro';
+import Sources from '../../components/ui/Sources.astro';
+import { isPlaceholder } from '../../lib/placeholders';
+import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+}
+
+const { entry } = Astro.props;
+const g = entry.data;
+const { Content } = await render(entry);
+const path = `/guides/${entry.id}/`;
+const page = `Guide: ${g.title}`;
+const founder = site.founder.name;
+const named = !isPlaceholder(founder);
+---
+
+<Base
+  title={g.title}
+  description={g.description}
+  path={path}
+  page={page}
+  jsonLd={[
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides/' },
+      { name: g.title, path },
+    ]),
+    articleJsonLd({ title: g.title, description: g.description, path, lastReviewed: g.lastReviewed }),
+  ]}
+>
+  <Section id="guide">
+    <article class="guide">
+      <header class="guide-head">
+        <Eyebrow>Guide</Eyebrow>
+        <h1>{g.question}</h1>
+        <p class="answer" data-answer>{g.answer}</p>
+        <div class="meta">
+          {
+            named ? (
+              <p data-author>
+                By <a href="/about/">{founder}</a>, {site.founder.role}, {site.company}
+              </p>
+            ) : (
+              <p data-author>
+                By the team at <a href="/about/">{site.company}</a>
+              </p>
+            )
+          }
+          <Reviewed date={g.lastReviewed} />
+        </div>
+      </header>
+      <div class="guide-body">
+        <Prose><Content /></Prose>
+        <div class="guide-sources">
+          <Sources items={g.sources} />
+        </div>
+        <span class="read-mark" data-read-mark aria-hidden="true"></span>
+      </div>
+    </article>
+  </Section>
+
+  <Closing page={page} />
+</Base>
+
+<script>
+  import '../../scripts/read-depth.ts';
+</script>
+
+<style>
+  .guide-head {
+    display: grid;
+    justify-items: start;
+  }
+  /* The h1 is a whole question, so it takes the section-headline size and a wider line, which
+     keeps it to two lines at 1280 px. */
+  h1 {
+    margin-block-start: var(--space-5);
+    max-inline-size: 21em;
+    font-size: var(--text-h2);
+    line-height: var(--leading-h2);
+    letter-spacing: var(--tracking-h2);
+    text-wrap: balance;
+  }
+  /* The short answer: the first thing to read, marked with the saffron rule. */
+  .answer {
+    margin-block-start: var(--space-6);
+    max-inline-size: var(--measure);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--saf);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-4);
+    inline-size: 100%;
+    max-inline-size: var(--measure);
+    border-block-start: 1px solid var(--line);
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .guide-body {
+    position: relative;
+    margin-block-start: var(--space-8);
+    max-inline-size: var(--measure);
+  }
+  .guide-sources {
+    margin-block-start: var(--space-8);
+  }
+  /* Three quarters of the way down the article: read-depth.ts counts a read when this shows. */
+  .read-mark {
+    position: absolute;
+    inset-block-start: 75%;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: 1px;
+    pointer-events: none;
+  }
+  @media (min-width: 980px) {
+    .answer {
+      margin-block-start: var(--space-7);
+    }
+    .guide-body {
+      margin-block-start: var(--space-9);
+    }
+  }
+</style>

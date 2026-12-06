@@ -1,0 +1,80 @@
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, test } from 'vitest';
+import { GUIDES } from '../../src/data/nav';
+import { loadPages } from './dist';
+import { expectPage } from './expect-page';
+
+// Every guide is one Markdown file in src/content/guides/ and one entry in GUIDES (src/data/nav.ts).
+const DIR = fileURLToPath(new URL('../../src/content/guides/', import.meta.url));
+const ids = readdirSync(DIR)
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => f.replace(/\.md$/, ''));
+const paths = ids.map((id) => `/guides/${id}/`);
+const pages = loadPages();
+const pageAt = (path: string) => pages.find((p) => p.path === path)!;
+const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+test('there are guides to check', () => {
+  expect(ids.length).toBeGreaterThanOrEqual(3);
+});
+
+test('every guide file has an item in GUIDES, and every item has a file', () => {
+  expect(GUIDES.map((g) => g.path).sort()).toEqual([...paths].sort());
+});
+
+test('/guides/ links to every guide', () => {
+  const index = pageAt('/guides/');
+  expect(index, 'no built page at /guides/').toBeDefined();
+  const hrefs = new Set(index.root.querySelectorAll('main a[href]').map((a) => a.getAttribute('href')));
+  expect(paths.filter((p) => !hrefs.has(p))).toEqual([]);
+});
+
+describe.each(paths)('%s', (path) => {
+  test('has the guide shape', () => {
+    expectPage(path, { sections: ['guide', 'closing'], lastReviewed: true, sourcesMin: 2 });
+  });
+
+  test('the h1 is a question', () => {
+    expect(squash(pageAt(path).root.querySelector('h1')!.text)).toMatch(/\?$/);
+  });
+
+  test('the answer under the h1 is at most two sentences and 60 words', () => {
+    const el = pageAt(path).root.querySelector('[data-section="guide"] [data-answer]');
+    expect(el, '[data-answer]').not.toBeNull();
+    const text = squash(el!.text);
+    const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    expect(sentences.length).toBeLessThanOrEqual(2);
+    expect(text.split(' ').length).toBeLessThanOrEqual(60);
+  });
+
+  test('the body has a table', () => {
+    expect(pageAt(path).root.querySelector('[data-section="guide"] table')).not.toBeNull();
+  });
+
+  test('has a heading "Where NaradWa fits"', () => {
+    const heads = pageAt(path)
+      .root.querySelectorAll('[data-section="guide"] :is(h2, h3)')
+      .map((h) => squash(h.text));
+    expect(heads).toContain('Where NaradWa fits');
+  });
+
+  test('the author line links to /about/', () => {
+    expect(pageAt(path).root.querySelector('[data-section="guide"] [data-author] a[href="/about/"]')).not.toBeNull();
+  });
+
+  test('carries a JSON-LD Article that parses', () => {
+    const blocks = pageAt(path)
+      .root.querySelectorAll('script[type="application/ld+json"]')
+      .map((s) => JSON.parse(s.text) as Record<string, unknown>);
+    const article = blocks.find((b) => b['@type'] === 'Article');
+    expect(article, 'an Article block').toBeDefined();
+    expect(article!.headline).toBeTruthy();
+    expect(article!.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(JSON.stringify(article)).not.toContain('TODO:');
+  });
+
+  test('carries the read-depth marker', () => {
+    expect(pageAt(path).root.querySelectorAll('[data-read-mark]')).toHaveLength(1);
+  });
+});

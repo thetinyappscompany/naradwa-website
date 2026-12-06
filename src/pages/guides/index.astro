@@ -1,28 +1,73 @@
 ---
-// Stub: Task 17 replaces this page with the real Guides page.
+// The guides index: every guide in src/content/guides/, in its `order`, as one linked card.
+// Adding a guide is adding its Markdown file and its GUIDES entry; this page needs no change.
+import { getCollection } from 'astro:content';
 import Base from '../../components/layout/Base.astro';
-import CtaPair from '../../components/ui/CtaPair.astro';
+import Card from '../../components/ui/Card.astro';
+import Closing from '../../components/ui/Closing.astro';
+import Grid from '../../components/ui/Grid.astro';
+import PageHero from '../../components/ui/PageHero.astro';
 import Section from '../../components/ui/Section.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import { longDate, isoDate } from '../../lib/dates';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const PAGE = 'Guides';
 ---
 
 <Base
   title="Guides for teams that use WhatsApp"
-  description="Plain guides for teams that talk to customers on WhatsApp. The first guides are being written and will be listed here."
+  description="Plain answers for teams that sell and serve customers on WhatsApp: sharing one number, the linked-device limit, and which route fits your team."
   path="/guides/"
-  page="Guides"
+  page={PAGE}
+  jsonLd={[
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides/' },
+    ]),
+  ]}
 >
-  <Section id="stub" narrow>
-    <h1>Guides for <em>WhatsApp teams</em></h1>
-    <p class="lede">This page will list our guides as they are written.</p>
-    <div class="actions"><CtaPair page="Guides" place="stub" /></div>
+  <Section id="hero">
+    <PageHero
+      page={PAGE}
+      label="Guides"
+      lede="For owners and team heads who run sales and service on WhatsApp. Each guide answers the question first."
+    >
+      <Fragment slot="title">Plain answers for teams on <em>WhatsApp</em></Fragment>
+    </PageHero>
   </Section>
+
+  <Section id="list" tone="paper">
+    <SectionHead
+      label="Read by question"
+      lede="Facts are checked against WhatsApp's and Meta's own pages, with the date we checked them."
+    >
+      Start with the question <em>you have</em>
+    </SectionHead>
+    <div class="reveal">
+      <Grid cols={2} as="ul">
+        {
+          guides.map((g) => (
+            <Card as="li" tone="bone" href={`/guides/${g.id}/`}>
+              <h3>{g.data.listed?.heading ?? g.data.question}</h3>
+              <p>{g.data.listed?.line ?? g.data.description}</p>
+              <p class="checked">
+                Last reviewed <time datetime={isoDate(g.data.lastReviewed)}>{longDate(g.data.lastReviewed)}</time>
+              </p>
+            </Card>
+          ))
+        }
+      </Grid>
+    </div>
+  </Section>
+
+  <Closing page={PAGE} />
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
-  }
-  .actions {
-    margin-block-start: var(--space-6);
+  .checked {
+    font-size: var(--text-sm);
+    color: var(--muted);
   }
 </style>

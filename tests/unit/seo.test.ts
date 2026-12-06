@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import {
+  articleJsonLd,
   breadcrumbJsonLd,
   canonical,
   checkDescription,
@@ -65,4 +66,27 @@ test('breadcrumbJsonLd lists each step with its position and absolute address', 
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://naradwa.com/' },
     { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://naradwa.com/guides/' },
   ]);
+});
+
+test('articleJsonLd describes a guide with its dates, publisher and address', () => {
+  const a = articleJsonLd({
+    title: 'One number, many people',
+    description: 'How several people can answer one WhatsApp Business number.',
+    path: '/guides/x/',
+    lastReviewed: new Date('2026-12-06'),
+  }) as Record<string, any>;
+  expect(a['@context']).toBe('https://schema.org');
+  expect(a['@type']).toBe('Article');
+  expect(a.headline).toBe('One number, many people');
+  expect(a.description).toContain('WhatsApp Business');
+  expect(a.url).toBe('https://naradwa.com/guides/x/');
+  expect(a.mainEntityOfPage).toBe('https://naradwa.com/guides/x/');
+  expect(a.dateModified).toBe('2026-12-06');
+  expect(a.inLanguage).toBe('en-IN');
+  expect(a.publisher).toEqual({ '@type': 'Organization', name: 'The Tiny Apps Company' });
+});
+test('articleJsonLd never prints a placeholder as the author', () => {
+  const a = articleJsonLd({ title: 't', description: 'd', path: '/guides/x/', lastReviewed: new Date('2026-12-06') });
+  expect(JSON.stringify(a)).not.toContain('TODO:');
+  expect((a as Record<string, any>).author.name).toBeTruthy();
 });

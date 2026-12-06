@@ -1,4 +1,5 @@
 import { site } from '../site.config';
+import { isPlaceholder } from './placeholders';
 
 const BRAND = site.name;
 const TITLE_MAX = 60;
@@ -74,5 +75,28 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]): objec
       name: step.name,
       item: canonical(step.path),
     })),
+  };
+}
+
+/**
+ * A guide as an Article: headline, dates, author and publisher. The author is the founder by
+ * name; while that name is still a placeholder, the company stands as author, so "TODO:" never
+ * reaches a search engine.
+ */
+export function articleJsonLd(g: { title: string; description: string; path: string; lastReviewed: Date }): object {
+  const url = canonical(g.path);
+  const company = { '@type': 'Organization', name: site.company };
+  const founder = site.founder.name;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'en-IN',
+    dateModified: g.lastReviewed.toISOString().slice(0, 10),
+    author: isPlaceholder(founder) ? company : { '@type': 'Person', name: founder, url: canonical('/about/') },
+    publisher: company,
   };
 }

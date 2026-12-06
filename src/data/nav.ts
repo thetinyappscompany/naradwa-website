@@ -32,5 +32,9 @@ export const TRADES: NavItem[] = [
   { label: 'Logistics', path: '/for/logistics/' },
 ];
 
-/** Filled as guides are written. */
-export const GUIDES: NavItem[] = [];
+/** One entry per guide file in src/content/guides/ (tests/site/guides.test.ts checks the two match). */
+export const GUIDES: NavItem[] = [
+  { label: 'Many users on one number', path: '/guides/whatsapp-business-multiple-users/' },
+  { label: 'More than 4 linked devices', path: '/guides/whatsapp-business-more-than-4-devices/' },
+  { label: 'Which WhatsApp route fits', path: '/guides/whatsapp-app-vs-api-vs-shared-inbox/' },
+];
