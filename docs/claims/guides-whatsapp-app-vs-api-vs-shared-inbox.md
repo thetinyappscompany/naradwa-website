@@ -14,5 +14,5 @@
 | As of December 2026 API groups are invite-only, up to 8 people, created by the business; the official API cannot be added into existing customer groups (also the answer line, the groups row and the "main catch" cell). | facts-sheet.md §F |
 | Coexistence: "Group chats will not be synchronized"; groups stay in the app only; broadcast lists switched off. | facts-sheet.md §I |
 | A shared inbox linked the way WhatsApp Web is linked is an unofficial connection, not the official route. | 03-numbers-and-connection, "Link a number by QR code" (the dialog's own words: "This is an unofficial WhatsApp connection."); answers.md (`official`); ruling R32 |
-| WhatsApp can restrict any number that sends automated messages, with any tool. | answers.md (`restricted`); facts-sheet.md §D. Ruling R32 asks for "bulk or automated"; "bulk" is not on this page's never-say allow-list, see the task report. |
+| WhatsApp can restrict any number that sends bulk or automated messages, with any tool. | answers.md (`restricted`); facts-sheet.md §D; ruling R32 and the Concern A ruling (guide 3 joins the `bulk` allow-list) |
 | A linked device shows the same chats as the phone (also the table cells "Every device sees every chat"). | Not quoted from a source: this is how linked devices work (ruling R39). Re-check on publishing day. |

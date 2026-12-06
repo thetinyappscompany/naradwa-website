@@ -48,7 +48,7 @@ export const neverSay: Rule[] = [
     name: 'safe-claims',
     patterns: [{ re: /\bno[- ]ban\b|\bban[- ]proof|\banti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
   },
-  { name: 'bulk', patterns: [{ re: /\bbulk\b/i, allow: ['/', HC, '/for/*', G6] }] },
+  { name: 'bulk', patterns: [{ re: /\bbulk\b/i, allow: ['/', HC, '/for/*', G3, G6] }] },
   { name: 'blast', patterns: [{ re: /\bblast|mass messag/i }] },
   {
     name: 'not-built',

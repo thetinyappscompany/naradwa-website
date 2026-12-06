@@ -91,3 +91,11 @@ test('guide 3 keeps the date on its groups facts and claims no route "made for" 
   expect(text).not.toContain('the route made for that');
   expect(text).not.toContain('API groups are new');
 });
+
+test('guide 3 carries the full risk line, and "bulk" only there', () => {
+  const g3 = pageAt('/guides/whatsapp-app-vs-api-vs-shared-inbox/');
+  const text = squash(g3.root.querySelector('[data-section="guide"]')!.text);
+  const line = 'WhatsApp can restrict any number that sends bulk or automated messages, with any tool.';
+  expect(text).toContain(line);
+  expect(text.replace(line, '')).not.toMatch(/\bbulk\b/i);
+});

@@ -41,9 +41,9 @@ test('safe claims are banned everywhere', () => {
     expect(rules(t, G6)).toEqual(['safe-claims']);
   }
 });
-test('bulk is allowed on the home page, the honest page, industries and guide 6', () => {
+test('bulk is allowed on the home page, the honest page, industries, guide 3 and guide 6', () => {
   expect(rules('bulk sending', '/pricing/')).toEqual(['bulk']);
-  for (const p of ['/', HC, '/for/travel/', G6]) expect(findBanned('bulk sending', p)).toEqual([]);
+  for (const p of ['/', HC, '/for/travel/', G3, G6]) expect(findBanned('bulk sending', p)).toEqual([]);
 });
 test('blast and mass messaging are banned everywhere', () => {
   expect(rules('blast your list', '/')).toEqual(['blast']);

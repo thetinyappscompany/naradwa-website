@@ -53,7 +53,7 @@ A shared inbox of this kind links your number the way WhatsApp Web is linked, us
 
 You keep your number, your chats and your groups, and WhatsApp charges no per-message fee on this route. The phone that owns the number must stay switched on and open WhatsApp from time to time.
 
-There is a risk to weigh as well. A shared inbox linked the way WhatsApp Web is linked is an unofficial connection, not the official route. WhatsApp can restrict any number that sends automated messages, with any tool. Read [how NaradWa connects to WhatsApp](/how-naradwa-connects/) for the full picture before you choose this route.
+There is a risk to weigh as well. A shared inbox linked the way WhatsApp Web is linked is an unofficial connection, not the official route. WhatsApp can restrict any number that sends bulk or automated messages, with any tool. Read [how NaradWa connects to WhatsApp](/how-naradwa-connects/) for the full picture before you choose this route.
 
 ## The three side by side
 
