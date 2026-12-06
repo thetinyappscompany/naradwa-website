@@ -49,6 +49,7 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <script is:inline>
       document.documentElement.classList.add('js');
       // Fail safe: unless reveal.ts says it is running, show every block in its finished state.
+      // Trade-off: on a connection slower than the timer, reveals are simply off for that visit.
       setTimeout(function () {
         if (!document.documentElement.dataset.reveal) document.documentElement.classList.add('reveal-off');
       }, 2500);

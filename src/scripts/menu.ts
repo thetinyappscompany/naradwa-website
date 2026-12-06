@@ -43,6 +43,9 @@ if (button && sheet) {
     sheet.toggleAttribute('inert', !open);
     root.classList.toggle('menu-open', open);
     for (const el of behind()) el.toggleAttribute('inert', open);
+    // The phone bar keeps its own state: it hears this, goes inert while the menu is open, and
+    // afterwards returns to whatever its own rules say (shown, or hidden and still inert).
+    document.dispatchEvent(new CustomEvent('nw:menu', { detail: { open } }));
     if (open) sheet.querySelector<HTMLElement>('a[href]')?.focus({ preventScroll: true });
     else if (returnFocus) button.focus({ preventScroll: true });
   };

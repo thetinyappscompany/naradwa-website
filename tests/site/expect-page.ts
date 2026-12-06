@@ -13,11 +13,12 @@ export interface PageShape {
 }
 
 let cache: Page[] | undefined;
-const pages = () => (cache ??= loadPages());
+// The real build is read once; a given folder (used by the helper's own tests) is read each call.
+const pages = (dist?: string) => (dist ? loadPages(dist) : (cache ??= loadPages()));
 
-/** Asserts a built page exists and has the shape a page task promised. */
-export function expectPage(path: string, o: PageShape): void {
-  const page = pages().find((p) => p.path === path);
+/** Asserts a built page exists and has the shape a page task promised. `dist` defaults to the real build. */
+export function expectPage(path: string, o: PageShape, dist?: string): void {
+  const page = pages(dist).find((p) => p.path === path);
   expect(page, `no built page at ${path}`).toBeDefined();
   const root = page!.root;
 

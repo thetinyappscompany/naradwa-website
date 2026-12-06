@@ -39,3 +39,13 @@ const pairs: [string, string][] = [
 test.each(pairs)('--%s on --%s reaches 4.5:1 for body text', (fg, bg) => {
   expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
 });
+
+// A link's resting underline is drawn in one fixed colour, whatever the text colour around it,
+// so it must stand apart from both light surfaces as a non-text mark (3:1).
+test.each([
+  ['link-underline', 'bone'],
+  ['link-underline', 'paper'],
+  ['link-underline-on-forest', 'forest'],
+])('--%s on --%s reaches 3:1', (fg, bg) => {
+  expect(ratio(fg, bg)).toBeGreaterThanOrEqual(3);
+});

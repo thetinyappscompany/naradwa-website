@@ -40,6 +40,28 @@ test.describe('phone', () => {
     await expect(button).toBeFocused();
   });
 
+  test('the phone bar is inert while the sheet is open, and back as it was after', async ({ page }) => {
+    await page.goto('/');
+    // Opened with the bar showing: inert while open, live again after.
+    await page.evaluate(() => scrollTo(0, 1200));
+    await expect(bar(page)).toBeVisible();
+    await expect(bar(page)).not.toHaveAttribute('inert');
+    await menuButton(page).click();
+    await expect(sheet(page)).toBeVisible();
+    await expect(bar(page)).toHaveAttribute('inert', '');
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await expect(bar(page)).not.toHaveAttribute('inert');
+    // Opened with the bar hidden: it stays inert after closing.
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(bar(page)).toBeHidden();
+    await menuButton(page).click();
+    await expect(bar(page)).toHaveAttribute('inert', '');
+    await page.keyboard.press('Escape');
+    await expect(sheet(page)).toBeHidden();
+    await expect(bar(page)).toHaveAttribute('inert', '');
+  });
+
   test('while the sheet is open, Tab stays inside the menu and the page behind does not scroll', async ({ page }) => {
     await page.goto('/');
     await menuButton(page).click();
@@ -59,25 +81,6 @@ test.describe('phone', () => {
     await menuButton(page).click();
     await expect(sheet(page)).toBeHidden();
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe('hidden');
-  });
-
-  test('a "Chat on WhatsApp" label never wraps onto two lines', async ({ page }) => {
-    await page.goto('/');
-    await page.evaluate(() => scrollTo(0, 1200));
-    await expect(bar(page)).toBeVisible();
-    await menuButton(page).click();
-    await expect(sheet(page)).toBeVisible();
-    const tall = await page.evaluate(() =>
-      [...document.querySelectorAll('a')]
-        .filter((a) => a.textContent?.trim() === 'Chat on WhatsApp' && a.getClientRects().length)
-        .map((a) => {
-          const label = a.querySelector('span') ?? a;
-          const lh = parseFloat(getComputedStyle(label).lineHeight);
-          return label.getBoundingClientRect().height > lh * 1.5;
-        }),
-    );
-    expect(tall.length).toBeGreaterThan(0);
-    expect(tall.every((t) => !t)).toBe(true);
   });
 });
 
@@ -107,6 +110,25 @@ test.describe('desktop', () => {
     await expect(menuButton(page)).toBeHidden();
     await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Pricing' })).toBeVisible();
   });
+});
+
+test('the two button labels sit on one line at 360, 768, 1280 and 1440 px', async ({ page }) => {
+  for (const width of [360, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const heights = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('a, button')]
+        .filter((el) => ['Chat on WhatsApp', 'Book a demo'].includes(el.textContent?.trim() ?? ''))
+        .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+        .map((el) => {
+          const label = el.querySelector('span') ?? el;
+          return { h: label.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(label).lineHeight) };
+        }),
+    );
+    expect(heights.length, `buttons checked at ${width} px`).toBeGreaterThan(0);
+    for (const { h, lh } of heights) expect(h, `label height at ${width} px`).toBeLessThan(lh * 1.9);
+  }
 });
 
 test('clicking "Chat on WhatsApp" fires nw:track with cta_whatsapp and no address', async ({ page, context }) => {

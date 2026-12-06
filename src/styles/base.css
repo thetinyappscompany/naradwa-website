@@ -125,15 +125,22 @@ a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  /* At rest the underline is a 55% mix of the text colour: over 3:1 on bone and paper, so a link
-     stands apart from the words around it. Full colour and thicker on hover. Menus, the footer and
-     buttons style their own links. */
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  /* At rest the underline is one fixed colour, at least 3:1 on bone and paper whatever the text
+     colour (ink, ink-2 or muted), so a link stands apart from the words around it. Full colour and
+     thicker on hover. Menus, the footer and buttons style their own links. */
+  text-decoration-color: var(--link-underline);
   text-underline-offset: 0.2em;
 }
 a:hover {
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
+}
+/* On a forest band or card (Section and Tray mark it with data-tone) the underline turns light. */
+[data-tone='forest'] a {
+  text-decoration-color: var(--link-underline-on-forest);
+}
+[data-tone='forest'] a:hover {
+  text-decoration-color: currentColor;
 }
 
 ::selection {

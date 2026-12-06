@@ -19,7 +19,8 @@ interface Props {
 const { page, path } = Astro.props;
 const trades = site.show.industries ? TRADES : [];
 const [first, second, ...rest] = MAIN; // "Who it's for" sits after How it works
-const current = (item: NavItem) => (path === item.path || path.startsWith(item.path) ? 'page' : undefined);
+// A page and everything under it (a guide under /guides/) mark the same menu item.
+const current = (item: NavItem) => (path.startsWith(item.path) ? 'page' : undefined);
 const sheetItems = [first, second, ...rest];
 ---
 
@@ -200,6 +201,7 @@ const sheetItems = [first, second, ...rest];
     font-weight: 500;
     color: var(--ink-2);
     text-decoration: none;
+    white-space: nowrap;
   }
   /* A forest line grows under a link on hover; the current page keeps it. */
   .links > ul > li > a::after,
@@ -271,6 +273,7 @@ const sheetItems = [first, second, ...rest];
 
   .actions {
     display: flex;
+    flex: none; /* the actions never shrink, so the WhatsApp label never wraps */
     align-items: center;
     gap: var(--space-2);
     margin-inline-start: auto;
@@ -413,9 +416,26 @@ const sheetItems = [first, second, ...rest];
   }
 
   /* ---------- Widths ---------- */
-  @media (max-width: 1079.98px) {
+  @media (min-width: 980px) {
+    .brand {
+      flex: none;
+    }
+  }
+  /* From 980 to 1180 px, with "Who it's for" in the menu too, the row is tight: closer links. */
+  @media (max-width: 1179.98px) {
     .bar {
       gap: var(--space-4);
+    }
+    .links a,
+    .drop summary {
+      padding-inline: var(--space-2);
+    }
+    .links > ul > li > a::after,
+    .drop summary::after {
+      inset-inline: var(--space-2);
+    }
+    .actions {
+      gap: 0;
     }
   }
   @media (max-width: 979.98px) {

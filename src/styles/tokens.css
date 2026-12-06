@@ -20,6 +20,10 @@
   --line: rgb(11 42 32 / 0.12); /* hairlines, card edges */
   --line-2: rgb(11 42 32 / 0.2); /* stronger edge: outline buttons, inputs */
   --tint: rgb(11 42 32 / 0.05); /* hover wash */
+  /* A link's resting underline: one fixed, opaque colour, so it keeps 3:1 against bone (3.4) and
+     paper (3.7) whatever the text colour around it (tests/unit/contrast.test.ts). */
+  --link-underline: #6f857d;
+  --link-underline-on-forest: #8fa69b; /* 4.8:1 on forest */
 
   /* Type. Fluid sizes run from a 320 px phone to a 1440 px screen and stay in rem,
      so a reader's own text size still scales them. */

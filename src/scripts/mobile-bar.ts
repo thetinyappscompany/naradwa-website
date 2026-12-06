@@ -1,6 +1,6 @@
 // Shows the phone bar once the page's first button pair has scrolled up out of view, and hides
 // it while the closing section or the footer is on screen. IntersectionObserver only: no scroll
-// listeners. Hidden means inert as well as out of sight.
+// listeners. Hidden means inert as well as out of sight; so does sitting under the open menu.
 const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
 
 if (bar && 'IntersectionObserver' in window) {
@@ -14,8 +14,10 @@ if (bar && 'IntersectionObserver' in window) {
   const update = () => {
     const show = pairGone && endsInView.size === 0;
     bar.toggleAttribute('data-shown', show);
-    bar.toggleAttribute('inert', !show);
+    // While the phone menu is open the bar sits under the sheet and must not be reached either.
+    bar.toggleAttribute('inert', !show || document.documentElement.classList.contains('menu-open'));
   };
+  document.addEventListener('nw:menu', update);
 
   if (pair) {
     new IntersectionObserver(([entry]) => {
