@@ -87,3 +87,14 @@ test('axe finds no serious or critical issue', async ({ page }) => {
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 });
+
+test('the waiting pill shows whole minutes, never a seconds clock', async ({ page }) => {
+  await page.goto(URL);
+  const pills = page.locator('.pill.waiting');
+  expect(await pills.count()).toBeGreaterThan(0);
+  const texts = (await pills.allTextContents()).map((t) => t.trim());
+  for (const t of texts) {
+    expect(t).toMatch(/^Waiting\s*\d+ min$/);
+    expect(t).not.toMatch(/\d:\d\d/);
+  }
+});
