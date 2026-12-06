@@ -1,0 +1,151 @@
+import { expect, test } from 'vitest';
+import { findBanned } from '../../src/lib/never-say';
+
+const G1 = '/guides/whatsapp-business-multiple-users/';
+const G2 = '/guides/whatsapp-business-more-than-4-devices/';
+const G3 = '/guides/whatsapp-app-vs-api-vs-shared-inbox/';
+const G4 = '/guides/manage-whatsapp-groups-as-a-team/';
+const G6 = '/guides/why-whatsapp-restricts-numbers/';
+const HC = '/how-naradwa-connects/';
+const GR = '/whatsapp-group-management/';
+
+const rules = (text: string, path: string) => findBanned(text, path).map((h) => h.rule);
+
+test('"official" is banned on a product page and allowed on the honest page', () => {
+  expect(findBanned('the official tool', '/product/')[0].rule).toBe('official');
+  expect(findBanned('not the official WhatsApp Business API', '/how-naradwa-connects/')).toEqual([]);
+});
+test('official and API are allowed on the listed pages only', () => {
+  for (const p of ['/', HC, GR, '/for/dispatch/', G1, G2, G3, G4, G6]) {
+    expect(findBanned('officially, the API', p)).toEqual([]);
+  }
+  expect(rules('officially', '/pricing/')).toEqual(['official']);
+  expect(rules('the API', '/pricing/')).toEqual(['official']);
+  expect(rules('the api', '/pricing/')).toEqual([]);
+});
+test('partner and green tick are banned everywhere', () => {
+  for (const p of ['/', HC, G2]) {
+    expect(rules('a WhatsApp Business partner', p)).toEqual(['partner']);
+    expect(rules('a Meta partner', p)).toEqual(['partner']);
+    expect(rules('the green tick', p)).toEqual(['partner']);
+  }
+  expect(rules('our partners', '/')).toEqual([]);
+});
+test('verified is allowed on guide 2 only', () => {
+  expect(rules('Meta Verified costs money', '/')).toEqual(['verified']);
+  expect(findBanned('Meta Verified costs money', G2)).toEqual([]);
+});
+test('safe claims are banned everywhere', () => {
+  for (const t of ['no ban', 'ban-proof', 'anti ban', '100% safe', 'unlimited chats', 'we guarantee']) {
+    expect(rules(t, '/')).toEqual(['safe-claims']);
+    expect(rules(t, G6)).toEqual(['safe-claims']);
+  }
+});
+test('bulk is allowed on the home page, the honest page, industries and guide 6', () => {
+  expect(rules('bulk sending', '/pricing/')).toEqual(['bulk']);
+  for (const p of ['/', HC, '/for/travel/', G6]) expect(findBanned('bulk sending', p)).toEqual([]);
+});
+test('blast and mass messaging are banned everywhere', () => {
+  expect(rules('blast your list', '/')).toEqual(['blast']);
+  expect(rules('mass messaging', G6)).toEqual(['blast']);
+});
+test('AI is matched as a whole word, case-sensitively', () => {
+  expect(findBanned('AI replies', '/')).toHaveLength(1);
+  expect(findBanned('said again, it is plain', '/')).toEqual([]);
+});
+test('features that are not built stay banned, with their small allowances', () => {
+  expect(rules('a chatbot', G6)).toEqual(['not-built']);
+  expect(rules('webhooks', '/')).toEqual(['not-built']);
+  expect(rules('an export', '/')).toEqual(['not-built']);
+  expect(rules('exports', '/privacy/')).toEqual(['not-built']);
+  expect(rules('reports', '/')).toEqual(['not-built']);
+  expect(findBanned('reports', G6)).toEqual([]);
+  expect(rules('analytics', G6)).toEqual(['not-built']);
+  expect(findBanned('analytics', '/privacy/')).toEqual([]);
+  expect(rules('reports', '/privacy/')).toEqual(['not-built']);
+});
+test('free is allowed on guides 1 to 3, trial is banned everywhere', () => {
+  expect(rules('free', '/pricing/')).toEqual(['price']);
+  for (const p of [G1, G2, G3]) {
+    expect(findBanned('free', p)).toEqual([]);
+    expect(rules('a trial', p)).toEqual(['price']);
+  }
+  expect(rules('free', G4)).toEqual(['price']);
+});
+test('rival names are banned everywhere', () => {
+  for (const t of ['Periskope', 'Wati', 'TimelinesAI', 'respond.io', 'Interakt']) {
+    expect(rules(`try ${t} instead`, '/')).toEqual(['rivals']);
+  }
+});
+test('privacy-selling words are banned', () => {
+  expect(rules('see deleted messages', '/privacy/')).toEqual(['privacy-selling']);
+  expect(rules('view-once photos', '/')).toEqual(['privacy-selling']);
+});
+test('the footer credit is exempt but other Frappe mentions are not', () => {
+  expect(findBanned('Built with the Frappe Framework.', '/')).toEqual([]);
+  expect(findBanned('runs on Frappe', '/')[0].rule).toBe('frappe');
+  expect(findBanned('Frappe CRM and Frappe Helpdesk', '/integrations/')).toEqual([]);
+  expect(findBanned('Frappe is great', '/integrations/')[0].rule).toBe('frappe');
+  expect(rules('Frappe CRM', '/product/')).toEqual(['frappe']);
+  expect(findBanned('Frappe', '/terms/')).toEqual([]);
+  expect(findBanned('Frappe', '/privacy/')).toEqual([]);
+});
+test('setup and hosting words are allowed only in the legal pages', () => {
+  for (const t of ['we host it', 'we set up your site', 'it is hosted', 'on Frappe Cloud']) {
+    expect(rules(t, '/pricing/')).toContain('setup');
+  }
+  expect(findBanned('we host it, hosted on Frappe Cloud', '/terms/')).toEqual([]);
+  expect(findBanned('we setup the site', '/privacy/')).toEqual([]);
+});
+test('spelling and long dashes are banned everywhere', () => {
+  expect(findBanned('Message us on Whatsapp', '/terms/')[0].rule).toBe('spelling');
+  expect(findBanned('fast — and simple', '/privacy/')[0].rule).toBe('dash');
+});
+test('spelling catches whatsapp, WhatsAPP and WA but not WhatsApp or NaradWa', () => {
+  expect(rules('whatsapp', '/')).toEqual(['spelling']);
+  expect(rules('WhatsAPP', '/')).toEqual(['spelling']);
+  expect(rules('the WA number', '/')).toEqual(['spelling']);
+  expect(findBanned('WhatsApp and NaradWa', '/')).toEqual([]);
+});
+test('the meaning of Wa is never given', () => {
+  expect(rules('Wa stands for WhatsApp', '/about/')).toEqual(['wa-meaning']);
+  expect(rules('Wa is WhatsApp', '/about/')).toEqual(['wa-meaning']);
+  expect(rules('Wa" means WhatsApp', '/about/')).toEqual(['wa-meaning']);
+});
+test('sending limits are never quoted', () => {
+  expect(rules('150 messages a day', '/')).toEqual(['limits']);
+  expect(rules('150 a day', '/')).toEqual(['limits']);
+  expect(rules('wait 15 – 45 seconds', '/')).toEqual(['limits']);
+  expect(rules('wait 15-45 seconds', '/')).toEqual(['limits']);
+});
+test('misc claims are banned', () => {
+  expect(rules('it works offline', '/')).toEqual(['misc']);
+  expect(rules('hide customer numbers', '/')).toEqual(['misc']);
+  expect(rules('hide numbers', '/')).toEqual(['misc']);
+});
+test('a hit carries the rule and about 60 characters around the match', () => {
+  const text = 'a'.repeat(100) + ' blast ' + 'b'.repeat(100);
+  const hits = findBanned(text, '/');
+  expect(hits).toHaveLength(1);
+  expect(hits[0].rule).toBe('blast');
+  expect(hits[0].excerpt).toContain('blast');
+  expect(hits[0].excerpt.length).toBeLessThanOrEqual(70);
+  expect(hits[0].excerpt.length).toBeGreaterThanOrEqual(50);
+});
+test('every match is reported, one hit each', () => {
+  expect(findBanned('blast and blast', '/')).toHaveLength(2);
+});
+test('the exact footer lines and button labels never trigger a rule, on any path', () => {
+  const lines = [
+    'NaradWa is a product of The Tiny Apps Company.',
+    'NaradWa is an independent product of The Tiny Apps Company. It is not affiliated with, endorsed by or sponsored by WhatsApp or Meta. WhatsApp is a trademark of its owner.',
+    'Built with the Frappe Framework.',
+    'Chat on WhatsApp',
+    'Book a demo',
+    'Talk to us to get started',
+  ];
+  for (const p of ['/', '/product/', '/pricing/', '/integrations/', '/terms/', '/privacy/', '/404/', G6, '/for/dispatch/']) {
+    for (const l of lines) expect(findBanned(l, p)).toEqual([]);
+    expect(findBanned(lines.join('\n'), p)).toEqual([]);
+  }
+});

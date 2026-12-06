@@ -1,0 +1,99 @@
+// Words and claims the site must never make. Read by src/lib/never-say.ts.
+// Paths are full page paths. A path ending in `*` matches by prefix.
+
+export interface Strip {
+  /** Text removed before the pattern is tested. */
+  re: RegExp;
+  /** Strip only on these paths. Omit to strip on every page. */
+  paths?: string[];
+}
+
+export interface Pattern {
+  re: RegExp;
+  /** Pages where this pattern is allowed. Omit for none. */
+  allow?: string[];
+  strip?: Strip[];
+}
+
+export interface Rule {
+  name: string;
+  patterns: Pattern[];
+}
+
+const G1 = '/guides/whatsapp-business-multiple-users/';
+const G2 = '/guides/whatsapp-business-more-than-4-devices/';
+const G3 = '/guides/whatsapp-app-vs-api-vs-shared-inbox/';
+const G4 = '/guides/manage-whatsapp-groups-as-a-team/';
+const G6 = '/guides/why-whatsapp-restricts-numbers/';
+const HC = '/how-naradwa-connects/';
+const GR = '/whatsapp-group-management/';
+
+const officialPages = ['/', HC, GR, '/for/*', G1, G2, G3, G4, G6];
+const legalPages = ['/terms/', '/privacy/'];
+
+export const neverSay: Rule[] = [
+  {
+    name: 'official',
+    patterns: [
+      { re: /\bofficial(ly)?\b/i, allow: officialPages },
+      { re: /\bAPI\b/, allow: officialPages },
+    ],
+  },
+  {
+    name: 'partner',
+    patterns: [{ re: /\b(whatsapp|meta)\s+(business\s+)?partner\b/i }, { re: /green tick/i }],
+  },
+  { name: 'verified', patterns: [{ re: /\bverified\b/i, allow: [G2] }] },
+  {
+    name: 'safe-claims',
+    patterns: [{ re: /no ban|ban[- ]proof|anti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
+  },
+  { name: 'bulk', patterns: [{ re: /\bbulk\b/i, allow: ['/', HC, '/for/*', G6] }] },
+  { name: 'blast', patterns: [{ re: /\bblast|mass messag/i }] },
+  {
+    name: 'not-built',
+    patterns: [
+      { re: /\bAI\b/ },
+      { re: /chatbot/i },
+      { re: /\breports?\b/i, allow: [G6] },
+      { re: /\banalytics\b/i, allow: ['/privacy/'] },
+      { re: /\bwebhooks?\b/i },
+      { re: /\bexports?\b/i },
+    ],
+  },
+  {
+    name: 'price',
+    patterns: [{ re: /\bfree\b/i, allow: [G1, G2, G3] }, { re: /\btrial\b/i }],
+  },
+  {
+    name: 'rivals',
+    patterns: [
+      {
+        re: /periskope|cooby|timelines\s?ai|wati\b|interakt|aisensy|doubletick|gallabox|zoko|delightchat|respond\.io|trengo|callbell|sleekflow|wassenger|eazybe|rocketsend|waapi|whapi/i,
+      },
+    ],
+  },
+  { name: 'privacy-selling', patterns: [{ re: /deleted messages|view[- ]once/i }] },
+  {
+    name: 'frappe',
+    patterns: [
+      {
+        re: /\bFrappe\b/,
+        allow: legalPages,
+        strip: [
+          { re: /Built with the Frappe Framework\./g },
+          { re: /Frappe (CRM|Helpdesk)/g, paths: ['/integrations/'] },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'setup',
+    patterns: [{ re: /\bwe (host|set ?up)\b|\bhosted\b|Frappe Cloud/i, allow: legalPages }],
+  },
+  { name: 'spelling', patterns: [{ re: /Whatsapp|whatsapp|WhatsAPP|\bWA\b/ }] },
+  { name: 'dash', patterns: [{ re: /—/ }] },
+  { name: 'wa-meaning', patterns: [{ re: /Wa"?\s+(stands for|is|means)\s+WhatsApp/i }] },
+  { name: 'limits', patterns: [{ re: /150 (messages )?a day|15\s?[–-]\s?45 seconds/ }] },
+  { name: 'misc', patterns: [{ re: /works offline|hide (customer )?numbers/i }] },
+];
