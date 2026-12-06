@@ -4,7 +4,7 @@ const MAX = 120;
 
 // One line per field: whitespace runs become one space, then cap by code points.
 function clean(v: string): string {
-  return [...v.replace(/\s+/g, ' ').trim()].slice(0, MAX).join('');
+  return [...v.replace(/\s+/g, ' ').trim()].slice(0, MAX).join('').trimEnd();
 }
 
 export function demoMessage(f: DemoFields, page: string): string {
