@@ -13,6 +13,9 @@ test.describe('scripts off', () => {
     await expect(inbox(page)).toHaveAttribute('data-state', 'resolved');
     await expect(msgs(page)).toHaveCount(4);
     await expect(inbox(page).locator('[data-captions] li').nth(4)).toHaveAttribute('aria-current', 'step');
+    // The product's own words for an empty inbox, and its way of counting a wait.
+    await expect(inbox(page).locator('.empty')).toHaveText(/You're all caught up\s*No one is waiting for a reply\./);
+    await expect(inbox(page).locator('[data-new-chat] .wait')).toHaveText(/^\d+ min$/);
   });
 });
 
@@ -88,11 +91,21 @@ test('one loop only, across hide and show', async ({ page }) => {
   };
 
   let max = 0;
+  let waitsSeen = 0;
   const start = Date.now();
   let step = 0;
   while (Date.now() - start < 45_000) {
     const n = await msgs(page).count();
     max = Math.max(max, n);
+    // The product counts a wait in whole minutes: whenever the row's waiting chip shows, it reads "N min".
+    const wait = await page.evaluate(() => {
+      const meta = document.querySelector('[data-mock="inbox"] [data-meta]');
+      return meta && !meta.classList.contains('is-on') ? meta.querySelector('.wait')!.textContent!.trim() : null;
+    });
+    if (wait !== null) {
+      waitsSeen++;
+      expect(wait).toMatch(/^\d+ min$/);
+    }
     const t = Date.now() - start;
     // Midway: hidden then visible twice, then back and forward once.
     if (step === 0 && t > 10_000) { await setHidden(true); step++; }
@@ -126,6 +139,7 @@ test('one loop only, across hide and show', async ({ page }) => {
   expect(step).toBe(7);
   expect(max).toBeGreaterThan(0);
   expect(max).toBeLessThanOrEqual(4);
+  expect(waitsSeen, 'the waiting chip was seen while the chat waited').toBeGreaterThan(0);
   checkSequence(1);
 
   // It still plays after all that, and a hidden tab really holds it still.

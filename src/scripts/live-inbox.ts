@@ -4,7 +4,8 @@
 // One loop per inbox, guarded by one AbortController: the loop runs only while the inbox is on
 // screen and the tab is visible. Leaving either aborts it; coming back starts it again from the
 // beginning. The four messages are the page's own nodes, moved out and back in, never copied, so
-// there can never be more than four.
+// there can never be more than four. The row's wait reads in whole minutes, as in the product
+// ("1 min", then "2 min"), set by the loop itself; there is no clock of its own.
 
 type State = 'idle' | 'arrived' | 'assigned' | 'noted' | 'answered' | 'resolved';
 
@@ -32,8 +33,6 @@ function sleep(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-
 function setup(root: HTMLElement) {
   if (root.dataset.inboxReady) return;
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s);
@@ -59,12 +58,6 @@ function setup(root: HTMLElement) {
   root.dataset.inboxReady = '1';
   const [mIn, mNote, mThem, mOut] = msgs;
   const captions = [...root.querySelectorAll<HTMLElement>('[data-captions] > li')];
-
-  let clock = 0;
-  const stopClock = () => {
-    clearInterval(clock);
-    clock = 0;
-  };
 
   function setState(s: State) {
     root.dataset.state = s;
@@ -104,7 +97,6 @@ function setup(root: HTMLElement) {
   /** The start: no chat yet, nobody waiting. */
   function reset() {
     snap(() => {
-      stopClock();
       for (const m of msgs) {
         m.remove();
         m.classList.remove('is-new');
@@ -120,7 +112,7 @@ function setup(root: HTMLElement) {
       list!.classList.add('is-idle');
       row!.classList.remove('is-new');
       meta!.classList.remove('is-on');
-      tick!.textContent = '0:42';
+      tick!.textContent = '1 min';
       waiting!.classList.remove('is-on');
       app!.classList.add('is-empty');
       setState('idle');
@@ -130,7 +122,6 @@ function setup(root: HTMLElement) {
   /** The end, as the HTML first drew it (used when motion is turned off part way). */
   function finish() {
     snap(() => {
-      stopClock();
       app!.classList.remove('is-out', 'is-empty');
       list!.classList.remove('is-idle');
       row!.classList.remove('is-new');
@@ -158,12 +149,6 @@ function setup(root: HTMLElement) {
     row!.classList.add('is-new');
     waiting!.classList.add('is-on');
     app!.classList.remove('is-empty');
-    let s = 42;
-    stopClock();
-    clock = window.setInterval(() => {
-      s++;
-      tick!.textContent = fmt(s);
-    }, 1000);
     add(mIn);
     setState('arrived');
   }
@@ -194,11 +179,11 @@ function setup(root: HTMLElement) {
     await sleep(1500, signal);
     add(mThem);
     await sleep(1300, signal);
+    tick!.textContent = '2 min'; // whole minutes, as the product counts a wait: 10:42 to 10:44
     tab(false);
     setState('answered');
     await type(REPLY, signal);
     add(mOut);
-    stopClock();
     waiting!.classList.remove('is-on');
     meta!.classList.add('is-on');
     await sleep(900, signal);
@@ -220,7 +205,6 @@ function setup(root: HTMLElement) {
     } catch (e) {
       if (!c.signal.aborted) throw e;
     } finally {
-      stopClock();
       if (ctrl === c) ctrl = null;
     }
   }

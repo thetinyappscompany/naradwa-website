@@ -32,7 +32,7 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
     An example of the NaradWa inbox. A new chat arrives on the Sales number from Meera Textiles: "Hi, is the 20 pc order
     dispatched?" The chat is assigned to Ananya. In a private note, which the customer never sees, Ananya asks Rohit "is
     this dispatched?" and Rohit answers "Left at 11 am. LR copy is on the order." Ananya replies to the customer "Yes,
-    dispatched at 11 am today. Sending the LR copy now." The customer reads it, nobody is left waiting, and the chat is
+    dispatched at 11 am today. Sending the LR copy now." The customer reads it, no one is left waiting, and the chat is
     resolved.
   </p>
 
@@ -43,8 +43,8 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
           <div class="list-head">
             <strong>Inbox</strong>
             <span class="swap waiting" data-waiting>
-              <span class="layer cool"><Icon name="clock" size={14} />Waiting <b>0</b></span>
-              <span class="layer hot"><Icon name="clock" size={14} />Waiting <b>1</b></span>
+              <span class="layer cool"><Icon name="hourglass-medium" size={14} />Waiting <b>0</b></span>
+              <span class="layer hot"><Icon name="hourglass-medium" size={14} />Waiting <b>1</b></span>
             </span>
           </div>
           <ul class="chats" data-chat-list>
@@ -52,7 +52,7 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
               <span class="av" data-tone="saf">MT</span>
               <span class="chat-text"><span class="chat-name">Meera Textiles</span><span class="chat-sub">Is the 20 pc order dispatched?</span></span>
               <span class="swap meta is-on" data-meta>
-                <span class="layer clock"><Icon name="clock" size={12} /><span data-tick>0:42</span></span>
+                <span class="layer wait"><Icon name="hourglass-medium" size={12} /><span data-tick>1 min</span></span>
                 <span class="layer done">10:44<span class="mini" data-tone="forest">A</span></span>
               </span>
             </li>
@@ -121,8 +121,8 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
 
           <div class="empty">
             <Icon name="check-circle" size={30} />
-            <b>All caught up</b>
-            <span>Nobody is waiting for a reply.</span>
+            <b>You're all caught up</b>
+            <span>No one is waiting for a reply.</span>
           </div>
         </div>
       </div>
@@ -359,7 +359,7 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
   .meta {
     justify-items: end;
   }
-  .meta > .clock {
+  .meta > .wait {
     flex-direction: row;
     align-self: center;
     gap: var(--space-1);
