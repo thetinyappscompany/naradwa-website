@@ -41,6 +41,22 @@ test('captions follow the state', async ({ page }) => {
 
 test('one loop only, across hide and show', async ({ page }) => {
   test.setTimeout(150_000);
+  // Record every data-state change in every document the tab loads. Two loops running side by side
+  // move the same four nodes, so the count alone cannot see them; the order of states can.
+  const log: { doc: string; from: string | null; to: string; t: number }[] = [];
+  await page.exposeFunction('__inboxState', (doc: string, from: string | null, to: string, t: number) => {
+    log.push({ doc, from, to, t });
+  });
+  await page.addInitScript(() => {
+    const doc = Math.random().toString(36).slice(2);
+    new MutationObserver((records) => {
+      for (const r of records) {
+        const el = r.target as HTMLElement;
+        if (el.dataset.mock !== 'inbox') continue;
+        (window as any).__inboxState(doc, r.oldValue, el.dataset.state, performance.now());
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['data-state'] });
+  });
   await page.goto(URL);
   const setHidden = (hidden: boolean) =>
     page.evaluate((h) => {
@@ -48,6 +64,28 @@ test('one loop only, across hide and show', async ({ page }) => {
       Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
       document.dispatchEvent(new Event('visibilitychange'));
     }, hidden);
+
+  // One loop means one story at a time: each change is the next step, or a fresh start at idle
+  // (a restart after hiding is allowed); never a step backwards or sideways, and never two steps
+  // closer together than the quickest step of the story (900 ms, assigned to noted).
+  const NEXT: Record<string, string> = {
+    idle: 'arrived', arrived: 'assigned', assigned: 'noted', noted: 'answered', answered: 'resolved', resolved: 'idle',
+  };
+  const MIN_GAP = 800;
+  const checkSequence = (minResolved: number) => {
+    const bad: string[] = [];
+    const last = new Map<string, { state: string; t: number }>();
+    for (const { doc, from, to, t } of log) {
+      if (from === to) continue; // the same value written again (reset() while already idle)
+      const prev = last.get(doc) ?? { state: 'resolved', t: -Infinity }; // each document starts as the HTML drew it
+      if (to !== 'idle' && to !== NEXT[prev.state]) bad.push(`${prev.state} -> ${to}`);
+      if (to !== 'idle' && t - prev.t < MIN_GAP) bad.push(`${prev.state} -> ${to} after ${Math.round(t - prev.t)} ms`);
+      last.set(doc, { state: to, t });
+    }
+    expect(bad, 'data-state changes out of story order: a second loop is running').toEqual([]);
+    // It cannot pass empty: the log saw the story told to the end (once by 45 s, twice by the finish).
+    expect(log.filter((r) => r.to === 'resolved' && r.from !== 'resolved').length).toBeGreaterThanOrEqual(minResolved);
+  };
 
   let max = 0;
   const start = Date.now();
@@ -69,11 +107,26 @@ test('one loop only, across hide and show', async ({ page }) => {
       await expect(inbox(page)).toBeAttached();
       step++;
     }
+    // While it plays, things that must NOT start a second loop: a "visible" event while already
+    // visible, and a scroll that crosses the on-screen threshold without leaving the screen.
+    else if (step === 5 && t > 27_000) { await setHidden(false); step++; }
+    else if (step === 6 && t > 30_000) {
+      await page.evaluate(async () => {
+        const r = document.querySelector('[data-mock="inbox"] [data-app]')!.getBoundingClientRect();
+        const frame = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+        scrollBy(0, r.top + r.height * 0.85); // about 15% still on screen
+        await frame();
+        scrollTo(0, 0);
+        await frame();
+      });
+      step++;
+    }
     await page.waitForTimeout(250);
   }
-  expect(step).toBe(5);
+  expect(step).toBe(7);
   expect(max).toBeGreaterThan(0);
   expect(max).toBeLessThanOrEqual(4);
+  checkSequence(1);
 
   // It still plays after all that, and a hidden tab really holds it still.
   await expect(inbox(page)).toHaveAttribute('data-state', 'arrived', { timeout: 25_000 });
@@ -84,6 +137,8 @@ test('one loop only, across hide and show', async ({ page }) => {
   await setHidden(false);
   await expect(inbox(page)).toHaveAttribute('data-state', 'resolved', { timeout: 25_000 });
   expect(await msgs(page).count()).toBeLessThanOrEqual(4);
+
+  checkSequence(2);
 });
 
 test('the finished chat fits inside the inbox, nothing clipped', async ({ page }) => {
@@ -113,8 +168,15 @@ test.describe('reduced motion', () => {
   });
 
   // Run with motion reduced so axe sees the settled picture, not a bubble halfway through fading in.
+  // axe does not reliably judge contrast inside the aria-hidden picture; that is checked by hand
+  // (see the task 8 report). This test is about the page and the parts readers reach: the hidden
+  // story paragraph and the captions.
   test('axe finds no serious or critical issue on the lab page', async ({ page }) => {
     await page.goto(URL);
+    // It cannot pass on an empty or missing page.
+    await expect(inbox(page)).toBeVisible();
+    expect(await msgs(page).count()).toBe(4);
+    await expect(inbox(page).locator('[data-captions] > li')).toHaveCount(5);
     const { violations } = await new AxeBuilder({ page }).analyze();
     const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
