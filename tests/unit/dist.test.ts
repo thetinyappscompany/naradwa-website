@@ -30,6 +30,48 @@ test('text holds title, description, body, alt and aria-label, without scripts, 
   expect(loadPages(dir)[0].text).not.toContain('blast');
   expect(p.root.querySelector('title')?.text).toBe('Price');
 });
+test('text also holds the share tags and the names and descriptions inside JSON-LD', () => {
+  const sub = mkdtempSync(join(tmpdir(), 'nw-dist-meta-'));
+  try {
+    const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+    const head = [
+      '<title>T</title>',
+      '<meta property="og:title" content="Og title words">',
+      '<meta property="og:description" content="Og description words">',
+      '<meta name="twitter:title" content="Tw title words">',
+      '<meta name="twitter:description" content="Tw description words">',
+      '<meta property="og:url" content="https://naradwa.com/not-text/">',
+      ld({ '@type': 'Organization', name: 'Ld name', alternateName: 'Ld alt', url: 'https://ld-url-not-text/' }),
+      ld({
+        '@type': 'Article',
+        headline: 'Ld headline',
+        description: 'Ld description',
+        author: { '@type': 'Person', name: 'Deep name' },
+        itemListElement: [{ name: 'In a list' }],
+      }),
+    ].join('');
+    writeFileSync(join(sub, 'index.html'), `<!doctype html><html><head>${head}</head><body><p>Body</p></body></html>`);
+    const { text } = loadPages(sub)[0];
+    for (const s of ['Og title words', 'Og description words', 'Tw title words', 'Tw description words', 'Ld name', 'Ld alt', 'Ld headline', 'Ld description', 'Deep name', 'In a list']) {
+      expect(text).toContain(s);
+    }
+    expect(text).not.toContain('not-text');
+    expect(text).not.toContain('ld-url-not-text');
+    expect(text).not.toContain('Organization');
+  } finally {
+    rmSync(sub, { recursive: true, force: true });
+  }
+});
+test('broken JSON-LD fails loudly, naming the page', () => {
+  const sub = mkdtempSync(join(tmpdir(), 'nw-dist-bad-'));
+  try {
+    mkdirSync(join(sub, 'about'));
+    writeFileSync(join(sub, 'about', 'index.html'), '<html><head><script type="application/ld+json">not json</script></head><body></body></html>');
+    expect(() => loadPages(sub)).toThrow(/\/about\//);
+  } finally {
+    rmSync(sub, { recursive: true, force: true });
+  }
+});
 test('a missing dist folder says to build first', () => {
   expect(() => loadPages(join(dir, 'nope'))).toThrow(/npm run build/);
 });

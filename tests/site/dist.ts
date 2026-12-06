@@ -41,12 +41,43 @@ function bodyText(root: HTMLElement): { body: string; attrs: string[] } {
   return { body, attrs };
 }
 
+const SHARE_TAGS = [
+  'meta[property="og:title"]',
+  'meta[property="og:description"]',
+  'meta[name="twitter:title"]',
+  'meta[name="twitter:description"]',
+];
+const LD_TEXT_KEYS = new Set(['name', 'alternateName', 'headline', 'description']);
+
+/** The words a reader or a search result could show from the JSON-LD: names, headlines, descriptions. */
+function ldText(value: unknown, out: string[] = []): string[] {
+  if (Array.isArray(value)) value.forEach((v) => ldText(v, out));
+  else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if (LD_TEXT_KEYS.has(k) && typeof v === 'string') out.push(v);
+      else ldText(v, out);
+    }
+  }
+  return out;
+}
+
+function jsonLdText(root: HTMLElement, path: string): string[] {
+  return root.querySelectorAll('script[type="application/ld+json"]').flatMap((s) => {
+    try {
+      return ldText(JSON.parse(s.text));
+    } catch (e) {
+      throw new Error(`Broken JSON-LD on ${path}: ${(e as Error).message}`);
+    }
+  });
+}
+
 function pageFrom(path: string, html: string): Page {
   const root = parse(html);
   const title = root.querySelector('title')?.text ?? '';
   const description = root.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+  const share = SHARE_TAGS.flatMap((sel) => root.querySelector(sel)?.getAttribute('content') || []);
   const { body, attrs } = bodyText(root);
-  const text = [title, description, body, ...attrs].map(squash).join('\n');
+  const text = [title, description, body, ...attrs, ...share, ...jsonLdText(root, path)].map(squash).join('\n');
   return { path, root, text };
 }
 

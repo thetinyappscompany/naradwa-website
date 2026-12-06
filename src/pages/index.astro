@@ -1,11 +1,24 @@
-<!doctype html>
-<html lang="en-IN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NaradWa</title>
-  </head>
-  <body>
-    <h1>NaradWa</h1>
-  </body>
-</html>
+---
+// Stub home page: proves the base layout. Task 12 builds the real page.
+import Base from '../components/layout/Base.astro';
+---
+
+<Base
+  title="NaradWa: shared WhatsApp inbox for teams"
+  description="NaradWa is a shared WhatsApp inbox for teams. The full home page is being built and will be here soon."
+  path="/"
+>
+  <section class="wrap stub">
+    <h1>Shared WhatsApp inbox <em>for teams</em></h1>
+    <p class="lede reveal">The full home page is being built and will be here soon.</p>
+  </section>
+</Base>
+
+<style>
+  .stub {
+    padding-block: var(--section);
+  }
+  .stub .lede {
+    margin-block-start: var(--space-5);
+  }
+</style>

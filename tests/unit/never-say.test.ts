@@ -168,3 +168,16 @@ test('export the feature is banned, export the trade word is not', () => {
     expect(rules(t, '/')).toEqual(['not-built']);
   }
 });
+test('export catches several small words in a row before the thing exported', () => {
+  for (const t of ['export all your chats', 'export of your chats', 'export all the data', 'exports all of your messages']) {
+    expect(rules(t, '/')).toEqual(['not-built']);
+  }
+});
+test('ban-proof and anti-ban are whole words, not the end of urban', () => {
+  for (const t of ['urban proof', 'suburban proofing', 'urban-proof']) expect(findBanned(t, '/')).toEqual([]);
+  for (const t of ['ban-proof', 'ban proof', 'anti ban', 'anti-ban']) expect(rules(t, '/')).toEqual(['safe-claims']);
+});
+test('the rupee sign is never used, because the body font has no glyph for it', () => {
+  for (const p of ['/', '/pricing/', '/terms/', G6]) expect(rules('₹45,000 a year', p)).toEqual(['rupee-sign']);
+  expect(findBanned('Rs 45,000 a year', '/pricing/')).toEqual([]);
+});

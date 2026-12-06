@@ -1,0 +1,77 @@
+---
+// Every page's shell: head tags, fonts, styles, and the header / main / footer slots.
+import { Font } from 'astro:assets';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { canonical, checkDescription, ogName, orgJsonLd, pageTitle, websiteJsonLd } from '../../lib/seo';
+import { site } from '../../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, path, ogImage, jsonLd = [], noindex = false } = Astro.props;
+
+// A bad title, description or path stops the build and names the page.
+function forPage<T>(check: () => T): T {
+  try {
+    return check();
+  } catch (e) {
+    throw new Error(`Page ${path}: ${(e as Error).message}`);
+  }
+}
+const fullTitle = forPage(() => pageTitle(title));
+const desc = forPage(() => checkDescription(description));
+const url = forPage(() => canonical(path));
+const image = new URL(ogImage ?? `/og/${ogName(path)}.png`, site.url).href;
+const ld = [...(path === '/' ? [orgJsonLd(), websiteJsonLd()] : []), ...jsonLd];
+// "<" is escaped so no text inside the data can close the script tag.
+const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#eef0e7" />
+    <Font cssVariable="--font-serif" preload={[{ weight: 800, style: 'normal' }]} />
+    <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={image} />
+    {ld.map((o) => <script type="application/ld+json" set:html={ldHtml(o)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <script>
+      import '../../scripts/reveal.ts';
+    </script>
+  </body>
+</html>

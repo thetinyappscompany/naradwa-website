@@ -46,7 +46,7 @@ export const neverSay: Rule[] = [
   { name: 'verified', patterns: [{ re: /\bverified\b/i, allow: [G2] }] },
   {
     name: 'safe-claims',
-    patterns: [{ re: /\bno[- ]ban\b|ban[- ]proof|anti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
+    patterns: [{ re: /\bno[- ]ban\b|\bban[- ]proof|\banti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
   },
   { name: 'bulk', patterns: [{ re: /\bbulk\b/i, allow: ['/', HC, '/for/*', G6] }] },
   { name: 'blast', patterns: [{ re: /\bblast|mass messag/i }] },
@@ -58,7 +58,7 @@ export const neverSay: Rule[] = [
       { re: /\breports?\b/i, allow: [G6] },
       { re: /\banalytics\b/i, allow: ['/privacy/'] },
       { re: /\bwebhooks?\b/i },
-      { re: /\bexport(s|ed|ing)?\s+(your |the |all |of )?(chats?|data|contacts?|messages?|conversations?|history)\b/i },
+      { re: /\bexport(s|ed|ing)?\s+((all|of|your|the)\s+)*(chats?|data|contacts?|messages?|conversations?|history)\b/i },
       { re: /\bexport to\b/i },
     ],
   },
@@ -97,4 +97,6 @@ export const neverSay: Rule[] = [
   { name: 'wa-meaning', patterns: [{ re: /Wa"?\s+(stands for|is|means)\s+WhatsApp/i }] },
   { name: 'limits', patterns: [{ re: /150 (messages )?a day|15\s?[–-]\s?45 seconds/ }] },
   { name: 'misc', patterns: [{ re: /works offline|hide (customer )?numbers/i }] },
+  // Switzer, the body font, has no rupee sign, so amounts are written "Rs 45,000" (docs/claims/README.md).
+  { name: 'rupee-sign', patterns: [{ re: /₹/ }] },
 ];

@@ -1,0 +1,75 @@
+/* Design tokens: the one source for colour, type, space, shape and motion.
+   Colours are spec section 7 (sample C). --font-serif (Zodiak) and --font-sans (Switzer)
+   are written by Astro's <Font> component from astro.config.mjs, so they are not set here. */
+:root {
+  /* Colour. One accent (saffron); no other hues. */
+  --bone: #eef0e7;
+  --paper: #f8f9f3;
+  --forest: #0e3b2c;
+  --forest-deep: #0a3024; /* forest, pressed */
+  --ink: #0b2a20;
+  --ink-2: #36514a;
+  --muted: #627a72;
+  --saf: #e9861a;
+  --saf-soft: #fbe6c8;
+  --on-forest: #f3f6ee; /* text on forest surfaces */
+  --line: rgb(11 42 32 / 0.12); /* hairlines, card edges */
+  --line-2: rgb(11 42 32 / 0.2); /* stronger edge: outline buttons, inputs */
+  --tint: rgb(11 42 32 / 0.05); /* hover wash */
+
+  /* Type. Fluid sizes run from a 320 px phone to a 1440 px screen and stay in rem,
+     so a reader's own text size still scales them. */
+  --text-xs: 0.8125rem; /* 13 */
+  --text-sm: 0.9375rem; /* 15 */
+  --text-base: clamp(1rem, 0.982rem + 0.089vw, 1.0625rem); /* 16 to 17 */
+  --text-lg: clamp(1.125rem, 1.089rem + 0.179vw, 1.25rem); /* 18 to 20: the line under a headline */
+  --text-h3: clamp(1.375rem, 1.304rem + 0.357vw, 1.625rem); /* 22 to 26 */
+  --text-h2: clamp(2rem, 1.571rem + 2.14vw, 3.5rem); /* 32 to 56 */
+  --text-h1: clamp(2.5rem, 1.714rem + 3.93vw, 5.25rem); /* 40 to 84 */
+
+  --leading-h1: 1.04; /* tight, with room for Zodiak's italic descenders */
+  --leading-h2: 1.08;
+  --leading-h3: 1.2;
+  --leading-body: 1.6;
+  --tracking-h1: -0.03em;
+  --tracking-h2: -0.02em;
+  --tracking-h3: -0.01em;
+
+  --measure: 66ch; /* body text */
+  --measure-lede: 30em; /* the line under a headline */
+
+  /* Space. A 4 px base; sections and gutters grow with the screen. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section: clamp(4.5rem, 3.643rem + 4.286vw, 7.5rem); /* 72 to 120 between sections */
+  --gutter: clamp(1.125rem, 0.875rem + 1.25vw, 2rem); /* 18 to 32 at the page edge */
+  --page-max: 80rem; /* 1280 */
+
+  /* Shape. 12 px on buttons and inputs; cards rounder; a card sits in a thin outer tray. */
+  --radius: 12px;
+  --radius-card: 24px;
+  --tray-pad: 6px;
+  --radius-tray: calc(var(--radius-card) + var(--tray-pad));
+  --radius-pill: 999px;
+
+  /* Shadows are tinted forest, never black. */
+  --shadow-sm: 0 0 0 1px var(--line), 0 6px 14px -8px rgb(11 42 32 / 0.4);
+  --shadow-card: 0 0 0 1px var(--line), 0 44px 70px -46px rgb(11 42 32 / 0.5);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 14px 26px -16px rgb(14 59 44 / 0.8);
+
+  /* Motion. Only transform and opacity are animated. */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 0.3s;
+  --dur: 0.6s;
+  --dur-slow: 1s;
+
+  /* Focus. Forest on light surfaces; dark surfaces set --focus-ring: var(--saf). */
+  --focus-ring: var(--forest);
+}
