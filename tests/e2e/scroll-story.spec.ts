@@ -119,3 +119,14 @@ test('the story fits a 320 px screen', async ({ page }) => {
   );
   expect(past).toEqual([]);
 });
+
+test('step 4 shows what the product shows beside a chat', async ({ page }) => {
+  await page.goto(URL);
+  const root = page.locator('[data-mock="story"]');
+  const tiles = root.locator('.rec');
+  const texts = (await tiles.allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim());
+  expect(texts.some((t) => t.includes('Outstanding') && t.includes('Nothing overdue'))).toBe(true);
+  expect(texts.filter((t) => t.includes('open orders'))).toEqual([]);
+  const sentence = (await root.locator('article[data-n="4"] p').first().textContent())?.trim();
+  expect(sentence).toBe("One click makes it a ticket or a lead, beside the customer's tickets, deals and unpaid amount.");
+});
