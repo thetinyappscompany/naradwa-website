@@ -1,0 +1,36 @@
+// Shows the phone bar once the page's first button pair has scrolled up out of view, and hides
+// it while the closing section or the footer is on screen. IntersectionObserver only: no scroll
+// listeners. Hidden means inert as well as out of sight.
+const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
+
+if (bar && 'IntersectionObserver' in window) {
+  // The bar's own buttons are not a pair on the page, so look in <main> only.
+  const pair = document.querySelector<HTMLElement>('main [data-cta-pair]') ?? document.querySelector<HTMLElement>('main > :first-child');
+  const ends = [...document.querySelectorAll<HTMLElement>('[data-section="closing"], body > footer')];
+
+  let pairGone = false;
+  const endsInView = new Set<Element>();
+
+  const update = () => {
+    const show = pairGone && endsInView.size === 0;
+    bar.toggleAttribute('data-shown', show);
+    bar.toggleAttribute('inert', !show);
+  };
+
+  if (pair) {
+    new IntersectionObserver(([entry]) => {
+      // Gone only once it has passed above the top, not while it is still below the fold.
+      pairGone = !entry.isIntersecting && entry.boundingClientRect.bottom < (entry.rootBounds?.top ?? 0);
+      update();
+    }).observe(pair);
+  }
+
+  const endWatch = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) endsInView.add(e.target);
+      else endsInView.delete(e.target);
+    }
+    update();
+  });
+  ends.forEach((el) => endWatch.observe(el));
+}

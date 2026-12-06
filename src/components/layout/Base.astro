@@ -1,10 +1,14 @@
 ---
-// Every page's shell: head tags, fonts, styles, and the header / main / footer slots.
+// Every page's shell: head tags, fonts, styles, and the site chrome. A page gets the standard
+// Header, Footer and phone bar unless it fills the header or footer slot itself.
 import { Font } from 'astro:assets';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import { canonical, checkDescription, ogName, orgJsonLd, pageTitle, websiteJsonLd } from '../../lib/seo';
 import { site } from '../../site.config';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import MobileBar from './MobileBar.astro';
 
 interface Props {
   title: string;
@@ -13,9 +17,12 @@ interface Props {
   ogImage?: string;
   jsonLd?: object[];
   noindex?: boolean;
+  /** The page's name in the WhatsApp message and in click counts. Defaults to "Home" on /, else the title up to ":" or "|". */
+  page?: string;
 }
 
 const { title, description, path, ogImage, jsonLd = [], noindex = false } = Astro.props;
+const page = Astro.props.page ?? (path === '/' ? 'Home' : title.split(/[:|]/)[0].trim());
 
 // A bad title, description or path stops the build and names the page.
 function forPage<T>(check: () => T): T {
@@ -39,7 +46,13 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Fail safe: unless reveal.ts says it is running, show every block in its finished state.
+      setTimeout(function () {
+        if (!document.documentElement.dataset.reveal) document.documentElement.classList.add('reveal-off');
+      }, 2500);
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={url} />
@@ -63,15 +76,17 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta name="twitter:image" content={image} />
     {ld.map((o) => <script type="application/ld+json" set:html={ldHtml(o)} />)}
   </head>
-  <body>
+  <body data-page={page}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <slot name="header" />
+    {Astro.slots.has('header') ? <slot name="header" /> : <Header page={page} path={path} />}
     <main id="main">
       <slot />
     </main>
-    <slot name="footer" />
+    {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer />}
+    <MobileBar page={page} />
     <script>
       import '../../scripts/reveal.ts';
+      import '../../scripts/track-clicks.ts';
     </script>
   </body>
 </html>

@@ -1,0 +1,41 @@
+---
+// A Phosphor regular icon, inlined at build time. Decorative only: hidden from screen readers.
+// No WhatsApp, Meta or Facebook mark is ever drawn, so those names stop the build.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+
+if (/whatsapp|meta|facebook/i.test(name)) {
+  throw new Error(`Icon "${name}": no WhatsApp, Meta or Facebook mark may appear on the site.`);
+}
+if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Icon "${name}" is not a Phosphor icon name.`);
+
+const require = createRequire(join(process.cwd(), 'package.json'));
+let file: string;
+try {
+  file = require.resolve(`@phosphor-icons/core/assets/regular/${name}.svg`);
+} catch {
+  throw new Error(`Icon "${name}" is not in @phosphor-icons/core (regular).`);
+}
+const svg = readFileSync(file, 'utf8')
+  .trim()
+  .replace(
+    '<svg ',
+    `<svg class="icon" width="${size}" height="${size}" aria-hidden="true" focusable="false" `,
+  );
+---
+
+<Fragment set:html={svg} />
+
+<style>
+  :global(.icon) {
+    flex: none;
+  }
+</style>

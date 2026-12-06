@@ -1,0 +1,149 @@
+---
+// A link styled as a button. primary = forest fill, ghost = quiet outline, plain = text only.
+// Inside a forest surface ([data-tone="forest"]) the colours turn over by themselves.
+import type { TrackEvent } from '../../lib/track';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant: 'primary' | 'ghost' | 'plain';
+  icon?: string;
+  track?: TrackEvent;
+  place?: string;
+  newTab?: boolean;
+  /** lg for the main pair in a section; md (default) for the header and the phone bar. */
+  size?: 'md' | 'lg';
+}
+
+const { href, variant, icon, track, place, newTab = false, size = 'md' } = Astro.props;
+---
+
+<a
+  class:list={['btn', `btn-${variant}`, `btn-${size}`]}
+  href={href}
+  target={newTab ? '_blank' : undefined}
+  rel={newTab ? 'noopener' : undefined}
+  data-track={track}
+  data-place={place}
+>
+  {icon && <Icon name={icon} size={size === 'lg' ? 20 : 18} />}
+  <span><slot /></span>
+</a>
+
+<style>
+  .btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--ink);
+    --btn-edge: transparent;
+    --btn-hover: var(--tint);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem; /* 44 */
+    max-inline-size: 100%;
+    padding: var(--space-2) 1.125rem;
+    border-radius: var(--radius);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: inset 0 0 0 1.5px var(--btn-edge);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  /* Hover is a wash drawn over the fill, faded with opacity only. */
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--btn-hover);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease);
+    pointer-events: none;
+  }
+  .btn > :global(*) {
+    position: relative;
+  }
+  /* A label sits on one line wherever the layout gives it room (every designed width does).
+     Only when a reader's very large text leaves no room does it wrap rather than spill out. */
+  .btn > span {
+    min-inline-size: 0;
+    text-wrap: balance;
+  }
+  .btn :global(.icon) {
+    transition: transform var(--dur) var(--ease);
+  }
+  @media (hover: hover) {
+    .btn:hover::before {
+      opacity: 1;
+    }
+    .btn:hover :global(.icon) {
+      transform: translateX(2px);
+    }
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  /* Focus is a ring set off from the button, so it reads differently from the hover wash. */
+  .btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .btn-lg {
+    min-block-size: 3.5rem; /* 56 */
+    padding-inline: 1.5rem;
+    font-size: var(--text-base);
+  }
+
+  .btn-primary {
+    --btn-bg: var(--forest);
+    --btn-fg: var(--on-forest);
+    --btn-hover: var(--forest-deep);
+    box-shadow: var(--shadow-button);
+  }
+  .btn-ghost {
+    --btn-edge: var(--line-2);
+  }
+  .btn-plain {
+    padding-inline: var(--space-3);
+    --btn-hover: var(--tint);
+  }
+
+  /* On forest: the primary turns light, the ghost gets a light edge. */
+  :global([data-tone='forest']) .btn-primary {
+    --btn-bg: var(--on-forest);
+    --btn-fg: var(--forest);
+    --btn-hover: var(--bone);
+    box-shadow: none;
+  }
+  :global([data-tone='forest']) .btn-ghost,
+  :global([data-tone='forest']) .btn-plain {
+    --btn-fg: var(--on-forest);
+    --btn-edge: color-mix(in srgb, var(--on-forest) 35%, transparent);
+    --btn-hover: color-mix(in srgb, var(--on-forest) 8%, transparent);
+  }
+  :global([data-tone='forest']) .btn-plain {
+    --btn-edge: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn::before,
+    .btn :global(.icon) {
+      transition: none;
+    }
+    .btn:active,
+    .btn:hover :global(.icon) {
+      transform: none;
+    }
+  }
+</style>

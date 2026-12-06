@@ -1,0 +1,41 @@
+---
+// One band of a page. data-section names it, so tests can check a page's order of sections.
+// tone: bone (the page, default), paper (a lighter band) or forest (a dark band; text and
+// buttons inside turn over). narrow keeps the content to a reading width.
+interface Props {
+  id: string;
+  tone?: 'bone' | 'paper' | 'forest';
+  narrow?: boolean;
+}
+
+const { id, tone = 'bone', narrow = false } = Astro.props;
+---
+
+<section class:list={['section', `tone-${tone}`]} data-section={id} data-tone={tone}>
+  <div class:list={['wrap', { narrow }]}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--section);
+  }
+  .tone-paper {
+    background: var(--paper);
+  }
+  .tone-forest {
+    --focus-ring: var(--saf);
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+  .tone-forest :global(:is(h1, h2, h3)) {
+    color: var(--on-forest);
+  }
+  .tone-forest :global(.lede) {
+    color: color-mix(in srgb, var(--on-forest) 78%, transparent);
+  }
+  .narrow {
+    max-inline-size: calc(var(--measure) + 2 * var(--gutter));
+  }
+</style>

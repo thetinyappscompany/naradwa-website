@@ -1,0 +1,48 @@
+---
+// Short, true reassurance lines. Each appears only once the founder has confirmed it and its
+// switch in site.show.trust is on; with every switch off, nothing at all is printed.
+import { shown } from '../../lib/placeholders';
+import { site } from '../../site.config';
+import Icon from './Icon.astro';
+
+const t = site.show.trust;
+const lines = [
+  t.madeInIndia && `Made in India by ${site.company}.`,
+  t.gstInvoice && 'A GST invoice with every bill.',
+  t.supportHours && `Support hours: ${shown(site.supportHours, 'support hours')}.`,
+  t.dataLocation && "Your chats stay in your company's own NaradWa, not on anyone's handset.",
+].filter((l): l is string => Boolean(l));
+---
+
+{
+  lines.length > 0 && (
+    <ul class="trust" data-trust>
+      {lines.map((line) => (
+        <li>
+          <Icon name="check" size={16} />
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+  .trust li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  :global([data-tone='forest']) .trust {
+    color: color-mix(in srgb, var(--on-forest) 82%, transparent);
+  }
+</style>

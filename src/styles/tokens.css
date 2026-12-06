@@ -9,7 +9,11 @@
   --forest-deep: #0a3024; /* forest, pressed */
   --ink: #0b2a20;
   --ink-2: #36514a;
-  --muted: #627a72;
+  /* Muted is 4.7:1 on bone and 5.1:1 on paper (tests/unit/contrast.test.ts). On --saf-soft it drops
+     to 4.46:1, so text on saffron-soft uses --ink-2 instead. */
+  --muted: #586f67;
+  /* Saffron is never a text colour on bone, paper or saffron-soft (2.6:1): on light surfaces it is
+     fill and decoration only, and text on a saffron fill uses --ink. Saffron text is fine on forest. */
   --saf: #e9861a;
   --saf-soft: #fbe6c8;
   --on-forest: #f3f6ee; /* text on forest surfaces */
@@ -70,6 +74,21 @@
   --dur: 0.6s;
   --dur-slow: 1s;
 
+  /* Site chrome. The header's height, and the stacking order of what floats over the page. */
+  --header-h: 4.25rem; /* 68 */
+  --z-bar: 10; /* the phone bar sits under the menu sheet */
+  --z-sheet: 20; /* the sheet opens under the header, so its cross stays in reach */
+  --z-header: 30;
+  --shadow-header: 0 10px 24px -6px rgb(11 42 32 / 0.12); /* under the header once the page scrolls */
+  --shadow-bar: 0 0 0 1px var(--line), 0 -18px 36px -24px rgb(11 42 32 / 0.45); /* over the phone bar */
+  --stagger: 40ms; /* between items arriving one after another */
+
   /* Focus. Forest on light surfaces; dark surfaces set --focus-ring: var(--saf). */
   --focus-ring: var(--forest);
+}
+
+@media (max-width: 979.98px) {
+  :root {
+    --header-h: 3.75rem; /* 60 */
+  }
 }

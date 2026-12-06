@@ -1,24 +1,35 @@
 ---
-// Stub home page: proves the base layout. Task 12 builds the real page.
+// Stub home page: proves the base layout and the site chrome. Task 12 builds the real page.
+// The tall second band gives the phone bar a page long enough to show and hide on.
 import Base from '../components/layout/Base.astro';
+import CtaPair from '../components/ui/CtaPair.astro';
+import Section from '../components/ui/Section.astro';
 ---
 
 <Base
   title="NaradWa: shared WhatsApp inbox for teams"
   description="NaradWa is a shared WhatsApp inbox for teams. The full home page is being built and will be here soon."
   path="/"
+  page="Home"
 >
-  <section class="wrap stub">
+  <Section id="hero">
     <h1>Shared WhatsApp inbox <em>for teams</em></h1>
-    <p class="lede reveal">The full home page is being built and will be here soon.</p>
-  </section>
+    <p class="lede">The full home page is being built and will be here soon.</p>
+    <div class="actions"><CtaPair page="Home" place="hero" /></div>
+  </Section>
+  <Section id="coming" tone="paper">
+    <p class="lede reveal coming">More of this page is on its way.</p>
+  </Section>
 </Base>
 
 <style>
-  .stub {
-    padding-block: var(--section);
-  }
-  .stub .lede {
+  .lede {
     margin-block-start: var(--space-5);
+  }
+  .actions {
+    margin-block-start: var(--space-6);
+  }
+  .coming {
+    min-block-size: 180svh;
   }
 </style>

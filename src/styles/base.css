@@ -14,7 +14,7 @@ html {
   background: var(--bone);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 5rem; /* in-page links clear the sticky header */
+  scroll-padding-top: calc(var(--header-h) + var(--space-4)); /* in-page links clear the sticky header */
 }
 
 body {
@@ -125,11 +125,15 @@ a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-2);
+  /* At rest the underline is a 55% mix of the text colour: over 3:1 on bone and paper, so a link
+     stands apart from the words around it. Full colour and thicker on hover. Menus, the footer and
+     buttons style their own links. */
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   text-underline-offset: 0.2em;
 }
 a:hover {
   text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 ::selection {
@@ -142,7 +146,6 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* ---------- Helpers ---------- */
@@ -205,6 +208,21 @@ html.js .reveal:not(.in) {
   transition:
     opacity var(--dur-slow) var(--ease),
     transform var(--dur-slow) var(--ease);
+}
+
+/* Fail safe: if reveal.ts never says it is running (it failed to load, or threw), the head
+   script adds reveal-off after a moment and every block shows in its finished state. */
+html.reveal-off .reveal,
+html.reveal-off .reveal:not(.in) {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

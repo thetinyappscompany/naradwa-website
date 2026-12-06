@@ -1,0 +1,474 @@
+---
+// The site header: the logo, the main menu, and the two actions. Below 980 px the menu moves
+// into a full-screen sheet opened by a two-line button. The footer lists every page too, so the
+// sheet is never the only way to reach one (with scripts off the button is not shown).
+import logo from '../../assets/logo.svg?raw';
+import { MAIN, TRADES, type NavItem } from '../../data/nav';
+import { waLink } from '../../lib/wa';
+import { site } from '../../site.config';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  /** The page's name, for the WhatsApp message. */
+  page: string;
+  /** The page's own path, to mark its menu item as current. */
+  path: string;
+}
+
+const { page, path } = Astro.props;
+const trades = site.show.industries ? TRADES : [];
+const [first, second, ...rest] = MAIN; // "Who it's for" sits after How it works
+const current = (item: NavItem) => (path === item.path || path.startsWith(item.path) ? 'page' : undefined);
+const sheetItems = [first, second, ...rest];
+---
+
+<span class="top-mark" data-header-sentinel aria-hidden="true"></span>
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <span class="mark" set:html={logo} />
+      <span class="name">{site.name}</span>
+    </a>
+
+    <nav class="links" aria-label="Main">
+      <ul>
+        {[first, second].map((item) => <li><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
+        {
+          trades.length > 0 && (
+            <li>
+              <details class="drop" data-drop>
+                <summary>
+                  Who it's for <Icon name="caret-down" size={14} />
+                </summary>
+                <ul class="drop-panel">
+                  {trades.map((item) => (
+                    <li>
+                      <a href={item.path} aria-current={current(item)}>{item.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          )
+        }
+        {rest.map((item) => <li><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions" data-page={page}>
+      <span class="act-demo"><Button href="/contact/#demo" variant="plain" track="cta_demo" place="header">Book a demo</Button></span>
+      <span class="act-wa"><Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place="header" newTab>Chat on WhatsApp</Button></span>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="site-menu" class="sheet" role="dialog" aria-modal="true" aria-label="Menu" data-menu-sheet inert>
+  <div class="wrap sheet-in">
+    <nav aria-label="Pages">
+      <ul class="sheet-links">
+        {sheetItems.map((item, i) => <li style={`--i:${i}`}><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
+      </ul>
+      {
+        trades.length > 0 && (
+          <>
+            <p class="sheet-label" style={`--i:${sheetItems.length}`}>Who it's for</p>
+            <ul class="sheet-trades">
+              {trades.map((item, i) => (
+                <li style={`--i:${sheetItems.length + 1 + i}`}>
+                  <a href={item.path} aria-current={current(item)}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </nav>
+    <div class="sheet-cta" data-page={page} style={`--i:${sheetItems.length + trades.length + 1}`}>
+      <Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place="menu" newTab size="lg">Chat on WhatsApp</Button>
+      <Button href="/contact/#demo" variant="ghost" track="cta_demo" place="menu" size="lg">Book a demo</Button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/menu.ts';
+</script>
+
+<style>
+  /* An 8 px mark at the very top of the page: once it scrolls away the header gets its edge. */
+  .top-mark {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 1px;
+    block-size: 8px;
+    pointer-events: none;
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-header);
+    background: color-mix(in srgb, var(--bone) 86%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+  /* The edge: a hairline and a soft green shadow, shown only once the page has scrolled. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 1px;
+    background: var(--line);
+    box-shadow: var(--shadow-header);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease);
+    pointer-events: none;
+  }
+  .site-header[data-scrolled]::after {
+    opacity: 1;
+  }
+  /* The page behind an open sheet stays where it is. */
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  :global(html.menu-open) .site-header {
+    background: var(--bone);
+  }
+  :global(html.menu-open) .site-header::after {
+    opacity: 1;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    block-size: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    color: var(--forest);
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+  .mark {
+    display: block;
+    flex: none;
+    inline-size: 2.125rem;
+    block-size: 2.125rem;
+  }
+  .mark :global(svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .name {
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: 1.4375rem; /* 23 */
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--ink);
+    /* Only with very large reader text: the name gives way before the menu button does. */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .links ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+  .links a,
+  .drop summary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  /* A forest line grows under a link on hover; the current page keeps it. */
+  .links > ul > li > a::after,
+  .drop summary::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--space-3) 0.25rem;
+    block-size: 1.5px;
+    background: var(--forest);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+  @media (hover: hover) {
+    .links a:hover,
+    .drop summary:hover {
+      color: var(--ink);
+    }
+    .links > ul > li > a:hover::after,
+    .drop summary:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  .links a[aria-current='page'] {
+    color: var(--ink);
+  }
+  .links > ul > li > a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .drop {
+    position: relative;
+  }
+  .drop summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .drop summary::-webkit-details-marker {
+    display: none;
+  }
+  .drop summary :global(.icon) {
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .drop[open] summary :global(.icon) {
+    transform: rotate(180deg);
+  }
+  .links .drop-panel {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-2));
+    inset-inline-start: 0;
+    display: grid;
+    gap: 0;
+    min-inline-size: 13rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+  }
+  .drop-panel a {
+    display: flex;
+    inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+  }
+  @media (hover: hover) {
+    .drop-panel a:hover {
+      background: var(--tint);
+    }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+  }
+  .act-demo,
+  .act-wa {
+    display: contents;
+  }
+
+  /* ---------- The menu button: two lines that turn into a cross ---------- */
+  .menu-btn {
+    display: none;
+    flex: none;
+    position: relative;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .menu-btn span {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    inline-size: 1.25rem;
+    block-size: 1.5px;
+    margin: -0.75px 0 0 -0.625rem;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .menu-btn span:first-child {
+    transform: translateY(-3.5px);
+  }
+  .menu-btn span:last-child {
+    transform: translateY(3.5px);
+  }
+  .menu-btn[aria-expanded='true'] span:first-child {
+    transform: rotate(45deg);
+  }
+  .menu-btn[aria-expanded='true'] span:last-child {
+    transform: rotate(-45deg);
+  }
+  .menu-btn:active {
+    transform: scale(0.94);
+  }
+
+  /* ---------- The sheet ---------- */
+  .sheet {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    z-index: var(--z-sheet);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bone);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--dur-fast) var(--ease),
+      visibility 0s linear var(--dur-fast);
+  }
+  .sheet[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .sheet-in {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    min-block-size: 100%;
+    padding-block: var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+  .sheet-links,
+  .sheet-trades {
+    padding: 0;
+    list-style: none;
+  }
+  .sheet-links a {
+    display: block;
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: 1.875rem; /* 30 */
+    font-weight: 800;
+    letter-spacing: var(--tracking-h3);
+    line-height: 1.15;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .sheet-links a[aria-current='page'] {
+    color: var(--forest);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .sheet-label {
+    margin-block: var(--space-6) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sheet-trades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-4);
+  }
+  .sheet-trades a {
+    display: block;
+    padding-block: var(--space-2);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .sheet-cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-block-start: auto;
+  }
+  /* Each item arrives a moment after the one before. */
+  .sheet :is(li, .sheet-label, .sheet-cta) {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+  .sheet[data-open] :is(li, .sheet-label, .sheet-cta) {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
+  }
+
+  /* ---------- Widths ---------- */
+  @media (max-width: 1079.98px) {
+    .bar {
+      gap: var(--space-4);
+    }
+  }
+  @media (max-width: 979.98px) {
+    .links,
+    .act-demo {
+      display: none;
+    }
+    .menu-btn {
+      display: block;
+    }
+    .mark {
+      inline-size: 1.875rem;
+      block-size: 1.875rem;
+    }
+    .name {
+      font-size: 1.25rem;
+    }
+  }
+  /* On a small phone the header keeps only the logo and the menu; the sheet and the
+     phone bar carry the two actions. */
+  @media (max-width: 479.98px) {
+    .act-wa {
+      display: none;
+    }
+  }
+  @media (min-width: 980px) {
+    .sheet {
+      display: none;
+    }
+  }
+  /* Without scripts the button could not open anything, so it is not shown. */
+  :global(html:not(.js)) .menu-btn {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header::after,
+    .links > ul > li > a::after,
+    .drop summary::after,
+    .drop summary :global(.icon),
+    .menu-btn span,
+    .sheet,
+    .sheet[data-open],
+    .sheet :is(li, .sheet-label, .sheet-cta),
+    .sheet[data-open] :is(li, .sheet-label, .sheet-cta) {
+      transition: none;
+    }
+    .sheet :is(li, .sheet-label, .sheet-cta) {
+      opacity: 1;
+      transform: none;
+    }
+    .menu-btn:active {
+      transform: none;
+    }
+  }
+</style>

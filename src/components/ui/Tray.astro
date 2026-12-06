@@ -1,0 +1,40 @@
+---
+// The double edge from the samples: a card sitting in a thin outer tray.
+// tone paper (default) is a light card; forest is a dark card whose text and buttons turn over.
+interface Props {
+  tone?: 'paper' | 'forest';
+}
+
+const { tone = 'paper' } = Astro.props;
+---
+
+<div class="tray">
+  <div class:list={['tray-in', `tone-${tone}`]} data-tone={tone}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .tray {
+    padding: var(--tray-pad);
+    border-radius: var(--radius-tray);
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .tray-in {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: clip;
+  }
+  .tone-paper {
+    background: var(--paper);
+  }
+  .tone-forest {
+    --focus-ring: var(--saf);
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+  .tone-forest :global(:is(h1, h2, h3)) {
+    color: var(--on-forest);
+  }
+</style>

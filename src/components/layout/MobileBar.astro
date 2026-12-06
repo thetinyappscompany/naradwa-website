@@ -1,0 +1,69 @@
+---
+// The slim phone bar with the two actions (under 768 px only). It rises once the page's first
+// button pair has scrolled away and steps aside while the closing section or the footer is in
+// view. While hidden it is inert, so keyboards and screen readers skip it; with scripts off it
+// never shows, and the page's own buttons are enough.
+import { waLink } from '../../lib/wa';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+---
+
+<div class="mobile-bar" data-mobile-bar data-page={page} inert>
+  <Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place="bar" newTab>Chat on WhatsApp</Button>
+  <Button href="/contact/#demo" variant="ghost" track="cta_demo" place="bar">Book a demo</Button>
+</div>
+
+<script>
+  import '../../scripts/mobile-bar.ts';
+</script>
+
+<style>
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-bar);
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: var(--shadow-bar);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      transform var(--dur) var(--ease),
+      opacity var(--dur-fast) var(--ease),
+      visibility 0s linear var(--dur);
+  }
+  .mobile-bar[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      transform var(--dur) var(--ease),
+      opacity var(--dur-fast) var(--ease);
+  }
+  .mobile-bar :global(.btn) {
+    padding-inline: var(--space-3);
+  }
+  @media (min-width: 768px) {
+    .mobile-bar {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-bar,
+    .mobile-bar[data-shown] {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
