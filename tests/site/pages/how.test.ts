@@ -37,3 +37,10 @@ test('what you need says the phone stays switched on', () => {
   expect(text).toContain('switched on');
   expect(text).toContain('from time to time');
 });
+
+test('each fact once: keeping the number, and a laptop or phone per person', () => {
+  const main = squash(page().root.querySelector('main')!.text);
+  expect(main).not.toContain('You keep your number');
+  expect(main.match(/laptop/gi) ?? []).toHaveLength(1);
+  expect(main).not.toMatch(/keep your number safe/i);
+});

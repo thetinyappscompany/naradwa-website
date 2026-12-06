@@ -34,3 +34,9 @@ test('why-not-api carries the sourced sentence and a link to the honest page', (
   expect(s.querySelector('a[href="/how-naradwa-connects/"]')).not.toBeNull();
   expect(s.querySelectorAll('[data-sources] a[href^="https://developers.facebook.com/"]').length).toBeGreaterThan(0);
 });
+
+test('nothing suggests a tool makes a number safe', () => {
+  const main = squash(page().root.querySelector('main')!.text);
+  expect(main).not.toMatch(/safe pace|keep(s)? your number safe/i);
+  expect(main).toContain('NaradWa spaces the messages out');
+});

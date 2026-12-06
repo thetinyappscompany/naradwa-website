@@ -2,7 +2,9 @@
 // The demo request: four short answers that open WhatsApp with the details typed in
 // (src/scripts/demo-form.ts). The site stores nothing and sends nothing to us.
 // Beside the form, always (and the only way with scripts off): a plain Chat on WhatsApp link,
-// the email and the phone. The fieldset is disabled in the HTML; the script switches it on.
+// the email and the phone. The form is method="dialog" with no action: outside a <dialog> a native
+// submit does nothing, so without the script (off, failed to load, or not yet run) nothing is sent
+// and typed details never land in an address.
 import { isPlaceholder, shown } from '../../lib/placeholders';
 import { site } from '../../site.config';
 import Button from './Button.astro';
@@ -26,8 +28,11 @@ const phone = { text: shown(site.phone, 'phone'), placeholder: isPlaceholder(sit
 ---
 
 <div class="demo-form" data-page={page}>
-  <form class="card" data-demo-form data-page={page}>
-    <fieldset disabled>
+  <form class="card" method="dialog" data-demo-form data-page={page}>
+    <noscript>
+      <p class="nojs">This form needs scripts turned on to open WhatsApp. The Chat on WhatsApp link beside it works without them.</p>
+    </noscript>
+    <fieldset>
       <legend class="sr-only">Your details for the demo</legend>
       {
         fields.map((f) => (
@@ -56,7 +61,7 @@ const phone = { text: shown(site.phone, 'phone'), placeholder: isPlaceholder(sit
     <p
       class="status"
       role="status"
-      data-demo-status="WhatsApp has opened in a new tab with your answers. Press send there."
+      data-demo-status="WhatsApp should have opened in a new tab with your answers typed in. Press send there. If nothing opened, use the Chat on WhatsApp link."
     >
     </p>
   </form>
@@ -64,9 +69,6 @@ const phone = { text: shown(site.phone, 'phone'), placeholder: isPlaceholder(sit
   <aside class="side" aria-labelledby="demo-side-title">
     <h3 id="demo-side-title">Rather just talk?</h3>
     <p>Skip the form and reach us directly.</p>
-    <noscript>
-      <p class="nojs">The form needs scripts turned on to open WhatsApp. Use the link, email or phone here instead.</p>
-    </noscript>
     <div class="wa">
       <Button href={waLink(page)} variant="plain" icon="chat-circle-dots" track="cta_whatsapp" place="demo" newTab>Chat on WhatsApp</Button>
     </div>
@@ -220,6 +222,7 @@ const phone = { text: shown(site.phone, 'phone'), placeholder: isPlaceholder(sit
     color: var(--ink-2);
   }
   .nojs {
+    margin-block-end: var(--space-5);
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius);
     background: var(--saf-soft);

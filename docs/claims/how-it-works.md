@@ -12,8 +12,7 @@ Written to product version 0.10.3. The Chapter column names the product-document
 | story: A person's reply stops the waiting clock and the chat is resolved; you can see nobody is waiting. | 04-inbox-and-chats, "Chat status (Open, Pending, Snoozed, Resolved)", "Waiting ("needs reply")", "Home screen"; 01-product-overview, "Design principles" (2) |
 | Your customers keep writing to the number they know (you keep your number). | 18-marketing-and-sales-messages, "Messages by audience" (Keep your number); 03-numbers-and-connection, "Link a number by QR code" |
 | Getting started: scan a QR code with the phone that owns the number, the same way WhatsApp Web is linked. | 03-numbers-and-connection, "Link a number by QR code"; 01-product-overview, "How it works, in six lines" (1) |
-| Each person works from a laptop or the phone app. | 18-marketing-and-sales-messages, "Messages by audience" (Works on the laptop and as an app on the phone); 11-phone-app-and-notifications, "Install NaradWa on a phone" |
 | Sales sees sales. Support sees support. The owner sees everything. | 18-marketing-and-sales-messages, "Feature → benefit lines" (Roles and access) |
 | The last 7 days of chats come in by default, then every new message. | 03-numbers-and-connection, "Past chats (history) at linking"; 01-product-overview, "How it works, in six lines" (2) |
-| What you need: the WhatsApp number customers already write to, and a laptop or phone per person. | 01-product-overview, "What a customer needs to start"; 11-phone-app-and-notifications, "Install NaradWa on a phone" |
+| What you need: a laptop or a phone for each person on the team. | 18-marketing-and-sales-messages, "Messages by audience" (Works on the laptop and as an app on the phone); 11-phone-app-and-notifications, "Install NaradWa on a phone" |
 | Answers `phone-on` and `outage`, printed word for word through `QA`. | See `answers.md` |

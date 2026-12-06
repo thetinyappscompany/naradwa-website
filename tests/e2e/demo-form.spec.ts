@@ -40,6 +40,25 @@ test('submitting opens WhatsApp with the details', async ({ page, context }) => 
   expect(url).toContain('(Demo form, Contact)');
 });
 
+test('after a good submit this page keeps its own address, and the status line says what to do next', async ({ page, context }) => {
+  await page.goto('/contact/#demo');
+  const before = page.url();
+  await fill(page);
+  const [popup] = await Promise.all([
+    context.waitForEvent('page'),
+    page.getByRole('button', { name: 'Book a demo' }).click(),
+  ]);
+  await popup.close();
+  await page.waitForTimeout(300);
+  expect(page.url()).toBe(before);
+  expect(page.url()).not.toContain('?');
+  for (const v of Object.values(DETAILS)) expect(decodeURIComponent(page.url())).not.toContain(v);
+  const status = page.locator('#demo [role="status"]');
+  await expect(status).toContainText('WhatsApp should have opened in a new tab with your answers typed in.');
+  await expect(status).toContainText('Press send there.');
+  await expect(status).toContainText('If nothing opened, use the Chat on WhatsApp link.');
+});
+
 test('an empty field blocks sending', async ({ page, context }) => {
   await page.goto('/contact/#demo');
   const form = await fill(page, { name: 'Meera Iyer', company: 'A & B Traders', teamSize: '8 people' });
@@ -91,12 +110,39 @@ test.describe('scripts off', () => {
     await expect(note).toBeVisible();
     await expect(note).toContainText('needs scripts');
   });
+
+  test('the note sits above the first field', async ({ page }) => {
+    await page.goto('/contact/');
+    const note = await page.locator('#demo noscript .nojs').boundingBox();
+    const first = await page.locator('#demo input[name="name"]').boundingBox();
+    expect(note && first && note.y + note.height <= first.y).toBe(true);
+  });
+
+  test('the fields take typing, and Book a demo sends nothing and keeps the address', async ({ page, context }) => {
+    await page.goto('/contact/');
+    const before = page.url();
+    await fill(page);
+    for (const [name, value] of Object.entries(DETAILS)) {
+      await expect(page.locator(`#demo input[name="${name}"]`)).toHaveValue(value);
+    }
+    let opened = false;
+    context.on('page', () => (opened = true));
+    const origin = new URL(before).origin;
+    const requests: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().startsWith(origin)) requests.push(r.url());
+    });
+    await page.getByRole('button', { name: 'Book a demo' }).click();
+    await page.waitForTimeout(800);
+    expect(opened).toBe(false);
+    expect(page.url()).toBe(before);
+    expect(page.url()).not.toContain('?');
+    expect(requests).toEqual([]);
+  });
 });
 
 test.describe('the three pages of Task 14', () => {
-  // The frozen ScrollStory itself is 352 px wide at 320 px (also alone on /lab/scroll-story/),
-  // so How it works is held to 360 px here until that mock-up is fixed (reported in Task 14).
-  const narrowest: Record<string, number> = { '/how-it-works/': 360, '/whatsapp-group-management/': 320, '/contact/': 320 };
+  const narrowest: Record<string, number> = { '/how-it-works/': 320, '/whatsapp-group-management/': 320, '/contact/': 320 };
   for (const [path, width] of Object.entries(narrowest)) {
     test(`${path}: no sideways scroll at ${width} px, and axe finds no serious or critical issue`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
