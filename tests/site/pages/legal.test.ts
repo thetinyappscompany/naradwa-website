@@ -22,6 +22,14 @@ describe.each(['/privacy/', '/terms/'])('%s', (path) => {
     else expect(hero.text).not.toContain('Draft for legal review');
   });
 
+  test('carries the draft line whenever the page still has a bracketed note', () => {
+    const p = page(path);
+    const notes = p.root.querySelectorAll('main [data-placeholder]').length;
+    const line = p.root.querySelector('[data-section="hero"]')!.text.includes('Draft for legal review');
+    expect(notes, 'bracketed notes on the page').toBeGreaterThan(0);
+    expect(line).toBe(notes > 0);
+  });
+
   test('shows unset company details as bracketed placeholders', () => {
     if (!hasPlaceholders) return;
     expect(page(path).root.querySelectorAll('main [data-placeholder]').length).toBeGreaterThan(0);

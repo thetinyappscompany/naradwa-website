@@ -1,6 +1,8 @@
 # Claims: Privacy notice (`/privacy/`)
 
-A draft for legal review. Product claims are written to version 0.10.3. Claims about this website point to the website's own code.
+A draft for legal review. Product claims are written to version 0.10.3. Claims about this website point to the website's own code. Rows marked `lawyer to confirm` are commitments of ours with no other source: the lawyer confirms or changes each before go-live.
+
+The page's own unset details (counting tool, web host, grievance officer) are listed once at the top of `src/pages/privacy.astro`; the `Draft for legal review` line shows while any of them, or a settings value the page prints, is unset. `npm run golive` lists only settings, so these three must be checked by hand.
 
 | Claim | Chapter |
 |---|---|
@@ -11,3 +13,7 @@ A draft for legal review. Product claims are written to version 0.10.3. Claims a
 | Chats, contacts and team notes are kept in your company's own NaradWa, not on anyone's handset. | 02-how-it-works, "Where data is stored"; answers.md (`data`) |
 | Your company decides who on the team sees what. | 08-team-roles-and-access, "How a person comes to see a chat"; answers.md (`access`) |
 | India's data law: main duties apply from mid-May 2027 (18 months after the Rules were notified in November 2025). | facts-sheet.md §H (wording as the sheet's caveat asks) |
+| We use what you send on WhatsApp to reply, to arrange a demo and to follow up on your enquiry. | lawyer to confirm |
+| How we handle product data for a customer is set out in a separate agreement between that customer and us. | lawyer to confirm (design spec section 6: subscription terms are a separate document, not part of this build) |
+| You can ask us what we hold about you, and ask us to correct it or delete it. | lawyer to confirm |
+| When what we collect changes, we will change this notice and its date. | lawyer to confirm |

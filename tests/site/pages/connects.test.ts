@@ -67,3 +67,17 @@ test('the safety sections give no exact limits', () => {
     expect(words, id).not.toMatch(/\d/);
   }
 });
+
+test('keeps to the approved wording about the risk (R32, R33)', () => {
+  const text = page().text;
+  expect(text).not.toContain('violates our Terms of Service');
+  expect(text).not.toContain('rules that apply to you');
+  expect(text).toContain('NaradWa is built for conversations with customers');
+  expect(text).toContain('Our products are not intended for bulk or automated messaging');
+});
+
+test('no element skips the banned-words check except a source site name', () => {
+  const skipped = page().root.querySelectorAll('[data-ns-skip]');
+  const allowed = page().root.querySelectorAll('[data-sources] .seen [data-ns-skip]');
+  expect(skipped.length).toBe(allowed.length);
+});

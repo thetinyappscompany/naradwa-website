@@ -28,7 +28,7 @@ const qa = (...ids: string[]) => ids.map((id) => answer(id));
 const safeguards = [
   {
     title: 'Paced',
-    text: 'Automatic messages leave one at a time, with a gap between each. A number never sends in a burst.',
+    text: 'Automatic messages wait their turn in one queue, with a gap between each message from the same number.',
   },
   {
     title: 'Limited per day',
@@ -40,7 +40,7 @@ const safeguards = [
   },
   {
     title: 'One pause switch',
-    text: 'One switch pauses every automatic message on every number. The whole team sees that sending is paused.',
+    text: 'One switch pauses every automatic message. While it is on, a bar on the screen tells your team that sending is paused.',
   },
   {
     title: 'New numbers start slowly',
@@ -54,8 +54,8 @@ const safeguards = [
 
 const habits = [
   {
-    title: 'Use a number kept for business',
-    text: "Link a dedicated business number, not someone's personal one.",
+    title: 'Keep one number for business',
+    text: 'Link a dedicated business number.',
   },
   {
     title: 'Start a new number gently',
@@ -73,7 +73,6 @@ const whatsappSources = [
     url: 'https://faq.whatsapp.com/general/security-and-privacy/unauthorized-use-of-automated-or-bulk-messaging-on-whatsapp/?lang=en',
     seen: SEEN,
   },
-  { label: 'About unofficial WhatsApp apps', url: 'https://faq.whatsapp.com/1217634902127718/?lang=en', seen: SEEN },
   { label: 'WhatsApp Terms of Service', url: 'https://www.whatsapp.com/legal/terms-of-service?lang=en', seen: SEEN },
   {
     label: 'About linked devices on the WhatsApp Business app',
@@ -94,17 +93,17 @@ const whatsappSources = [
 
 const simSources = [
   {
-    label: 'DoT mandates SIM binding for messaging apps (News On Air, 1 December 2025)',
+    label: 'News On Air, 1 December 2025',
     url: 'https://www.newsonair.gov.in/dot-mandates-sim-binding-for-messaging-apps-to-curb-digital-fraud',
     seen: SEEN,
   },
   {
-    label: 'Deadline for SIM-binding compliance extended to 31 December (Inc42, 2 April 2026)',
+    label: 'Inc42, 2 April 2026',
     url: 'https://inc42.com/buzz/govt-extends-deadline-for-sim-binding-compliance-to-dec-31/',
     seen: SEEN,
   },
   {
-    label: 'SIM binding from 1 January: what will change (Deccan Chronicle, 4 December 2026)',
+    label: 'Deccan Chronicle, 4 December 2026',
     url: 'https://www.deccanchronicle.com/amp/technology/sim-binding-from-january-1-what-will-change-for-whatsapp-telegram-users-2010718',
     seen: SEEN,
   },
@@ -170,17 +169,16 @@ const simSources = [
     <div class="pair reveal">
       <div class="words">
         <p>
-          WhatsApp decides this with its own automatic checks. Receiving many messages does not get a number banned. The
-          risk comes from sending: many messages at once, the same text to many people, or messages to strangers.
+          NaradWa is built for conversations with customers. WhatsApp's help page says bans may come from
+          machine-learning classifiers, and that receiving many messages at once will not result in an account ban.
         </p>
         <p>
-          NaradWa is an unofficial connection, and its own linking screen says so. It also warns that sending to many
-          people can get a number restricted. Read WhatsApp's words, quoted here, as rules that apply to you.
+          NaradWa is an unofficial connection, and its own linking screen says so. The same screen warns that bulk
+          sending can get a number restricted.
         </p>
       </div>
-      <Note title="What WhatsApp's help pages say" tone="saffron" icon="info">
+      <Note title="In WhatsApp's own words" tone="saffron" icon="info">
         <p>"Our products are not intended for bulk or automated messaging."</p>
-        <p>"Linking your WhatsApp account to unofficial versions of WhatsApp violates our Terms of Service."</p>
       </Note>
     </div>
   </Section>
@@ -188,7 +186,7 @@ const simSources = [
   <Section id="what-we-do">
     <SectionHead
       label="What NaradWa does"
-      lede="These limits are for automatic messages only. Your team's own replies are never held back by them."
+      lede="The daily limit, quiet hours and the pause switch never hold back your team's own replies."
     >
       Automatic messages go out <em>slowly</em>, and stop when you say
     </SectionHead>
@@ -241,13 +239,11 @@ const simSources = [
   </Section>
 
   <Section id="sources" tone="paper">
-    <SectionHead label="Sources" lede="We read each page on the date shown beside it. Rules change, so the date matters.">
+    <SectionHead label="Sources" lede="We checked each source on the date shown beside it. Rules change, so the date matters.">
       Where these facts <em>come from</em>
     </SectionHead>
     <div class="source-groups">
-      {/* Sources prints each site's host in lower case (faq.whatsapp.com), which the never-say
-          spelling rule would flag; the labels in this group were checked by hand. */}
-      <div data-ns-skip><Sources title="WhatsApp and Meta" level={3} items={whatsappSources} /></div>
+      <Sources title="WhatsApp and Meta" level={3} items={whatsappSources} />
       <Sources title="India's SIM-binding rule" level={3} items={simSources} />
     </div>
   </Section>
