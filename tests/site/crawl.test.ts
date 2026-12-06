@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
+import { GUIDES, MAIN, MORE, TRADES } from '../../src/data/nav';
 import { site } from '../../src/site.config';
 import { loadPages } from './dist';
 
@@ -49,14 +50,19 @@ test('the site map lists every page except 404 and lab', () => {
 });
 
 test('there is a stub or real page for every menu and footer link', () => {
-  expect(publicPaths.length).toBeGreaterThan(10);
+  // Trade pages are linked only while site.show.industries is on; guides only as they are listed.
+  const menu = [...MAIN, ...MORE, ...(site.show.industries ? TRADES : []), ...GUIDES].map((i) => i.path);
+  expect(menu.length).toBeGreaterThan(0);
+  expect(menu.filter((path) => !publicPaths.includes(path))).toEqual([]);
 });
 
 test('every internal link points at a built file, and every #fragment exists there', () => {
   const byPath = new Map(pages.map((p) => [p.path, p]));
   const bad: string[] = [];
+  let checked = 0;
   for (const p of pages) {
     for (const l of linkOf(p)) {
+      checked++;
       const ext = /\.[a-z0-9]+$/i.test(l.path);
       if (ext) {
         if (!existsSync(join(DIST, l.path))) bad.push(`${p.path} -> ${l.href} (no file)`);
@@ -70,6 +76,7 @@ test('every internal link points at a built file, and every #fragment exists the
       if (l.hash && !target.root.querySelector(`[id="${l.hash}"]`)) bad.push(`${p.path} -> ${l.href} (no #${l.hash})`);
     }
   }
+  expect(checked).toBeGreaterThan(0);
   expect(bad).toEqual([]);
 });
 

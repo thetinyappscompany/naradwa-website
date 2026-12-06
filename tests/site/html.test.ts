@@ -16,7 +16,13 @@ const validator = new HtmlValidate({
 
 const file = (path: string) => join(DIST, path === '/404/' ? '404.html' : `${path.slice(1)}index.html`);
 
-test.each(loadPages())('$path is valid HTML', async (p) => {
+const pages = loadPages();
+
+test('the build has pages to validate', () => {
+  expect(pages.length).toBeGreaterThan(0);
+});
+
+test.each(pages)('$path is valid HTML', async (p) => {
   const report = await validator.validateString(readFileSync(file(p.path), 'utf8'), p.path);
   const errors = report.results.flatMap((r) => r.messages.map((m) => `${m.ruleId} ${m.line}:${m.column} ${m.message}`));
   expect(errors).toEqual([]);
