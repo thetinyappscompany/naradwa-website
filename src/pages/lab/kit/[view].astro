@@ -20,20 +20,38 @@ import Tray from '../../../components/ui/Tray.astro';
 
 export const getStaticPaths = (() => {
   if (process.env.NW_LAB !== '1') return [];
-  return [{ params: { view: 'all' } }];
+  // all: every part once. plain: a hero with no picture, built exactly as docs/page-kit.md shows it.
+  return [{ params: { view: 'all' } }, { params: { view: 'plain' } }];
 }) satisfies GetStaticPaths;
 
+const { view } = Astro.params;
 const page = 'Lab kit';
 const seen = new Date('2026-12-06T00:00:00Z');
 ---
 
 <Base
-  title="Lab: page kit"
-  description="A test page that shows every shared page part once. It is not part of the public site."
-  path="/lab/kit/all/"
+  title={view === 'all' ? 'Lab: page kit' : 'Lab: page kit, plain hero'}
+  description={view === 'all'
+    ? 'A test page that shows every shared page part once. It is not part of the public site.'
+    : 'A test page that shows a page hero with no picture. It is not part of the public site.'}
+  path={`/lab/kit/${view}/`}
   page={page}
   noindex
 >
+  {view === 'plain' && (
+    <>
+      <Section id="hero">
+        <PageHero page={page} label="Pricing" lede="Talk to us to get started.">
+          <Fragment slot="title">Simple plans for <em>growing</em> teams</Fragment>
+          <p slot="after">Every plan includes the shared inbox and private notes.</p>
+        </PageHero>
+      </Section>
+
+      <Closing page={page} />
+    </>
+  )}
+  {view === 'all' && (
+  <>
   <Section id="hero">
     <PageHero page={page} label="Shared WhatsApp inbox for teams" lede="Your team replies from one WhatsApp number. Each chat shows who has it and how long the customer has waited.">
       <Fragment slot="title">Every customer chat has an <em>owner</em>.</Fragment>
@@ -63,17 +81,15 @@ const seen = new Date('2026-12-06T00:00:00Z');
 
   <Section id="split">
     <Split weight="text">
-      <h2 class="split-title">When a salesperson leaves, the <em>chats stay</em>.</h2>
-      <p class="lede split-lede">Every conversation lives in your company's own NaradWa, not on someone's handset.</p>
-      <div class="split-checks">
-        <Checks
-          items={[
-            'New staff read the full history before they reply.',
-            'Saved replies keep your terms the same for everyone.',
-            'Labels like GST invoice or LR copy make old chats easy to find.',
-          ]}
-        />
-      </div>
+      <h2>When a salesperson leaves, the <em>chats stay</em>.</h2>
+      <p class="lede">Every conversation lives in your company's own NaradWa, not on someone's handset.</p>
+      <Checks
+        items={[
+          'New staff read the full history before they reply.',
+          'Saved replies keep your terms the same for everyone.',
+          'Labels like GST invoice or LR copy make old chats easy to find.',
+        ]}
+      />
       <Tray slot="visual">
         <div class="placeholder">
           <p class="ph-label">Picture</p>
@@ -162,6 +178,8 @@ const seen = new Date('2026-12-06T00:00:00Z');
   </Section>
 
   <Closing page={page} />
+  </>
+  )}
 </Base>
 
 <style>
@@ -191,12 +209,6 @@ const seen = new Date('2026-12-06T00:00:00Z');
   .ph-after {
     font-size: var(--text-sm);
     color: var(--muted);
-  }
-  .split-lede {
-    margin-block-start: var(--space-5);
-  }
-  .split-checks {
-    margin-block-start: var(--space-6);
   }
   .notes {
     display: grid;

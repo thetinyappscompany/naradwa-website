@@ -11,7 +11,7 @@ report instead of copying it.
 ## How a page is put together
 
 ```astro
-<Base title="…" description="…" path="/product/">
+<Base title="…" description="…" path="/product/" page="Product">
   <Section id="hero">
     <PageHero page="Product" label="…" lede="…">
       <Fragment slot="title">Every customer chat has an <em>owner</em>.</Fragment>
@@ -30,6 +30,11 @@ report instead of copying it.
 </Base>
 ```
 
+- Pass the same short page name as `page` to `Base`, `PageHero`, `Closing` and any `CtaPair`
+  (above: `"Product"` on `Base`, `PageHero` and `Closing`). It names the page in the WhatsApp message and in click
+  counts. `Base`'s `page` is optional, but do not leave it out: without it `Base` guesses the
+  name from the title for the header and phone bar, which may not match the name you give
+  the other parts.
 - `Base` → a first `Section` holding `PageHero` → more `Section`s, each opening with
   `SectionHead` → `Closing` last.
 - The `id` of each `Section` (it becomes `data-section`) comes from your page's brief.
@@ -61,8 +66,8 @@ Not for: a heading, a tag on a card, or anything longer than a few words.
 The opening of a page: label, the page's one `h1`, the line under it, the two buttons
 (`Chat on WhatsApp`, `Book a demo`), and anything you put under the buttons.
 
-- Props: `page: string` (the page's name, used in the WhatsApp message and click counts; the
-  same value you give `Base`), `label?: string`, `lede?: string` (at most 20 words),
+- Props: `page: string` (the page's short name, used in the WhatsApp message and click counts;
+  pass the same value to `Base`, `PageHero`, `Closing` and any `CtaPair` on the page), `label?: string`, `lede?: string` (at most 20 words),
   `place?: string = 'hero'`, `cta?: boolean = true` (false hides the buttons).
 - Slots: `title` (required: the inside of the `h1`, may hold `<em>`), default (optional picture
   or mock-up), `after` (optional, under the buttons).
@@ -72,12 +77,20 @@ The opening of a page: label, the page's one `h1`, the line under it, the two bu
 - The `h1` is never hidden, so it paints at once; it only settles a few pixels. The rest rises
   in after it. Nothing moves with scripts off or reduced motion.
 
+A hero with no picture (it stays one column; the lab page `/lab/kit/plain/` is built exactly
+like this):
+
 ```astro
-<Section id="hero">
-  <PageHero page="Pricing" label="Pricing" lede="Talk to us to get started.">
-    <Fragment slot="title">Simple plans for <em>growing</em> teams</Fragment>
-  </PageHero>
-</Section>
+<Base title="Pricing" description="…" path="/pricing/" page="Pricing">
+  <Section id="hero">
+    <PageHero page="Pricing" label="Pricing" lede="Talk to us to get started.">
+      <Fragment slot="title">Simple plans for <em>growing</em> teams</Fragment>
+      <p slot="after">Every plan includes the shared inbox and private notes.</p>
+    </PageHero>
+  </Section>
+  …
+  <Closing page="Pricing" />
+</Base>
 ```
 
 Not for: any section but the first. Use it once per page.
@@ -106,12 +119,17 @@ Words beside a picture. Two columns from 980 px; one column below, words first.
 - Props: `flip?: boolean = false` (picture first, on wide screens only), `weight?: 'even' |
   'text' | 'visual' = 'even'` (which column is wider), `align?: 'start' | 'center' = 'center'`.
 - Slots: default (the words), `visual` (the picture or mock-up).
-- The words slot is plain: write your own `h2` (or `SectionHead`), `p.lede` and so on inside it.
+- In the words slot, write the blocks straight in: an optional `<Eyebrow>`, an `h2`, a
+  `p class="lede"`, then anything else (`Checks`, a `p`, a `CtaPair`). `Split` spaces them for
+  you with the same rhythm as `SectionHead`: label to `h2` 16 px, `h2` to the line under it 16
+  to 24 px, then 32 px before each further block. Add no margins of your own, and do not wrap
+  the blocks in an extra `div` (the spacing is set between the slot's direct children).
 
 ```astro
 <Split weight="text">
   <h2>When a salesperson leaves, the <em>chats stay</em>.</h2>
   <p class="lede">Every conversation lives in your company's own NaradWa.</p>
+  <Checks items={['New staff read the full history before they reply.']} />
   <Tray slot="visual">…</Tray>
 </Split>
 ```
@@ -217,7 +235,10 @@ strong a hr table th td caption figure figcaption`. Reading width is `--measure`
 - Inside `Prose`, `h2` is a modest 22 to 26 px subhead, not a section headline.
 - Every table is wrapped at build time in a box (`[data-table-box]`) that scrolls sideways by
   itself, so a wide table never pushes the page. The box can take keyboard focus and is named
-  after the table's `caption`, so give every table a `caption`. The table stays a real table.
+  for screen readers after the table's `caption`. The table stays a real table.
+- Markdown tables cannot carry a `caption`, so a table written in Markdown gets a box named just
+  "Table". For every Markdown table, put a sentence or a heading just above it that says what
+  the table shows. (A table written in HTML can have a `<caption>`; then the box takes its name.)
 - Put `Prose` in a `<Section narrow>` so the whole band keeps a reading width.
 
 ```astro
@@ -234,8 +255,15 @@ Not for: the hero, cards or short marketing blocks; they have their own parts.
 
 ## Sources
 
-Where a page's facts come from: a heading, then each source with its site and the day it was
-read (`seen on 6 December 2026`). Links have `rel="noopener"` and open in the same tab.
+Where a page's facts come from: a heading, then one line per source. Each line prints the label
+(the link), then under it the site's host without `www.`, a comma, and `seen on` with the date:
+
+```
+Digital Personal Data Protection Act, 2023
+meity.gov.in, seen on 6 December 2026
+```
+
+Links have `rel="noopener"` and open in the same tab. The date is a `<time datetime="2026-12-06">`.
 
 - Props: `items: { label: string; url: string; seen: Date }[]`, `title?: string = 'Sources'`,
   `level?: 2 | 3 = 2` (heading level). Slots: none.
@@ -271,7 +299,9 @@ The last section of every page: the forest card with a big serif line and the tw
   `place?: string = 'closing'`.
 - Slot: `title` (optional, replaces the prop when the heading needs `<em>`).
 - Do not wrap it in a `Section`, and do not add a section with `id="closing"` yourself.
-- The card pulls itself up by half a section, so the gap above it matches the rest of the page.
+- It must come straight after another `Section`, and it is always the last thing in `main`
+  (nothing after it). The card pulls itself up by half a section to close the double gap
+  between two sections' padding; anywhere else that pull would be wrong.
 
 ```astro
 <Closing page="Pricing">

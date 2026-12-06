@@ -30,6 +30,20 @@ const { flip = false, weight = 'even', align = 'center' } = Astro.props;
   .split-visual {
     max-inline-size: 36rem;
   }
+  /* The words keep the same rhythm as a SectionHead, with no CSS on the page:
+     label to h2 a small step, h2 to the line under it a step more, then room before the rest. */
+  .split-words > :global(* + *) {
+    margin-block-start: var(--space-6);
+  }
+  .split-words > :global(.eyebrow + :is(h2, h3)) {
+    margin-block-start: var(--space-4);
+  }
+  .split-words > :global(:is(h2, h3) + .lede) {
+    margin-block-start: var(--space-4);
+  }
+  .split-words > :global(:is(h2, h3) + p:not(.lede)) {
+    margin-block-start: var(--space-4);
+  }
   .weight-text {
     --words: 7fr;
     --visual: 5fr;
@@ -50,6 +64,9 @@ const { flip = false, weight = 'even', align = 'center' } = Astro.props;
     }
     .split-words {
       grid-area: words;
+    }
+    .split-words > :global(:is(h2, h3) + .lede) {
+      margin-block-start: var(--space-5);
     }
     .split-visual {
       grid-area: visual;

@@ -196,3 +196,52 @@ test('the release build has no kit page', async () => {
   test.skip(!existsSync(dist), 'no release build to check');
   expect(existsSync(join(dist, 'lab'))).toBe(false);
 });
+
+test('split: the words keep their rhythm with no CSS on the page', async ({ page }) => {
+  await open(page);
+  const gaps = await page.evaluate(() => {
+    const words = document.querySelector('[data-section="split"] .split-words')!;
+    const [h2, lede, list] = ['h2', '.lede', 'ul[data-checks]'].map((s) => words.querySelector(s)!.getBoundingClientRect());
+    return { headToLede: lede.top - h2.bottom, ledeToList: list.top - lede.bottom };
+  });
+  expect(gaps.headToLede).toBeGreaterThanOrEqual(16);
+  expect(gaps.ledeToList).toBeGreaterThanOrEqual(32);
+});
+
+// The no-picture hero, built exactly as docs/page-kit.md shows it (title and after slots only).
+test.describe('plain hero', () => {
+  const PLAIN = '/lab/kit/plain/';
+
+  test('answers 200, has one h1, and is one column with no empty picture or tray at 1280 px', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const res = await page.goto(PLAIN);
+    expect(res?.status()).toBe(200);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const hero = page.locator('[data-section="hero"]');
+    await expect(hero.locator('.hero-visual')).toHaveCount(0);
+    await expect(hero.locator('.tray')).toHaveCount(0);
+    const r = await page.evaluate(() => {
+      const box = document.querySelector<HTMLElement>('.page-hero')!;
+      const words = box.querySelector<HTMLElement>('.hero-words')!;
+      const lede = box.querySelector<HTMLElement>('.lede')!;
+      const h1 = box.querySelector<HTMLElement>('h1')!;
+      const em = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize);
+      return {
+        tracks: getComputedStyle(box).gridTemplateColumns.split(' ').length,
+        heroW: box.getBoundingClientRect().width,
+        wordsW: words.getBoundingClientRect().width,
+        ledeW: lede.getBoundingClientRect().width,
+        ledeMax: em(lede) * 30,
+        h1W: h1.getBoundingClientRect().width,
+        h1Max: em(h1) * 13,
+      };
+    });
+    expect(r.tracks).toBe(1);
+    expect(r.wordsW).toBeCloseTo(r.heroW, 0);
+    expect(r.ledeW).toBeLessThanOrEqual(r.ledeMax + 1);
+    expect(r.h1W).toBeLessThanOrEqual(r.h1Max + 1);
+    await expect(page.locator('[data-section="hero"] .hero-after')).toContainText('Every plan includes');
+    await expect(page.locator('[data-section="closing"]')).toHaveCount(1);
+  });
+});
