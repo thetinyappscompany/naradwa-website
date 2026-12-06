@@ -1,28 +1,201 @@
 ---
-// Stub: Task 14 replaces this page with the real Customer groups page.
+// Customer groups: WhatsApp group management for a team. One group is one chat even with several
+// of your numbers in it (GroupList), the group is run from the inbox, work across many groups,
+// and why the official API route does not carry ordinary groups (facts-sheet.md section F).
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import GroupList from '../components/mock/GroupList.astro';
+import Card from '../components/ui/Card.astro';
+import Checks from '../components/ui/Checks.astro';
+import Closing from '../components/ui/Closing.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Grid from '../components/ui/Grid.astro';
+import Note from '../components/ui/Note.astro';
+import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Sources from '../components/ui/Sources.astro';
+import Split from '../components/ui/Split.astro';
+import Tray from '../components/ui/Tray.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const PAGE = 'Customer groups';
 ---
 
 <Base
-  title="WhatsApp customer groups for teams"
-  description="See how NaradWa helps a team handle customer WhatsApp groups together. The full page is being written."
+  title="WhatsApp group management for teams"
+  description="Run your customer WhatsApp groups as a team: each group is one shared chat, you choose which number replies, and members and settings change from the inbox."
   path="/whatsapp-group-management/"
-  page="Customer groups"
+  page={PAGE}
+  jsonLd={[
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Customer groups', path: '/whatsapp-group-management/' },
+    ]),
+  ]}
 >
-  <Section id="stub" narrow>
-    <h1>Customer groups, <em>handled together</em></h1>
-    <p class="lede">This page will explain how a team works on customer WhatsApp groups.</p>
-    <div class="actions"><CtaPair page="Customer groups" place="stub" /></div>
+  <Section id="intro">
+    <PageHero
+      page={PAGE}
+      label="Customer groups"
+      lede="Every WhatsApp group your numbers are in becomes a team chat. Your team reads, replies and looks after the group from the inbox."
+    >
+      <Fragment slot="title">Your customer groups, handled as a <em>team</em>.</Fragment>
+    </PageHero>
   </Section>
+
+  <Section id="one-chat" tone="paper">
+    <Split weight="text">
+      <Eyebrow>One group, one chat</Eyebrow>
+      <h2>Two of your numbers in a group, still <em>one</em> chat.</h2>
+      <p class="lede">Your sales and support numbers are both in the Mehta Residence group. Your team sees it once.</p>
+      <Checks
+        items={[
+          'Each group has one owner, one status and one waiting clock, like any other chat.',
+          'A chip shows the number you reply as, and +1 for your other number in the group.',
+          'Reply as lets you choose which number sends, so price questions go from Sales and installation from Support.',
+          'Every reply shows the number and the teammate, for example Sales · Asha.',
+        ]}
+      />
+      <Tray slot="visual">
+        <div class="groups-pic"><GroupList /></div>
+      </Tray>
+    </Split>
+  </Section>
+
+  <Section id="manage">
+    <SectionHead label="Manage the group" lede="Group housekeeping no longer waits for the phone in someone's drawer.">
+      Run the group from your <em>desk</em>.
+    </SectionHead>
+    <div class="reveal">
+      <Grid cols={2}>
+        <Card>
+          <h3>Members</h3>
+          <p>Add people, remove someone who has left, make a person admin or take it away.</p>
+        </Card>
+        <Card>
+          <h3>Name and picture</h3>
+          <p>Rename the group, change its description, and change or remove its picture.</p>
+        </Card>
+        <Card>
+          <h3>Who can do what</h3>
+          <p>Choose whether only admins can send messages, and whether only admins can edit the group's details.</p>
+        </Card>
+        <Card>
+          <h3>Invite link</h3>
+          <p>Copy the link, reset it, or send it to one person when they cannot be added directly.</p>
+        </Card>
+      </Grid>
+    </div>
+    <div class="note reveal">
+      <Note title="Only the people you trust" icon="lock-simple">
+        <p>
+          Managing groups is off for each person until an admin turns it on. Your number must be an admin of the group,
+          and every change shows in the chat with the name of the teammate who made it.
+        </p>
+      </Note>
+    </div>
+  </Section>
+
+  <Section id="many-groups" tone="paper">
+    <SectionHead label="Many groups at once" lede="For firms that run a group per dealer, per site or per client.">
+      One job, many <em>groups</em>.
+    </SectionHead>
+    <div class="duo reveal">
+      <div class="duo-item">
+        <h3>One person into many groups</h3>
+        <p>
+          A new site engineer joins. Tick the eight project groups, press add, and close the window. NaradWa adds them one
+          group at a time, and the bell tells you how many groups it reached.
+        </p>
+      </div>
+      <div class="duo-item">
+        <h3>One message to many groups</h3>
+        <p>
+          A new price list goes to every dealer group, each from one of your numbers in that group. Messages go out at a
+          safe pace, and you keep a record of which groups got it.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="why-not-api">
+    <div class="why">
+      <SectionHead label="Groups and the official API">
+        Why the official API route cannot do <em>this</em>.
+      </SectionHead>
+      <div class="why-body reveal">
+        <p class="statement">
+          As of December 2026, the official API only supports small invite-only groups (up to 8 people) that the business
+          creates. It cannot be added into your existing customer groups.
+        </p>
+        <p class="why-line">
+          NaradWa links your number the way WhatsApp Web does, so it works in the groups you already have. What that link
+          means for your number is on our page about <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>.
+        </p>
+        <div class="src">
+          <Sources
+          level={3}
+          items={[
+            {
+              label: 'Groups API, Meta for Developers',
+              url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/',
+              seen: new Date('2026-12-06'),
+            },
+          ]}
+          />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Closing page={PAGE}>
+    <Fragment slot="title">Bring your customer groups <em>into one inbox</em>.</Fragment>
+  </Closing>
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
+  .groups-pic {
+    padding: var(--space-4);
   }
-  .actions {
+  .note {
     margin-block-start: var(--space-6);
+  }
+
+  .duo {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 768px) {
+    .duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+  }
+  .duo-item {
+    padding-block-start: var(--space-5);
+    border-block-start: 2px solid var(--saf);
+  }
+  .duo-item p {
+    margin-block-start: var(--space-3);
+    color: var(--ink-2);
+    max-inline-size: 32em;
+  }
+
+  .why-body {
+    max-inline-size: var(--measure);
+  }
+  .statement {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .why-line {
+    margin-block-start: var(--space-5);
+    color: var(--ink-2);
+  }
+  .src {
+    margin-block-start: var(--space-7);
   }
 </style>

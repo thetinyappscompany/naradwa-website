@@ -1,0 +1,261 @@
+---
+// The demo request: four short answers that open WhatsApp with the details typed in
+// (src/scripts/demo-form.ts). The site stores nothing and sends nothing to us.
+// Beside the form, always (and the only way with scripts off): a plain Chat on WhatsApp link,
+// the email and the phone. The fieldset is disabled in the HTML; the script switches it on.
+import { isPlaceholder, shown } from '../../lib/placeholders';
+import { site } from '../../site.config';
+import Button from './Button.astro';
+import { waLink } from '../../lib/wa';
+
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+
+const fields = [
+  { name: 'name', label: 'Your name', autocomplete: 'name' },
+  { name: 'company', label: 'Company', autocomplete: 'organization' },
+  { name: 'teamSize', label: 'Team size', hint: 'How many people answer customers, for example 8.' },
+  { name: 'goodTime', label: 'A good time to talk', hint: 'A day and time, for example Monday after 4 pm.' },
+];
+
+const email = { text: shown(site.email, 'email'), placeholder: isPlaceholder(site.email) };
+const phone = { text: shown(site.phone, 'phone'), placeholder: isPlaceholder(site.phone) };
+---
+
+<div class="demo-form" data-page={page}>
+  <form class="card" data-demo-form data-page={page}>
+    <fieldset disabled>
+      <legend class="sr-only">Your details for the demo</legend>
+      {
+        fields.map((f) => (
+          <div class="field">
+            <label for={`demo-${f.name}`}>{f.label}</label>
+            <input
+              id={`demo-${f.name}`}
+              name={f.name}
+              type="text"
+              required
+              maxlength="120"
+              autocomplete={f.autocomplete ?? 'off'}
+              aria-describedby={f.hint ? `demo-${f.name}-hint` : undefined}
+            />
+            {f.hint && (
+              <p class="hint" id={`demo-${f.name}-hint`}>
+                {f.hint}
+              </p>
+            )}
+          </div>
+        ))
+      }
+      <button class="send" type="submit">Book a demo</button>
+    </fieldset>
+    <p class="keeps">This form keeps nothing and sends nothing to us. It opens WhatsApp with your answers typed in, and you press send.</p>
+    <p
+      class="status"
+      role="status"
+      data-demo-status="WhatsApp has opened in a new tab with your answers. Press send there."
+    >
+    </p>
+  </form>
+
+  <aside class="side" aria-labelledby="demo-side-title">
+    <h3 id="demo-side-title">Rather just talk?</h3>
+    <p>Skip the form and reach us directly.</p>
+    <noscript>
+      <p class="nojs">The form needs scripts turned on to open WhatsApp. Use the link, email or phone here instead.</p>
+    </noscript>
+    <div class="wa">
+      <Button href={waLink(page)} variant="plain" icon="chat-circle-dots" track="cta_whatsapp" place="demo" newTab>Chat on WhatsApp</Button>
+    </div>
+    <dl class="details">
+      <div>
+        <dt>Email</dt>
+        <dd>
+          {email.placeholder ? <span data-placeholder="email">{email.text}</span> : <a href={`mailto:${site.email}`}>{email.text}</a>}
+        </dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd>
+          {
+            phone.placeholder ? (
+              <span data-placeholder="phone">{phone.text}</span>
+            ) : (
+              <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{phone.text}</a>
+            )
+          }
+        </dd>
+      </div>
+    </dl>
+  </aside>
+</div>
+
+<script>
+  import '../../scripts/demo-form.ts';
+</script>
+
+<style>
+  .demo-form {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .demo-form {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .card {
+    padding: var(--space-6) var(--space-5);
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 640px) {
+    .card {
+      padding: var(--space-7) var(--space-6);
+    }
+  }
+  fieldset {
+    display: grid;
+    gap: var(--space-5);
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  @media (min-width: 640px) {
+    fieldset {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .field {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  input {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--bone);
+    box-shadow: inset 0 0 0 1.5px var(--line-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem; /* at least 16 px, so a phone does not zoom in */
+  }
+  input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .hint {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .send {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3.5rem;
+    padding: var(--space-2) var(--space-6);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--forest);
+    color: var(--on-forest);
+    box-shadow: var(--shadow-button);
+    font: inherit;
+    font-size: var(--text-base);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .send:active {
+    transform: scale(0.98);
+  }
+  .send:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  @media (max-width: 479.98px) {
+    .send {
+      justify-self: stretch;
+    }
+  }
+  .keeps {
+    margin-block-start: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+  .status:not(:empty) {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .side {
+    display: grid;
+    gap: var(--space-3);
+    padding-block-start: var(--space-2);
+  }
+  .side h3 {
+    font-size: var(--text-h3);
+  }
+  .side p {
+    color: var(--ink-2);
+  }
+  .nojs {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--saf-soft);
+    color: var(--ink);
+  }
+  .wa {
+    margin-inline-start: calc(-1 * var(--space-3)); /* the plain button's own padding lines its icon up with the text */
+  }
+  .details {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--line);
+  }
+  dt {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-placeholder] {
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .send {
+      transition: none;
+    }
+    .send:active {
+      transform: none;
+    }
+  }
+</style>

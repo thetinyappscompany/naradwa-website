@@ -1,29 +1,104 @@
 ---
-// Stub: Task 14 replaces this page with the real Contact page.
+// Contact and demo: the two buttons, where to find us, and the demo form (it opens WhatsApp with
+// the details typed in; the site stores nothing). Email and phone sit beside the form only, so no
+// detail shows twice on the page.
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import Closing from '../components/ui/Closing.astro';
+import DemoForm from '../components/ui/DemoForm.astro';
+import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Tray from '../components/ui/Tray.astro';
+import TrustLines from '../components/ui/TrustLines.astro';
+import { isPlaceholder, shown } from '../lib/placeholders';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { site } from '../site.config';
+
+const PAGE = 'Contact';
+const details = [
+  { label: 'Office', value: site.address, what: 'address' },
+  { label: 'Support hours', value: site.supportHours, what: 'support hours' },
+].map((d) => ({ ...d, text: shown(d.value, d.what), placeholder: isPlaceholder(d.value) }));
 ---
 
 <Base
-  title="Contact us"
-  description="Chat with us on WhatsApp or book a demo of NaradWa. The full contact page is being written."
+  title="Contact and demo"
+  description="Message the NaradWa team on WhatsApp, or book a demo with four short answers. Our email, phone, office and support hours are here too."
   path="/contact/"
-  page="Contact"
+  page={PAGE}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact and demo', path: '/contact/' }])]}
 >
-  <Section id="stub" narrow>
-    <h1>Talk to <em>us</em></h1>
-    <p class="lede">This page will have our contact details and the demo request form.</p>
-    <p id="demo" class="demo">Ask for a demo with the buttons below.</p>
-    <div class="actions"><CtaPair page="Contact" place="stub" /></div>
+  <Section id="ways">
+    <PageHero
+      page={PAGE}
+      label="Contact"
+      lede="Message us on WhatsApp for a quick answer, or book a demo to see NaradWa at work."
+    >
+      <Fragment slot="title">Talk to the <em>team</em>.</Fragment>
+      <Tray>
+        <div class="where">
+          <p class="where-title">{site.company}</p>
+          <dl>
+          {
+            details.map((d) => (
+              <div>
+                <dt>{d.label}</dt>
+                <dd>{d.placeholder ? <span data-placeholder={d.what}>{d.text}</span> : d.text}</dd>
+              </div>
+            ))
+          }
+          </dl>
+        </div>
+      </Tray>
+      <Fragment slot="after"><TrustLines /></Fragment>
+    </PageHero>
   </Section>
+
+  <Section id="demo" tone="paper">
+    <div id="demo" class="demo">
+      <SectionHead label="Book a demo" lede="Four short answers, and we fix a time that suits you.">
+        See NaradWa <em>working</em>, on a call.
+      </SectionHead>
+      <DemoForm page={PAGE} />
+    </div>
+  </Section>
+
+  <Closing page={PAGE} line="Your question goes straight to the NaradWa team.">
+    <Fragment slot="title">Ask us <em>anything</em>.</Fragment>
+  </Closing>
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
+  .where {
+    padding: var(--space-6);
   }
-  .actions {
-    margin-block-start: var(--space-6);
+  .where dl {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: var(--space-4);
+  }
+  .where-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-h3);
+    color: var(--ink);
+  }
+  .where dt {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .where dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .where [data-placeholder] {
+    color: var(--muted);
+  }
+  .demo {
+    scroll-margin-block-start: calc(var(--header-h) + var(--space-5));
   }
 </style>

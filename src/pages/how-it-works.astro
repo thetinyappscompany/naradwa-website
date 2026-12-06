@@ -1,28 +1,119 @@
 ---
-// Stub: Task 14 replaces this page with the real How it works page.
+// How it works: the scroll story (one customer message followed through the team), then how to
+// get started and what you need. Getting started says only "Talk to us to get started" about
+// who does what (founder's answer Q1).
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import ScrollStory from '../components/mock/ScrollStory.astro';
+import Checks from '../components/ui/Checks.astro';
+import Closing from '../components/ui/Closing.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import QA from '../components/ui/QA.astro';
 import Section from '../components/ui/Section.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Steps from '../components/ui/Steps.astro';
+import { answer } from '../data/answers';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const PAGE = 'How it works';
 ---
 
 <Base
-  title="How it works: from first chat to resolved"
-  description="See how a customer chat moves through NaradWa, from the first message to resolved. The full walk-through is being written."
+  title="How NaradWa works | NaradWa"
+  description="Follow one customer message through NaradWa, from the first hello to a resolved chat. Then see the four steps to get your team started."
   path="/how-it-works/"
-  page="How it works"
+  page={PAGE}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'How it works', path: '/how-it-works/' }])]}
 >
-  <Section id="stub" narrow>
-    <h1>How a chat moves <em>through NaradWa</em></h1>
-    <p class="lede">This page will walk through one customer chat from start to finish.</p>
-    <div class="actions"><CtaPair page="How it works" place="stub" /></div>
+  <!-- The story band is full width, so this section is drawn here rather than by Section. -->
+  <section class="story-section" data-section="story" data-tone="bone">
+    <div class="wrap story-top">
+      <PageHero
+        page={PAGE}
+        label="How it works"
+        lede="See who does what when a customer writes in, from the first message to a resolved chat."
+      >
+        <Fragment slot="title">Follow <em>one message</em> through your team.</Fragment>
+      </PageHero>
+      <div class="story-head">
+        <SectionHead label="One chat, five steps">Meera Textiles asks about her <em>order</em>.</SectionHead>
+      </div>
+    </div>
+    <ScrollStory />
+  </section>
+
+  <Section id="getting-started">
+    <SectionHead label="Getting started" lede="Your customers keep writing to the number they know. Only the way your team works changes.">
+      Four steps to a <em>shared</em> inbox.
+    </SectionHead>
+    <div class="reveal">
+      <Steps
+        items={[
+          { title: 'Talk to us to get started', text: 'Tell us about your team and the numbers your customers write to.' },
+          {
+            title: 'Scan a QR code',
+            text: 'Use the phone that owns the number, the same way you link WhatsApp Web. You keep your number.',
+          },
+          {
+            title: 'Add your team',
+            text: 'Each person works from a laptop or the phone app. Sales sees sales. Support sees support. The owner sees everything.',
+          },
+          { title: 'Recent chats appear', text: 'The last 7 days of chats come in by default, then every new message as it arrives.' },
+        ]}
+      />
+    </div>
   </Section>
+
+  <Section id="what-you-need" tone="paper">
+    <SectionHead label="What you need">One phone stays <em>on duty</em>.</SectionHead>
+    <div class="need reveal">
+      <div class="need-list">
+        <h3>On your side</h3>
+        <Checks
+          items={[
+            'The WhatsApp number your customers already write to.',
+            'A laptop or a phone for each person on the team.',
+          ]}
+        />
+        <p class="more">
+          What the link to WhatsApp is, and how to keep your number safe:
+          <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>.
+        </p>
+      </div>
+      <QA items={[answer('phone-on'), answer('outage')]} />
+    </div>
+  </Section>
+
+  <Closing page={PAGE} />
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
+  .story-top {
+    padding-block: var(--section) var(--space-8);
   }
-  .actions {
+  .story-head {
+    margin-block-start: var(--section);
+  }
+  /* SectionHead leaves room before its content; here the forest band is that content. */
+  .story-head :global(> *:last-child) {
+    margin-block-end: 0;
+  }
+
+  .need {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .need {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+  }
+  .need-list h3 {
+    margin-block-end: var(--space-5);
+  }
+  .more {
     margin-block-start: var(--space-6);
+    color: var(--ink-2);
+    max-inline-size: 30em;
   }
 </style>
