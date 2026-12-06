@@ -6,7 +6,7 @@ The table lists each claim and the chapter that proves it.
 
 | Claim | Chapter |
 |---|---|
-| Main picture's caption: seen by a sales teammate, the ticket count shows; deals and the amount owed read Hidden, because that person has no access to them in the CRM or ERPNext | 10-integrations, contact hub: "Money and 'open in app' links follow the signed-in user's own permission" ("Hidden", "No CRM access", "No ERPNext access"); 07-contacts-and-people, "Who sees money and email on the contact page". The picture is taken signed in as the demo's sales user. |
+| Main picture's caption: "This is what a sales teammate sees. Aakash's ticket count shows. His deals and the amount he owes read Hidden, because this teammate has no access to them in the CRM or ERPNext." | 10-integrations, contact hub: "Money and 'open in app' links follow the signed-in user's own permission" ("Hidden", "No CRM access", "No ERPNext access"); 07-contacts-and-people, "Who sees money and email on the contact page". The picture is taken signed in as the demo's sales user. |
 | A customer's message lands in the shared inbox, not on one handset | 01-product-overview, "The problems it solves"; 04-inbox-and-chats, "Inbox layout (laptop)" |
 | A chat carries the name of the number it came to (Sales or Support) | 03-numbers-and-connection, "Name, tag and colour"; 04-inbox-and-chats, "Chat list rows" |
 | The inbox shows how long the customer has waited for a person's reply, in minutes then hours | 04-inbox-and-chats, "Waiting (needs reply)" |

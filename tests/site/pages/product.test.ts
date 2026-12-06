@@ -42,6 +42,7 @@ describe('/product/', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const cap = page.root.querySelector('[data-section="intro"] figcaption');
     expect(cap?.text ?? '').toMatch(/sales teammate/i);
+    expect(cap?.text ?? '').toContain("Aakash's ticket count shows");
     expect(cap?.text ?? '').toMatch(/Hidden/);
   });
 
