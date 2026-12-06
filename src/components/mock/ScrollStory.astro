@@ -1,0 +1,227 @@
+---
+// The scroll story: one customer message followed through the team, on a forest band.
+// From 981 px up, five steps scroll past on the right while one sticky chat card on the left fills
+// in, step by step (src/scripts/scroll-story.ts). Below 981 px there is no sticky card: each step
+// carries its own small static card showing the chat as it stands at that step.
+// Server-rendered finished: data-step="5", every step and every part of the card shown. The script
+// rewinds only on a wide screen with motion allowed. A page supplies the h2 above this band.
+import StoryCard from './story/StoryCard.astro';
+
+const steps = [
+  {
+    n: 1,
+    title: 'It arrives.',
+    text: 'A customer writes to your sales number. The chat opens in the shared inbox and the waiting clock starts.',
+  },
+  {
+    n: 2,
+    title: 'It gets an owner.',
+    text: 'A rule or a teammate assigns it. One name on the chat, so nobody replies twice and nobody forgets.',
+  },
+  {
+    n: 3,
+    title: 'The team talks, privately.',
+    text: 'Notes and @mentions stay inside the chat. The customer never sees them.',
+  },
+  {
+    n: 4,
+    title: 'It joins your records.',
+    text: "One click makes it a ticket or a lead, next to the customer's orders and invoices.",
+  },
+  {
+    n: 5,
+    title: 'It is answered.',
+    text: 'A person replies, the clock stops, the chat is resolved. You can see that nobody is waiting.',
+  },
+] as const;
+---
+
+<div class="story" data-mock="story" data-step="5" data-tone="forest">
+  <div class="wrap grid">
+    <p class="sr-only">
+      The picture beside these steps is a chat from Meera Textiles on the sales number: "Hi, is the 20 pc order
+      dispatched?" It is assigned to Ananya. A private note asks Rohit if it is dispatched. A Helpdesk ticket is
+      opened and the customer's 2 open orders show. The reply says it was dispatched at 11 am and the LR copy is on
+      its way, and the chat is marked resolved.
+    </p>
+    <div class="side">
+      <div class="stick" data-sticky>
+        <div class="shell">
+          <StoryCard staged />
+        </div>
+      </div>
+    </div>
+    <div class="steps">
+      {
+        steps.map((s) => (
+          <article class="step" data-n={s.n}>
+            <div class="txt">
+              <span class="n num" aria-hidden="true">
+                {String(s.n).padStart(2, '0')}
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+            <div class="mini">
+              <StoryCard step={s.n} />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/scroll-story.ts';
+</script>
+
+<style>
+  .story {
+    --focus-ring: var(--saf);
+    background: var(--forest);
+    color: var(--on-forest);
+    padding-block: var(--section);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Phone and tablet: one column, each step with its own small card. */
+  .side {
+    display: none;
+  }
+  .steps {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .step h3 {
+    margin-block-start: var(--space-3);
+    color: var(--on-forest);
+  }
+  .step p {
+    margin-block-start: var(--space-3);
+    max-inline-size: 26em;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--on-forest) 86%, transparent);
+  }
+  .n {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--saf);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--on-forest);
+  }
+  .mini {
+    margin-block-start: var(--space-5);
+    max-inline-size: 28rem;
+    padding: var(--tray-pad);
+    border-radius: var(--radius-tray);
+    background: color-mix(in srgb, var(--on-forest) 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-forest) 12%, transparent);
+  }
+
+  /* Middle widths: the words beside their card. */
+  @media (min-width: 640px) and (max-width: 980.98px) {
+    .step {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+      gap: var(--space-6);
+      align-items: center;
+    }
+    .mini {
+      margin-block-start: 0;
+    }
+  }
+
+  /* Wide: the sticky card on the left, the steps scrolling past on the right. */
+  @media (min-width: 981px) {
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+      gap: var(--space-9);
+    }
+    .side {
+      display: block;
+    }
+    /* Sticky just under the header, as tall as the rest of the screen, with the card centred in it.
+       Its box never leaves the column, so the card never runs over the header or out of the band. */
+    .stick {
+      position: sticky;
+      inset-block-start: var(--header-h);
+      display: grid;
+      align-content: center;
+      min-block-size: calc(100svh - var(--header-h));
+      padding-block: var(--space-5);
+    }
+    .shell {
+      padding: var(--tray-pad);
+      border-radius: var(--radius-tray);
+      background: color-mix(in srgb, var(--on-forest) 6%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-forest) 12%, transparent);
+    }
+    .steps {
+      gap: 0;
+      padding-block: 12vh 30vh;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-block-size: 62vh;
+    }
+    .step h3 {
+      font-size: calc(var(--text-h2) * 0.8);
+      font-weight: 800;
+      line-height: var(--leading-h2);
+      letter-spacing: var(--tracking-h2);
+    }
+    .mini {
+      display: none;
+    }
+
+    /* Playing (set by the script): steps away from the middle dim, card parts wait for their step.
+       Dimmed text still keeps 4.5:1 on forest. */
+    .playing .step {
+      transition: opacity var(--dur) var(--ease);
+    }
+    .playing .step:not(.active) {
+      opacity: 0.7;
+    }
+    .playing :global([data-at]) {
+      transition:
+        opacity var(--dur) var(--ease),
+        transform var(--dur-slow) var(--ease);
+    }
+    .playing :global([data-at]:not(.on)) {
+      opacity: 0;
+      transform: translateY(var(--space-4)) scale(0.97);
+    }
+    .playing:not([data-step='5']) :global(.resolved),
+    .story:not(.playing) :global(.staged .waiting),
+    .playing[data-step='5'] :global(.waiting) {
+      opacity: 0;
+      transform: translateY(var(--space-2));
+    }
+    .playing :global(.pill) {
+      transition:
+        opacity var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+    }
+    /* The first frame after the script takes over is set without a fade. */
+    .instant :global(*) {
+      transition: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story :global(*) {
+      transition: none !important;
+    }
+  }
+</style>
