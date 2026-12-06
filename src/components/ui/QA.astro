@@ -1,0 +1,49 @@
+---
+// Questions and straight answers, all open on the page (never collapsed, no script,
+// no FAQ structured data). Items usually come from src/data/answers.ts.
+interface Props {
+  items: { q: string; a: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="qa">
+  {
+    items.map(({ q, a }) => (
+      <div class="qa-item">
+        <dt>{q}</dt>
+        <dd>{a}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .qa {
+    display: grid;
+    gap: var(--space-6);
+    max-inline-size: var(--measure);
+  }
+  .qa-item {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  dd {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    color: var(--ink-2);
+  }
+</style>

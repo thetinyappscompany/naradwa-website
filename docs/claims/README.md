@@ -2,6 +2,15 @@
 
 Each page that makes a product claim has its own file here, `docs/claims/<page>.md`, with one row per claim (Claim, Chapter) naming the product chapter that proves it. Claims are written to product version 0.10.3.
 
+## How the folder is used
+
+- **One file per page.** The file is named after the page, for example `pricing.md` for `/pricing/` and `home.md` for `/`. It holds a table with two columns, Claim and Chapter, and one row per product claim the page makes.
+- **The Chapter column** names the product-document file and section that proves the claim, for example `06-groups, "Shared groups"`. The product document is `docs/product/` in the NaradWa app repository. A claim with no proof there is not made.
+- **Outside facts** (WhatsApp, Meta, Indian rules) are not product claims. They come only from `docs/facts-sheet.md`, and their row names its section instead, for example `facts-sheet.md §F`.
+- **Shared text has one file.** The honest answers in `src/data/answers.ts` are printed on several pages, so their claims live once in `answers.md`. A page that prints them says so in its own file instead of copying the rows.
+- **Released-only check.** Before go-live, any row whose proof is marked "since 0.10.1" or later in the product document is removed from the site by hand if that version is not yet on the live product.
+- **Nothing from chapter 01's "Not built yet" list** (reports, public API and webhooks, AI helper and bot, exports) is ever a claim.
+
 ## Writing amounts: use "Rs", never the rupee sign
 
 Write amounts as `Rs 45,000`, never with the rupee sign (U+20B9).
