@@ -1,0 +1,65 @@
+---
+// Words beside a picture. Two columns from 980 px; one column below, words first.
+// flip puts the picture first on wide screens only. weight gives the wider column to the
+// words ('text') or the picture ('visual'); align centres the two or tops them.
+interface Props {
+  flip?: boolean;
+  weight?: 'even' | 'text' | 'visual';
+  align?: 'start' | 'center';
+}
+
+const { flip = false, weight = 'even', align = 'center' } = Astro.props;
+---
+
+<div class:list={['split', `weight-${weight}`, `align-${align}`, { flip }]}>
+  <div class="split-words"><slot /></div>
+  <div class="split-visual"><slot name="visual" /></div>
+</div>
+
+<style>
+  .split {
+    --words: 1fr;
+    --visual: 1fr;
+    display: grid;
+    gap: var(--space-7);
+  }
+  .split > * {
+    min-inline-size: 0;
+  }
+  /* Stacked under the words, a picture stops at a comfortable size instead of filling a tablet. */
+  .split-visual {
+    max-inline-size: 36rem;
+  }
+  .weight-text {
+    --words: 7fr;
+    --visual: 5fr;
+  }
+  .weight-visual {
+    --words: 5fr;
+    --visual: 7fr;
+  }
+  @media (min-width: 980px) {
+    .split {
+      grid-template-columns: minmax(0, var(--words)) minmax(0, var(--visual));
+      grid-template-areas: 'words visual';
+      column-gap: var(--space-8);
+    }
+    .flip {
+      grid-template-columns: minmax(0, var(--visual)) minmax(0, var(--words));
+      grid-template-areas: 'visual words';
+    }
+    .split-words {
+      grid-area: words;
+    }
+    .split-visual {
+      grid-area: visual;
+      max-inline-size: none;
+    }
+    .align-center {
+      align-items: center;
+    }
+    .align-start {
+      align-items: start;
+    }
+  }
+</style>

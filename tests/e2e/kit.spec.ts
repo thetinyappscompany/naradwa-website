@@ -1,0 +1,198 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect, type Page } from '@playwright/test';
+
+// The page kit's showcase: every shared page part once, on a lab-only page.
+const KIT = '/lab/kit/all/';
+
+// Tests never reach the network: every wa.me request is answered locally (ruling R7).
+test.beforeEach(async ({ context }) => {
+  await context.route('https://wa.me/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '' }));
+});
+
+/** Opens the showcase, and fails at once if it is missing (a 404 page would pass some checks). */
+async function open(page: Page, waitUntil: 'load' | 'domcontentloaded' = 'load') {
+  const res = await page.goto(KIT, { waitUntil });
+  expect(res?.status(), `${KIT} status`).toBe(200);
+}
+
+/** Scrolls through the page so every reveal has played, then waits for every animation to end. */
+async function settle(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const step = innerHeight / 2;
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+      scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(() => r(null)));
+    }
+    scrollTo(0, 0);
+    await new Promise((r) => setTimeout(r, 50));
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null)));
+  });
+}
+
+test('no sideways scroll at 320, 360, 768, 1280 and 1440 px', async ({ page }) => {
+  for (const width of [320, 360, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    await page.evaluate(() => document.fonts.ready);
+    const { doc, win } = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, win: innerWidth }));
+    expect(doc, `page width at ${width} px`).toBeLessThanOrEqual(win);
+  }
+});
+
+test('axe finds no serious or critical issue', async ({ page }) => {
+  await open(page);
+  await settle(page);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+});
+
+test('one h1, and the hero buttons are in the first screen at 360 by 740', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await open(page);
+  await settle(page);
+  await expect(page.locator('h1')).toHaveCount(1);
+  const pair = page.locator('main [data-cta-pair]').first();
+  for (const name of ['Chat on WhatsApp', 'Book a demo']) {
+    const box = await pair.getByRole('link', { name }).boundingBox();
+    expect(box, name).not.toBeNull();
+    expect(box!.y + box!.height, `${name} bottom edge`).toBeLessThanOrEqual(740);
+  }
+});
+
+test('the h1 is visible at once', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const h1 = document.querySelector('h1');
+      (window as any).__h1Opacity = h1 ? getComputedStyle(h1).opacity : null;
+    });
+  });
+  await open(page, 'domcontentloaded');
+  expect(await page.evaluate(() => (window as any).__h1Opacity)).toBe('1');
+});
+
+test('closing card: one data-section="closing", an h2, both buttons with the exact labels, each on one line', async ({ page }) => {
+  await open(page);
+  await settle(page);
+  const closing = page.locator('[data-section="closing"]');
+  await expect(closing).toHaveCount(1);
+  await expect(closing.locator('h2')).toHaveCount(1);
+  for (const name of ['Chat on WhatsApp', 'Book a demo']) {
+    const link = closing.getByRole('link', { name, exact: true });
+    await expect(link).toHaveCount(1);
+    await expect(link).toBeVisible();
+    const { h, lh } = await link.evaluate((el) => {
+      const label = el.querySelector('span') ?? el;
+      return { h: label.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(label).lineHeight) };
+    });
+    expect(h, `${name} label height`).toBeLessThan(lh * 1.9);
+  }
+});
+
+test('steps are an ordered list with one item per step', async ({ page }) => {
+  await open(page);
+  const steps = page.locator('ol[data-steps]');
+  await expect(steps).toHaveCount(1);
+  await expect(steps.locator(':scope > li')).toHaveCount(4);
+  for (const li of await steps.locator(':scope > li').all()) await expect(li.locator('h3')).toHaveCount(1);
+});
+
+test('sources: every link has rel noopener and a seen date like "6 December 2026"', async ({ page }) => {
+  await open(page);
+  const items = page.locator('ul[data-sources] > li');
+  expect(await items.count()).toBeGreaterThan(0);
+  for (const li of await items.all()) {
+    const a = li.locator('a[href]');
+    await expect(a).toHaveCount(1);
+    expect((await a.getAttribute('rel')) ?? '').toMatch(/(^|\s)noopener(\s|$)/);
+    await expect(li).toContainText(/seen on \d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/);
+  }
+});
+
+test('reviewed: time[data-last-reviewed] has a datetime of the form YYYY-MM-DD', async ({ page }) => {
+  await open(page);
+  const time = page.locator('time[data-last-reviewed]');
+  await expect(time).toHaveCount(1);
+  await expect(time).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+  await expect(time.locator('..')).toContainText(/Last reviewed \d{1,2} [A-Z][a-z]+ \d{4}/);
+});
+
+test('a wide table scrolls inside its box at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page);
+  await page.evaluate(() => document.fonts.ready);
+  const r = await page.evaluate(() => {
+    const box = document.querySelector<HTMLElement>('[data-table-box]')!;
+    return {
+      doc: document.documentElement.scrollWidth,
+      win: innerWidth,
+      scroll: box.scrollWidth,
+      client: box.clientWidth,
+      hasTable: !!box.querySelector('table'),
+    };
+  });
+  expect(r.doc).toBe(r.win);
+  expect(r.hasTable).toBe(true);
+  expect(r.scroll).toBeGreaterThan(r.client);
+  // Still a real table to a screen reader.
+  await expect(page.getByRole('table')).toHaveCount(1);
+  await expect(page.getByRole('table').getByRole('columnheader')).toHaveCount(4);
+});
+
+test('a linked card is one link with a visible focus ring', async ({ page }) => {
+  await open(page);
+  const card = page.locator('a[data-card]').first();
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('a')).toHaveCount(0);
+  let reached = false;
+  for (let i = 0; i < 40 && !reached; i++) {
+    await page.keyboard.press('Tab');
+    reached = await page.evaluate(() => !!document.activeElement?.matches('a[data-card]'));
+  }
+  expect(reached).toBe(true);
+  const ring = await page.evaluate(() => {
+    const s = getComputedStyle(document.activeElement!);
+    return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
+  });
+  expect(ring.style).not.toBe('none');
+  expect(ring.width).toBeGreaterThanOrEqual(2);
+});
+
+test.describe('scripts off', () => {
+  test.use({ javaScriptEnabled: false });
+  test('scripts off: every part is visible', async ({ page }) => {
+    await open(page);
+    const hidden = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('main *')]
+        .filter((el) => getComputedStyle(el).opacity === '0')
+        .map((el) => el.tagName + '.' + el.className),
+    );
+    expect(hidden).toEqual([]);
+  });
+});
+
+test.describe('reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('reduced motion: nothing animates', async ({ page }) => {
+    await open(page);
+    const moving = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('main *')]
+        .filter((el) => {
+          const s = getComputedStyle(el);
+          const still = (v: string) => v.split(',').every((x) => parseFloat(x) === 0);
+          return s.animationName !== 'none' || !still(s.transitionDuration) || s.opacity === '0';
+        })
+        .map((el) => el.tagName + '.' + el.className),
+    );
+    expect(moving).toEqual([]);
+  });
+});
+
+test('the release build has no kit page', async () => {
+  const dist = join(process.cwd(), 'dist');
+  test.skip(!existsSync(dist), 'no release build to check');
+  expect(existsSync(join(dist, 'lab'))).toBe(false);
+});

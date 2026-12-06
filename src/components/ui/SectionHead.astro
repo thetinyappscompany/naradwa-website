@@ -1,0 +1,44 @@
+---
+// How every section opens: label, h2, the line under it, then the room before the content.
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  label?: string;
+  lede?: string;
+}
+
+const { label, lede } = Astro.props;
+---
+
+<div class="section-head">
+  {label && <Eyebrow>{label}</Eyebrow>}
+  <h2><slot /></h2>
+  {lede && <p class="lede">{lede}</p>}
+</div>
+
+<style>
+  .section-head {
+    display: grid;
+    justify-items: start;
+    margin-block-end: var(--space-7);
+  }
+  h2 {
+    max-inline-size: 16em;
+  }
+  .section-head > :global(.eyebrow) + h2 {
+    margin-block-start: var(--space-4);
+  }
+  /* A line of at most 20 words: balanced, so it never ends on a stray word or two. */
+  .lede {
+    margin-block-start: var(--space-4);
+    text-wrap: balance;
+  }
+  @media (min-width: 980px) {
+    .section-head {
+      margin-block-end: var(--space-8);
+    }
+    .lede {
+      margin-block-start: var(--space-5);
+    }
+  }
+</style>

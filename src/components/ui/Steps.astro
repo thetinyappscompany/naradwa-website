@@ -1,0 +1,93 @@
+---
+// Numbered steps with large Zodiak numerals. A real ordered list: the drawn numeral is hidden
+// from screen readers, which announce the list's own order.
+// Phone: numeral beside the words. 640 px: two across. 980 px: up to four across.
+interface Props {
+  items: { title: string; text?: string }[];
+}
+
+const { items } = Astro.props;
+const across = Math.min(Math.max(items.length, 2), 4);
+---
+
+<ol class:list={['steps', `across-${across}`]} data-steps>
+  {
+    items.map((s, i) => (
+      <li class="step">
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <div class="words">
+          <h3>{s.title}</h3>
+          {s.text && <p>{s.text}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: var(--space-7) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--line-2);
+  }
+  .num {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: var(--tracking-h2);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--forest);
+  }
+  h3 {
+    padding-block-start: var(--space-1);
+  }
+  p {
+    margin-block-start: var(--space-2);
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-7) var(--space-6);
+    }
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    .num {
+      font-size: calc(var(--text-h2) * 1.25);
+    }
+    h3 {
+      margin-block-start: var(--space-6);
+      padding: 0;
+    }
+  }
+  @media (min-width: 980px) {
+    .across-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .across-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  :global([data-tone='forest']) .step {
+    border-color: color-mix(in srgb, var(--on-forest) 25%, transparent);
+  }
+  :global([data-tone='forest']) .num {
+    color: var(--saf);
+  }
+  :global([data-tone='forest']) p {
+    color: color-mix(in srgb, var(--on-forest) 80%, var(--forest));
+  }
+</style>

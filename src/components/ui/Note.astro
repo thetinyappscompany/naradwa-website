@@ -1,0 +1,64 @@
+---
+// A quiet boxed aside (role="note", not a landmark). plain: a hairline box. saffron: a
+// saffron-soft ground with ink and ink-2 text (never saffron text). icon: a Phosphor name.
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  tone?: 'plain' | 'saffron';
+  icon?: string;
+}
+
+const { title, tone = 'plain', icon } = Astro.props;
+---
+
+<div class:list={['note', `tone-${tone}`, { 'has-icon': icon }]} role="note">
+  {icon && <Icon name={icon} size={20} />}
+  <div class="note-body">
+    {title && <p class="note-title">{title}</p>}
+    <div class="note-text"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    max-inline-size: var(--measure);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 1px var(--line-2);
+    color: var(--ink-2);
+  }
+  .note > :global(.icon) {
+    margin-block-start: calc((1lh - 20px) / 2);
+    color: var(--ink);
+  }
+  .note-body {
+    min-inline-size: 0;
+  }
+  .note-title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .note-title + .note-text {
+    margin-block-start: var(--space-1);
+  }
+  .note-text > :global(* + *) {
+    margin-block-start: var(--space-2);
+  }
+
+  .tone-saffron {
+    background: var(--saf-soft);
+    box-shadow: none;
+  }
+
+  :global([data-tone='forest']) .tone-plain {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-forest) 30%, transparent);
+    color: color-mix(in srgb, var(--on-forest) 80%, var(--forest));
+  }
+  :global([data-tone='forest']) .tone-plain :is(.note-title, :global(.icon)) {
+    color: var(--on-forest);
+  }
+</style>

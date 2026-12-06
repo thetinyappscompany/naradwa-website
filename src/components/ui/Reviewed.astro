@@ -1,0 +1,25 @@
+---
+// "Last reviewed 6 December 2026 by …": the day a page's facts were last checked.
+import { isoDate, longDate } from '../../lib/dates';
+
+interface Props {
+  date: Date;
+  by?: string;
+}
+
+const { date, by } = Astro.props;
+---
+
+<p class="reviewed">
+  Last reviewed <time data-last-reviewed datetime={isoDate(date)}>{longDate(date)}</time>{by && ` by ${by}`}
+</p>
+
+<style>
+  .reviewed {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  :global([data-tone='forest']) .reviewed {
+    color: color-mix(in srgb, var(--on-forest) 80%, var(--forest));
+  }
+</style>

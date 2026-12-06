@@ -1,0 +1,216 @@
+---
+// The page kit's showcase: every shared page part once, with believable words, so the parts
+// can be tested and looked at together. Built only when NW_LAB=1; a release build has no such page.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../components/layout/Base.astro';
+import Card from '../../../components/ui/Card.astro';
+import Checks from '../../../components/ui/Checks.astro';
+import Closing from '../../../components/ui/Closing.astro';
+import Grid from '../../../components/ui/Grid.astro';
+import Note from '../../../components/ui/Note.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import Prose from '../../../components/ui/Prose.astro';
+import Reviewed from '../../../components/ui/Reviewed.astro';
+import Section from '../../../components/ui/Section.astro';
+import SectionHead from '../../../components/ui/SectionHead.astro';
+import Sources from '../../../components/ui/Sources.astro';
+import Split from '../../../components/ui/Split.astro';
+import Steps from '../../../components/ui/Steps.astro';
+import Tray from '../../../components/ui/Tray.astro';
+
+export const getStaticPaths = (() => {
+  if (process.env.NW_LAB !== '1') return [];
+  return [{ params: { view: 'all' } }];
+}) satisfies GetStaticPaths;
+
+const page = 'Lab kit';
+const seen = new Date('2026-12-06T00:00:00Z');
+---
+
+<Base
+  title="Lab: page kit"
+  description="A test page that shows every shared page part once. It is not part of the public site."
+  path="/lab/kit/all/"
+  page={page}
+  noindex
+>
+  <Section id="hero">
+    <PageHero page={page} label="Shared WhatsApp inbox for teams" lede="Your team replies from one WhatsApp number. Each chat shows who has it and how long the customer has waited.">
+      <Fragment slot="title">Every customer chat has an <em>owner</em>.</Fragment>
+      <Tray>
+        <div class="placeholder">
+          <p class="ph-label">Picture</p>
+          <p class="ph-text">The shared inbox, with Divya's chats on the left and Meera Textiles open on the right.</p>
+        </div>
+      </Tray>
+      <p slot="after" class="ph-after">Talk to us to get started.</p>
+    </PageHero>
+  </Section>
+
+  <Section id="steps" tone="paper">
+    <SectionHead label="How it works" lede="Four steps your team already knows. NaradWa keeps them in order.">
+      From first message to <em>resolved</em>
+    </SectionHead>
+    <Steps
+      items={[
+        { title: 'A customer writes in', text: "The message lands in the shared inbox, not on one person's phone." },
+        { title: 'Someone takes the chat', text: 'Assign it to Divya, or she picks it up herself. Everyone sees who has it.' },
+        { title: 'The team talks privately', text: 'Ask Imran about the dispatch in a private note. The customer never sees it.' },
+        { title: 'The chat is resolved', text: 'Divya marks it done. The full history stays with the company.' },
+      ]}
+    />
+  </Section>
+
+  <Section id="split">
+    <Split weight="text">
+      <h2 class="split-title">When a salesperson leaves, the <em>chats stay</em>.</h2>
+      <p class="lede split-lede">Every conversation lives in your company's own NaradWa, not on someone's handset.</p>
+      <div class="split-checks">
+        <Checks
+          items={[
+            'New staff read the full history before they reply.',
+            'Saved replies keep your terms the same for everyone.',
+            'Labels like GST invoice or LR copy make old chats easy to find.',
+          ]}
+        />
+      </div>
+      <Tray slot="visual">
+        <div class="placeholder">
+          <p class="ph-label">Picture</p>
+          <p class="ph-text">A chat with Ravi's old messages and Asha's new reply under them.</p>
+        </div>
+      </Tray>
+    </Split>
+  </Section>
+
+  <Section id="owner" tone="forest">
+    <SectionHead label="For the owner" lede="Open the inbox and see the whole day at a glance.">What you see <em>without asking</em></SectionHead>
+    <Checks items={['Which chats are waiting, and for how long.', 'Who has each chat right now.', 'Which number each reply went out from.']} />
+  </Section>
+
+  <Section id="trades" tone="paper">
+    <SectionHead label="Who it's for" lede="Firms where many people answer the same customers.">Made for trading and <em>service</em> firms</SectionHead>
+    <Grid as="ul">
+      <Card as="li" tone="bone" href="/how-it-works/">
+        <h3>Textile traders</h3>
+        <p>Order questions, LR copies and payment reminders, each with an owner.</p>
+      </Card>
+      <Card as="li" tone="bone">
+        <h3>Service firms</h3>
+        <p>Site visits, quotes and follow-ups, without anyone asking who replied.</p>
+      </Card>
+      <Card as="li" tone="bone">
+        <h3>Distributors</h3>
+        <p>Dispatch questions answered by whoever has the order, not whoever has the phone.</p>
+      </Card>
+    </Grid>
+    <div class="notes">
+      <Note title="Good to know" icon="lock-simple">
+        <p>Private notes are seen only by your team. The customer never sees them.</p>
+      </Note>
+      <Note title="Your number stays the same" tone="saffron" icon="info">
+        <p>Customers keep writing to the WhatsApp number they already know.</p>
+      </Note>
+    </div>
+  </Section>
+
+  <Section id="guide" narrow>
+    <Prose>
+      <h2>Why chats go missing on one office phone</h2>
+      <p>Most firms start with one phone on the front desk. It works until <strong>three people</strong> share it. Then nobody knows who replied, and the customer asks again. Read <a href="/how-it-works/">how NaradWa works</a> for the full picture.</p>
+      <h3>What usually goes wrong</h3>
+      <ul>
+        <li>Two people answer the same question with different prices.</li>
+        <li>A dispatch question waits all afternoon because each person thought another had it.</li>
+        <li>When someone leaves, their chats leave with their phone.</li>
+      </ul>
+      <h3>What a shared inbox changes</h3>
+      <ol>
+        <li>Every chat has one owner.</li>
+        <li>The team talks in private notes, inside the chat.</li>
+        <li>The owner sees what is waiting, and for how long.</li>
+      </ol>
+      <blockquote><p>The customer should never have to ask twice.</p></blockquote>
+      <h4>A small example</h4>
+      <p>Meera Textiles asks about an order at 10:42. Divya takes the chat, checks with Imran in a private note, and replies at 10:44.</p>
+      <table>
+        <caption>A morning in the shared inbox</caption>
+        <thead>
+          <tr><th scope="col">Customer</th><th scope="col">Question</th><th scope="col">Owner</th><th scope="col">Waited</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Meera Textiles</td><td>Dispatch date for order 4471</td><td>Divya</td><td>2 min</td></tr>
+          <tr><td>Shah Agencies</td><td>Copy of the GST invoice</td><td>Imran</td><td>11 min</td></tr>
+          <tr><td>Kumar Electricals</td><td>Site visit on Saturday</td><td>Asha</td><td>25 min</td></tr>
+        </tbody>
+      </table>
+      <hr />
+      <figure>
+        <div class="placeholder ph-figure"><p class="ph-text">A saved reply with the dispatch times.</p></div>
+        <figcaption>A saved reply keeps the answer the same, whoever sends it.</figcaption>
+      </figure>
+    </Prose>
+    <div class="after-prose">
+      <Sources
+        items={[
+          { label: 'WhatsApp Help Center: About linked devices', url: 'https://faq.whatsapp.com/', seen },
+          { label: 'Digital Personal Data Protection Act, 2023', url: 'https://www.meity.gov.in/', seen },
+        ]}
+      />
+      <Reviewed date={seen} by="the NaradWa team" />
+    </div>
+  </Section>
+
+  <Closing page={page} />
+</Base>
+
+<style>
+  .placeholder {
+    display: grid;
+    align-content: end;
+    gap: var(--space-2);
+    aspect-ratio: 4 / 3;
+    padding: var(--space-5);
+  }
+  .ph-figure {
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .ph-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ph-text {
+    color: var(--ink-2);
+  }
+  .ph-after {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .split-lede {
+    margin-block-start: var(--space-5);
+  }
+  .split-checks {
+    margin-block-start: var(--space-6);
+  }
+  .notes {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: var(--space-7);
+  }
+  @media (min-width: 980px) {
+    .notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .after-prose {
+    display: grid;
+    gap: var(--space-6);
+    margin-block-start: var(--space-8);
+  }
+</style>

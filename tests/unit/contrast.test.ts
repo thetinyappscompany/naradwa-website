@@ -49,3 +49,47 @@ test.each([
 ])('--%s on --%s reaches 3:1', (fg, bg) => {
   expect(ratio(fg, bg)).toBeGreaterThanOrEqual(3);
 });
+
+// ---------- Page kit (task 11b): every text-on-surface pair its parts add ----------
+
+/** A token mixed with another at `p` per cent, as CSS color-mix(in srgb, a p%, b) draws it. */
+function mix(a: string, b: string, p: number): string {
+  const [x, y] = [hex(a), hex(b)];
+  const ch = (i: number) => {
+    const v = Math.round((parseInt(x.slice(i, i + 2), 16) * p + parseInt(y.slice(i, i + 2), 16) * (100 - p)) / 100);
+    return v.toString(16).padStart(2, '0');
+  };
+  return `#${ch(1)}${ch(3)}${ch(5)}`;
+}
+
+function ratioHex(fg: string, bg: string): number {
+  const lum = (h: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [a, b] = [lum(fg), lum(bg)].sort((m, n) => n - m);
+  return (a + 0.05) / (b + 0.05);
+}
+
+// Steps' numerals (forest), the note title on saffron-soft (ink).
+test.each([
+  ['forest', 'bone'],
+  ['forest', 'paper'],
+  ['ink', 'saf-soft'],
+] as [string, string][])('kit: --%s on --%s reaches 4.5:1', (fg, bg) => {
+  expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+});
+
+// Softened light text on forest: Eyebrow, step text, Note, Prose and Reviewed use 80%; the
+// closing card's line uses 78%.
+test.each([80, 78])('kit: --on-forest mixed %i%% into --forest reaches 4.5:1 on --forest', (p) => {
+  expect(ratioHex(mix('on-forest', 'forest', p), hex('forest'))).toBeGreaterThanOrEqual(4.5);
+});
+
+// A link's resting underline inside a saffron note.
+test('kit: --link-underline on --saf-soft reaches 3:1', () => {
+  expect(ratioHex(hex('link-underline'), hex('saf-soft'))).toBeGreaterThanOrEqual(3);
+});

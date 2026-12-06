@@ -1,0 +1,100 @@
+---
+// The opening of a page: label, the page's one h1, the line under it, the two buttons.
+// No <section> of its own: put it inside the page's first Section.
+// With a picture in the default slot it is two columns from 980 px, picture second;
+// on a phone the picture stacks under the buttons.
+// Motion: the h1 only settles a few pixels (it is the largest paint, so it never starts
+// invisible); the rest rises in after it. Only with scripts on and motion allowed.
+import CtaPair from './CtaPair.astro';
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  page: string;
+  label?: string;
+  lede?: string;
+  place?: string;
+  cta?: boolean;
+}
+
+const { page, label, lede, place = 'hero', cta = true } = Astro.props;
+const visual = Astro.slots.has('default');
+const after = Astro.slots.has('after');
+---
+
+<div class:list={['page-hero', { 'has-visual': visual }]}>
+  <div class="hero-words">
+    {label && <div class="rise" style="--i:0"><Eyebrow>{label}</Eyebrow></div>}
+    <h1 class="hero-title"><slot name="title" /></h1>
+    {lede && <p class="lede rise" style="--i:1">{lede}</p>}
+    {cta && <div class="hero-cta rise" style="--i:2"><CtaPair page={page} place={place} /></div>}
+    {after && <div class="hero-after rise" style="--i:3"><slot name="after" /></div>}
+  </div>
+  {visual && <div class="hero-visual rise" style="--i:2"><slot /></div>}
+</div>
+
+<style>
+  .page-hero {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .hero-words {
+    min-inline-size: 0;
+  }
+  .hero-title {
+    margin-block-start: var(--space-5);
+    max-inline-size: 13em;
+  }
+  .hero-words > :first-child.hero-title {
+    margin-block-start: 0;
+  }
+  .lede {
+    margin-block-start: var(--space-5);
+    text-wrap: balance;
+  }
+  .hero-cta {
+    margin-block-start: var(--space-6);
+  }
+  .hero-after {
+    margin-block-start: var(--space-5);
+  }
+  /* Stacked under the words, a picture stops at a comfortable size instead of filling a tablet. */
+  .hero-visual {
+    min-inline-size: 0;
+    max-inline-size: 36rem;
+  }
+  @media (min-width: 980px) {
+    .has-visual {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+      gap: var(--space-8);
+    }
+    .lede {
+      margin-block-start: var(--space-6);
+    }
+    .hero-cta {
+      margin-block-start: var(--space-7);
+    }
+  }
+
+  /* Arrival. Scripts mark the page (html.js) before it paints, so nothing flashes. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .hero-title {
+      animation: settle var(--dur-slow) var(--ease) both;
+    }
+    :global(html.js) .rise {
+      animation: rise var(--dur-slow) var(--ease) both;
+      animation-delay: calc(var(--i, 0) * var(--stagger) * 2 + var(--stagger));
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(var(--space-2));
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-5));
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+// Where a page's facts come from: a heading, then each source with its site and the day we
+// last read it. Links open in the same tab and carry rel="noopener".
+import { isoDate, longDate } from '../../lib/dates';
+
+interface Props {
+  items: { label: string; url: string; seen: Date }[];
+  title?: string;
+  level?: 2 | 3;
+}
+
+const { items, title = 'Sources', level = 2 } = Astro.props;
+const Heading = level === 3 ? 'h3' : 'h2';
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+
+<div class="sources">
+  <Heading class="sources-title">{title}</Heading>
+  <ul data-sources>
+    {
+      items.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener">{s.label}</a>
+          <span class="seen">
+            {host(s.url)}, seen on <time datetime={isoDate(s.seen)}>{longDate(s.seen)}</time>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .sources {
+    max-inline-size: var(--measure);
+  }
+  .sources-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+  }
+  ul {
+    margin-block-start: var(--space-4);
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--line);
+  }
+  li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--line);
+  }
+  a {
+    justify-self: start;
+    font-weight: 500;
+  }
+  .seen {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+// A flat card: hairline edge, card corners, no tray. With href the whole card is one link,
+// with an arrow at its foot; it lifts a few pixels on hover. Put a paper card on a bone
+// section and a bone card on a paper section, so the two surfaces differ.
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  tone?: 'paper' | 'bone' | 'forest';
+  as?: 'div' | 'article' | 'li';
+}
+
+const { href, tone = 'paper', as: Tag = 'div' } = Astro.props;
+const cls = ['card', `tone-${tone}`, { linked: href }];
+---
+
+{
+  href ? (
+    Tag === 'div' ? (
+      <a class:list={cls} href={href} data-card data-tone={tone}>
+        <slot />
+        <span class="go">
+          <Icon name="arrow-right" size={20} />
+        </span>
+      </a>
+    ) : (
+      <Tag class="card-cell">
+        <a class:list={cls} href={href} data-card data-tone={tone}>
+          <slot />
+          <span class="go">
+            <Icon name="arrow-right" size={20} />
+          </span>
+        </a>
+      </Tag>
+    )
+  ) : (
+    <Tag class:list={cls} data-card data-tone={tone}>
+      <slot />
+    </Tag>
+  )
+}
+
+<style>
+  .card-cell {
+    display: grid;
+    list-style: none;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    block-size: 100%;
+    padding: var(--space-5);
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+    list-style: none;
+  }
+  .card > :global(p) {
+    color: var(--ink-2);
+  }
+  .tone-paper {
+    background: var(--paper);
+  }
+  .tone-bone {
+    background: var(--bone);
+  }
+  .tone-forest {
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+  .tone-forest > :global(*) {
+    --focus-ring: var(--saf);
+  }
+  .tone-forest :global(:is(h2, h3, h4)) {
+    color: var(--on-forest);
+  }
+  .tone-forest > :global(p) {
+    color: color-mix(in srgb, var(--on-forest) 80%, var(--forest));
+  }
+
+  /* A linked card: one link, no underline, a lift and a deeper shadow on hover. The shadow is
+     drawn on a layer behind and faded in, so only transform and opacity move. */
+  .linked {
+    text-decoration: none;
+    transition: transform var(--dur) var(--ease);
+  }
+  .linked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--shadow-card);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+    pointer-events: none;
+  }
+  .linked {
+    isolation: isolate;
+  }
+  .go {
+    display: flex;
+    margin-block-start: auto;
+    padding-block-start: var(--space-2);
+    color: var(--forest);
+  }
+  .tone-forest .go {
+    color: var(--saf);
+  }
+  .go :global(.icon) {
+    transition: transform var(--dur) var(--ease);
+  }
+  @media (hover: hover) {
+    .linked:hover {
+      transform: translateY(calc(var(--space-1) * -1));
+    }
+    .linked:hover::after {
+      opacity: 1;
+    }
+    .linked:hover .go :global(.icon) {
+      transform: translateX(var(--space-1));
+    }
+  }
+  .linked:active {
+    transform: scale(0.99);
+  }
+  .linked:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 980px) {
+    .card {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .linked,
+    .linked::after,
+    .go :global(.icon) {
+      transition: none;
+    }
+    .linked:hover,
+    .linked:active,
+    .linked:hover .go :global(.icon) {
+      transform: none;
+    }
+  }
+</style>

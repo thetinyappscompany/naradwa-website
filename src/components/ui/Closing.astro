@@ -1,0 +1,79 @@
+---
+// The last section of every page: the forest card of sample C. A big serif line on the left,
+// the two buttons stacked on the right on wide screens; everything stacked on a phone.
+// data-section="closing" (from Section) tells the phone bar to step aside here.
+import CtaPair from './CtaPair.astro';
+import Section from './Section.astro';
+
+interface Props {
+  page: string;
+  title?: string;
+  line?: string;
+  place?: string;
+}
+
+const {
+  page,
+  title = 'See it on your own number.',
+  line = 'Message us on WhatsApp and we will show you the inbox running.',
+  place = 'closing',
+} = Astro.props;
+---
+
+<Section id="closing">
+  <div class="closing reveal" data-tone="forest">
+    <div class="closing-words">
+      <h2>{Astro.slots.has('title') ? <slot name="title" /> : title}</h2>
+      {line && <p>{line}</p>}
+    </div>
+    <CtaPair page={page} place={place} />
+  </div>
+</Section>
+
+<style>
+  .closing {
+    /* The section before already ends in its own padding: pull the card up by half of this
+       section's top padding, so the gap above it is one and a half sections, not two. */
+    margin-block-start: calc(var(--section) / -2);
+    --focus-ring: var(--saf);
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-7) var(--space-5);
+    border-radius: var(--radius-tray);
+    background: var(--forest);
+    color: var(--on-forest);
+    box-shadow: var(--shadow-button);
+  }
+  .closing-words {
+    min-inline-size: 0;
+  }
+  h2 {
+    max-inline-size: 14em;
+    color: var(--on-forest);
+  }
+  p {
+    margin-block-start: var(--space-4);
+    max-inline-size: var(--measure-lede);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    text-wrap: balance;
+    color: color-mix(in srgb, var(--on-forest) 78%, var(--forest));
+  }
+  @media (min-width: 640px) {
+    .closing {
+      padding: var(--space-8) var(--space-7);
+    }
+  }
+  @media (min-width: 980px) {
+    .closing {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: var(--space-8);
+      padding: var(--space-9) var(--space-8);
+    }
+    .closing :global(.cta-pair) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

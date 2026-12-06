@@ -1,0 +1,44 @@
+---
+// A short list of plain facts, a check before each. Forest checks on light surfaces,
+// saffron checks on forest.
+import Icon from './Icon.astro';
+
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="checks" data-checks>
+  {
+    items.map((line) => (
+      <li>
+        <Icon name="check" size={20} />
+        <span>{line}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .checks {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  /* The icon sits centred on the first line of text, however the line wraps. */
+  li > :global(.icon) {
+    margin-block-start: calc((1lh - 20px) / 2);
+    color: var(--forest);
+  }
+  :global([data-tone='forest']) li > :global(.icon) {
+    color: var(--saf);
+  }
+</style>
