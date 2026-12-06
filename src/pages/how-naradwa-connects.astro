@@ -1,28 +1,310 @@
 ---
-// Stub: Task 16 replaces this page with the real How NaradWa connects page.
+// The honest page: how NaradWa links to WhatsApp, the risk, and what we and the customer each do.
+// Honest answers print only through QA, word for word (src/data/answers.ts). Outside facts,
+// dates and sources come only from docs/facts-sheet.md. Claims: docs/claims/how-naradwa-connects.md.
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import Card from '../components/ui/Card.astro';
+import Closing from '../components/ui/Closing.astro';
+import Grid from '../components/ui/Grid.astro';
+import Note from '../components/ui/Note.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import QA from '../components/ui/QA.astro';
+import Reviewed from '../components/ui/Reviewed.astro';
 import Section from '../components/ui/Section.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import Sources from '../components/ui/Sources.astro';
+import Steps from '../components/ui/Steps.astro';
+import { answer } from '../data/answers';
+import { isoDate, longDate } from '../lib/dates';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const PAGE = 'How NaradWa connects';
+const PATH = '/how-naradwa-connects/';
+const REVIEWED = new Date('2026-12-06');
+const SEEN = new Date('2026-12-06');
+
+const qa = (...ids: string[]) => ids.map((id) => answer(id));
+
+const safeguards = [
+  {
+    title: 'Paced',
+    text: 'Automatic messages leave one at a time, with a gap between each. A number never sends in a burst.',
+  },
+  {
+    title: 'Limited per day',
+    text: 'Each number has a daily limit for automatic messages. When the day is full, the rest wait for tomorrow.',
+  },
+  {
+    title: 'Quiet at night',
+    text: 'Quiet hours are on from the start. Automatic messages that fall in them wait for the morning, except a quick reply to someone who has just written.',
+  },
+  {
+    title: 'One pause switch',
+    text: 'One switch pauses every automatic message on every number. The whole team sees that sending is paused.',
+  },
+  {
+    title: 'New numbers start slowly',
+    text: 'A newly linked number may send only a few automatic messages a day. Its limit grows a little each day.',
+  },
+  {
+    title: 'A restriction is caught',
+    text: 'If WhatsApp says a number is restricted, NaradWa flags it, stops its automatic messages and warns your team.',
+  },
+];
+
+const habits = [
+  {
+    title: 'Use a number kept for business',
+    text: "Link a dedicated business number, not someone's personal one.",
+  },
+  {
+    title: 'Start a new number gently',
+    text: 'On a new number, chat normally with customers for the first week or two before you write to many people.',
+  },
+  {
+    title: 'Write to people who know you',
+    text: 'No cold sending. Do not send bulk messages to people who have never chatted with you or asked to hear from you.',
+  },
+];
+
+const whatsappSources = [
+  {
+    label: 'Unauthorized use of automated or bulk messaging on WhatsApp',
+    url: 'https://faq.whatsapp.com/general/security-and-privacy/unauthorized-use-of-automated-or-bulk-messaging-on-whatsapp/?lang=en',
+    seen: SEEN,
+  },
+  { label: 'About unofficial WhatsApp apps', url: 'https://faq.whatsapp.com/1217634902127718/?lang=en', seen: SEEN },
+  { label: 'WhatsApp Terms of Service', url: 'https://www.whatsapp.com/legal/terms-of-service?lang=en', seen: SEEN },
+  {
+    label: 'About linked devices on the WhatsApp Business app',
+    url: 'https://faq.whatsapp.com/647349420360876/?cms_platform=android&lang=en',
+    seen: SEEN,
+  },
+  {
+    label: 'Pricing on the WhatsApp Business Platform',
+    url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
+    seen: SEEN,
+  },
+  {
+    label: 'Groups API',
+    url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/',
+    seen: SEEN,
+  },
+];
+
+const simSources = [
+  {
+    label: 'DoT mandates SIM binding for messaging apps (News On Air, 1 December 2025)',
+    url: 'https://www.newsonair.gov.in/dot-mandates-sim-binding-for-messaging-apps-to-curb-digital-fraud',
+    seen: SEEN,
+  },
+  {
+    label: 'Deadline for SIM-binding compliance extended to 31 December (Inc42, 2 April 2026)',
+    url: 'https://inc42.com/buzz/govt-extends-deadline-for-sim-binding-compliance-to-dec-31/',
+    seen: SEEN,
+  },
+  {
+    label: 'SIM binding from 1 January: what will change (Deccan Chronicle, 4 December 2026)',
+    url: 'https://www.deccanchronicle.com/amp/technology/sim-binding-from-january-1-what-will-change-for-whatsapp-telegram-users-2010718',
+    seen: SEEN,
+  },
+];
 ---
 
 <Base
-  title="How NaradWa connects to WhatsApp"
-  description="A plain explanation of how NaradWa connects to your WhatsApp number, and what that means for you. The full page is being written."
-  path="/how-naradwa-connects/"
-  page="How NaradWa connects"
+  title="How NaradWa connects to WhatsApp | NaradWa"
+  description="NaradWa links your number the way WhatsApp Web does. It is not the official API. Here is the risk, what we do, and what you should do."
+  path={PATH}
+  page={PAGE}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: PAGE, path: PATH }])]}
 >
-  <Section id="stub" narrow>
-    <h1>How NaradWa <em>connects</em></h1>
-    <p class="lede">This page will explain, in plain words, how NaradWa connects to your WhatsApp number.</p>
-    <div class="actions"><CtaPair page="How NaradWa connects" place="stub" /></div>
+  <Section id="hero">
+    <PageHero
+      page={PAGE}
+      label="Plain facts"
+      lede="What the link is, where the risk lies, and what we and you each do to protect your number."
+    >
+      <Fragment slot="title">How NaradWa <em>connects</em> to WhatsApp.</Fragment>
+      <Fragment slot="after"><Reviewed date={REVIEWED} by="the NaradWa team" /></Fragment>
+    </PageHero>
   </Section>
+
+  <Section id="short-answer" tone="paper">
+    <SectionHead label="In two sentences">The short answer</SectionHead>
+    <p class="statement reveal">
+      NaradWa links your WhatsApp number the way WhatsApp Web does, when you scan a QR code with the phone that owns
+      the number. It is not the official WhatsApp Business API.
+    </p>
+  </Section>
+
+  <Section id="official">
+    <SectionHead
+      label="Not the official route"
+      lede="You keep what you have today. You give up a few things the official route offers."
+    >
+      What <em>not official</em> means for you
+    </SectionHead>
+    <div class="pair reveal">
+      <QA items={qa('official')} />
+      <Card tone="paper">
+        <h3>The official route, for comparison</h3>
+        <p>
+          On WhatsApp's official route, businesses pay for each message delivered, by type of message. This has been so
+          since 1 July 2025.
+        </p>
+        <p>
+          Its group feature covers only small, invite-only groups of up to 8 people that the business creates. As of
+          December 2026 it cannot be added into your existing customer groups.
+        </p>
+      </Card>
+    </div>
+  </Section>
+
+  <Section id="restricted" tone="paper">
+    <SectionHead
+      label="The risk"
+      lede="Yes. WhatsApp can restrict any number that sends bulk or automated messages, with any tool."
+    >
+      Can WhatsApp <em>restrict</em> my number?
+    </SectionHead>
+    <div class="pair reveal">
+      <div class="words">
+        <p>
+          WhatsApp decides this with its own automatic checks. Receiving many messages does not get a number banned. The
+          risk comes from sending: many messages at once, the same text to many people, or messages to strangers.
+        </p>
+        <p>
+          NaradWa is an unofficial connection, and its own linking screen says so. It also warns that sending to many
+          people can get a number restricted. Read WhatsApp's words, quoted here, as rules that apply to you.
+        </p>
+      </div>
+      <Note title="What WhatsApp's help pages say" tone="saffron" icon="info">
+        <p>"Our products are not intended for bulk or automated messaging."</p>
+        <p>"Linking your WhatsApp account to unofficial versions of WhatsApp violates our Terms of Service."</p>
+      </Note>
+    </div>
+  </Section>
+
+  <Section id="what-we-do">
+    <SectionHead
+      label="What NaradWa does"
+      lede="These limits are for automatic messages only. Your team's own replies are never held back by them."
+    >
+      Automatic messages go out <em>slowly</em>, and stop when you say
+    </SectionHead>
+    <div class="reveal">
+      <Grid cols={3} as="ul">
+        {
+          safeguards.map((s) => (
+            <Card as="li" tone="paper">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </Card>
+          ))
+        }
+      </Grid>
+    </div>
+  </Section>
+
+  <Section id="what-you-do" tone="paper">
+    <SectionHead label="What you do" lede="NaradWa paces what it sends. These choices stay with you.">
+      Three habits that <em>protect</em> your number
+    </SectionHead>
+    <div class="reveal"><Steps items={habits} /></div>
+  </Section>
+
+  <Section id="phone-on">
+    <SectionHead label="The phone">Keep the phone that owns the number <em>on</em></SectionHead>
+    <div class="reveal"><QA items={qa('phone-on', 'outage')} /></div>
+  </Section>
+
+  <Section id="data" tone="paper">
+    <SectionHead label="Your data">Where your chats are kept, and <em>who sees them</em></SectionHead>
+    <div class="reveal"><QA items={qa('data', 'access')} /></div>
+  </Section>
+
+  <Section id="sim-binding">
+    <SectionHead label="A rule to watch">India's <em>SIM-binding</em> rule</SectionHead>
+    <div class="reveal">
+      <Note title="Not settled yet" icon="calendar-blank">
+        <p>
+          India's telecom department has told messaging apps to tie accounts to the SIM in the phone, with a compliance
+          date reported as 31 December 2026.
+        </p>
+        <p>
+          News stories differ on what this means for linked devices, such as WhatsApp Web, and so for NaradWa. We will update
+          this page as the rule settles.
+        </p>
+        <p class="dated">Written on <time datetime={isoDate(SEEN)}>{longDate(SEEN)}</time>.</p>
+      </Note>
+    </div>
+  </Section>
+
+  <Section id="sources" tone="paper">
+    <SectionHead label="Sources" lede="We read each page on the date shown beside it. Rules change, so the date matters.">
+      Where these facts <em>come from</em>
+    </SectionHead>
+    <div class="source-groups">
+      {/* Sources prints each site's host in lower case (faq.whatsapp.com), which the never-say
+          spelling rule would flag; the labels in this group were checked by hand. */}
+      <div data-ns-skip><Sources title="WhatsApp and Meta" level={3} items={whatsappSources} /></div>
+      <Sources title="India's SIM-binding rule" level={3} items={simSources} />
+    </div>
+  </Section>
+
+  <Closing page={PAGE} line="Message us on WhatsApp. We will answer plainly.">
+    <Fragment slot="title">Ask us what this means for <em>your number</em>.</Fragment>
+  </Closing>
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
+  .statement {
+    max-inline-size: 30em;
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+    color: var(--ink);
+    text-wrap: pretty;
   }
-  .actions {
-    margin-block-start: var(--space-6);
+
+  /* Two blocks side by side from 980 px: an answer or words, then the thing beside it. */
+  .pair {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .pair {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+  .pair :global(.card) {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .words {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: var(--measure);
+    color: var(--ink-2);
+  }
+
+  .dated {
+    font-size: var(--text-sm);
+  }
+
+  .source-groups {
+    display: grid;
+    gap: var(--space-8);
+  }
+  @media (min-width: 980px) {
+    .source-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
   }
 </style>

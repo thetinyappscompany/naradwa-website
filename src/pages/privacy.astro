@@ -1,28 +1,123 @@
 ---
-// Stub: Task 16 replaces this page with the real Privacy page.
+// Privacy notice: an honest draft for the company's lawyer to finish. Nothing about the company
+// is invented: unset details print as bracketed placeholders (data-placeholder), as in the footer.
+// The data-law dates follow docs/facts-sheet.md section H word for word.
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
+import Closing from '../components/ui/Closing.astro';
+import Note from '../components/ui/Note.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Prose from '../components/ui/Prose.astro';
 import Section from '../components/ui/Section.astro';
+import { findPlaceholders, isPlaceholder, shown } from '../lib/placeholders';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { site } from '../site.config';
+
+const PAGE = 'Privacy';
+const PATH = '/privacy/';
+const draft = findPlaceholders(site).length > 0;
+const address = { text: shown(site.address, 'address'), placeholder: isPlaceholder(site.address) };
+const email = { text: shown(site.email, 'email'), placeholder: isPlaceholder(site.email) };
 ---
 
 <Base
   title="Privacy notice"
-  description="How NaradWa treats the information you share with us. The full privacy notice is being written."
-  path="/privacy/"
-  page="Privacy"
+  description="What the NaradWa website collects and what it does not: no cookies, no form data stored, and a plain summary of product data."
+  path={PATH}
+  page={PAGE}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Privacy notice', path: PATH }])]}
 >
-  <Section id="stub" narrow>
-    <h1>Privacy <em>notice</em></h1>
-    <p class="lede">This page will hold our privacy notice.</p>
-    <div class="actions"><CtaPair page="Privacy" place="stub" /></div>
+  <Section id="hero">
+    <PageHero page={PAGE} label="Privacy" lede="What this website collects, what it does not, and whom to ask." cta={false}>
+      <Fragment slot="title">Privacy <em>notice</em></Fragment>
+      {
+        draft && (
+          <Fragment slot="after">
+            <Note title="Draft for legal review" tone="saffron" icon="pencil-simple-line">
+              <p>A lawyer is checking these words. Details in square brackets are still to be added.</p>
+            </Note>
+          </Fragment>
+        )
+      }
+    </PageHero>
   </Section>
+
+  <Section id="notice" tone="paper" narrow>
+    <Prose>
+      <h2>Who we are</h2>
+      <p>
+        This website is run by {site.company}, the company that makes NaradWa. Our address:
+        <span data-placeholder={address.placeholder ? '' : undefined}>{address.text}</span>.
+      </p>
+
+      <h2>What this website collects</h2>
+      <p>This website sets no cookies. It has no login and no account to sign up for.</p>
+      <p>
+        We count a few actions to learn which pages help people: taps on the Chat on WhatsApp and Book a demo buttons,
+        sending the demo form, use of the before and after switch, and reading most of a guide. Each count holds only
+        the action, the page and the place on the page. It never holds a link address or anything you type.
+      </p>
+      <p>
+        The tool that does this counting is chosen when the site goes live, and it must set no cookies:
+        <span data-placeholder>[counting tool to be added]</span>.
+      </p>
+
+      <h2>The demo form and WhatsApp</h2>
+      <p>
+        The Book a demo form asks for your name, your company, your team size and a good time to talk. It sends nothing
+        from this website. Its button opens WhatsApp with those details typed into a message to our sales number, and
+        the message reaches us only if you send it there.
+      </p>
+      <p>The Chat on WhatsApp button opens WhatsApp with a short message that names the page you came from.</p>
+      <p>
+        WhatsApp carries these messages under its own privacy policy. We use what you send to reply, to arrange a demo
+        and to follow up on your enquiry.
+      </p>
+
+      <h2>Who serves this website</h2>
+      <p>
+        The website is served by <span data-placeholder>[web host to be added]</span>. Like any web host, it may keep
+        short technical logs of visits, such as a device's internet address and the browser used, to keep the site
+        running and safe.
+      </p>
+
+      <h2>Data inside NaradWa, in short</h2>
+      <p>
+        When your company uses NaradWa, its chats, contacts and team notes are kept in your company's own NaradWa, not
+        on anyone's handset. Your company decides who on the team sees what.
+      </p>
+      <p>
+        How we handle product data for a customer is set out in a separate agreement between that customer and us. This
+        notice covers the website only.
+      </p>
+
+      <h2>India's data protection law</h2>
+      <p>
+        We are writing this notice with India's data protection law, the DPDP Act and its Rules, in mind. The main
+        duties it places on businesses apply from mid-May 2027 (18 months after the Rules were notified in November
+        2025).
+      </p>
+      <p>You can ask us what we hold about you, and ask us to correct it or delete it.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Email:
+        {email.placeholder ? <span data-placeholder>{email.text}</span> : <a href={`mailto:${site.email}`}>{email.text}</a>}.
+        Grievance officer: <span data-placeholder>[grievance officer to be added]</span>.
+      </p>
+
+      <h2>Changes to this notice</h2>
+      <p>
+        When what we collect changes, we will change this notice and its date. This draft was written on
+        <time datetime="2026-12-06">6 December 2026</time>.
+      </p>
+    </Prose>
+  </Section>
+
+  <Closing page={PAGE} title="Questions about your data?" line="Message us on WhatsApp and we will answer." />
 </Base>
 
 <style>
-  .lede {
-    margin-block-start: var(--space-5);
-  }
-  .actions {
-    margin-block-start: var(--space-6);
+  [data-placeholder] {
+    color: var(--muted);
   }
 </style>
