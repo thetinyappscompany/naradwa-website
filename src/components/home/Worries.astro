@@ -1,0 +1,40 @@
+---
+// Home, section "worries": the three lines of the design document's section 6, each lighting up as
+// it is read, each with a short answer. The answers say how, not what the pillars below repeat.
+import LitLines from '../mock/LitLines.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+const lines = [
+  {
+    text: 'When a salesperson leaves, the chats stay with the company.',
+    asideTitle: 'Your history, kept',
+    aside: 'Give their chats to someone else. The new person reads every message and private note before replying.',
+    icon: 'vault',
+  },
+  {
+    text: 'When a customer waits, you see it before they complain.',
+    asideTitle: 'Waiting timer and alerts',
+    aside: "Each chat shows how long the customer has waited. Cross your limit and the chat's owner gets an alert.",
+    icon: 'hourglass-medium',
+  },
+  {
+    text: 'When three people open a chat, one of them replies.',
+    asideTitle: 'One owner per chat',
+    aside: 'Every chat carries one name. Teammates see who is viewing and typing, so nobody answers twice.',
+    icon: 'user-focus',
+  },
+];
+---
+
+<Section id="worries" tone="paper">
+  <SectionHead label="What changes">What changes when every chat has an <em>owner</em></SectionHead>
+  <div class="lines"><LitLines lines={lines} /></div>
+</Section>
+
+<style>
+  /* With very large text a long word breaks instead of pushing the page sideways. */
+  .lines {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+// Home, section "questions": six buyer questions, answers open on the page, word for word from
+// src/data/answers.ts. None of them is also under Straight answers. Two columns on wide screens.
+import { answer } from '../../data/answers';
+import QA from '../ui/QA.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  tone?: 'bone' | 'paper';
+}
+
+const { tone = 'bone' } = Astro.props;
+const left = ['data', 'access', 'needs-erp'].map(answer);
+const right = ['groups', 'outage', 'numbers-users'].map(answer);
+---
+
+<Section id="questions" tone={tone}>
+  <SectionHead label="Questions">What owners ask us <em>before</em> a demo</SectionHead>
+  <div class="cols reveal">
+    <QA items={left} />
+    <QA items={right} />
+  </div>
+</Section>
+
+<style>
+  .cols {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 980px) {
+    .cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-8);
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+// Home, section "see-it-work": the live inbox with its own five captions. The words here do not
+// lean on any mark the phone layout hides (its chat list is not shown on a phone).
+import LiveInbox from '../mock/LiveInbox.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+---
+
+<Section id="see-it-work">
+  <SectionHead
+    label="See it work"
+    lede="A customer asks if the order is dispatched. Follow the question through your team, step by step."
+  >
+    One chat, from <em>hello</em> to resolved
+  </SectionHead>
+  <div class="inbox reveal">
+    <LiveInbox />
+  </div>
+</Section>
+
+<style>
+  .inbox {
+    max-inline-size: 60rem;
+    overflow-x: clip;
+    overflow-clip-margin: var(--gutter);
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,35 +1,58 @@
 ---
-// Stub home page: proves the base layout and the site chrome. Task 12 builds the real page.
-// The tall second band gives the phone bar a page long enough to show and hide on.
+// Home: recognise the problem, see it solved, act (design document, section 9).
+// Bands alternate bone and paper; the only forest band is the closing card.
+import GroupsBlock from '../components/home/GroupsBlock.astro';
+import Hero from '../components/home/Hero.astro';
+import Pillars from '../components/home/Pillars.astro';
+import Pocket from '../components/home/Pocket.astro';
+import Questions from '../components/home/Questions.astro';
+import SeeItWork from '../components/home/SeeItWork.astro';
+import StraightAnswers from '../components/home/StraightAnswers.astro';
+import WeRunOnIt from '../components/home/WeRunOnIt.astro';
+import WhoFor from '../components/home/WhoFor.astro';
+import Worries from '../components/home/Worries.astro';
 import Base from '../components/layout/Base.astro';
-import CtaPair from '../components/ui/CtaPair.astro';
-import Section from '../components/ui/Section.astro';
+import Closing from '../components/ui/Closing.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { site } from '../site.config';
+
+const page = 'Home';
+// With the trade cards (bone) shown, Questions turns paper so two bone bands never meet.
+const questionsTone = site.show.industries ? 'paper' : 'bone';
 ---
 
 <Base
   title="NaradWa: shared WhatsApp inbox for teams"
-  description="NaradWa is a shared WhatsApp inbox for teams. The full home page is being built and will be here soon."
+  description="NaradWa is a shared WhatsApp inbox for teams. Every customer chat gets an owner, a status and a history, on the number you already use."
   path="/"
-  page="Home"
+  page={page}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }])]}
 >
-  <Section id="hero">
-    <h1>Shared WhatsApp inbox <em>for teams</em></h1>
-    <p class="lede">The full home page is being built and will be here soon.</p>
-    <div class="actions"><CtaPair page="Home" place="hero" /></div>
-  </Section>
-  <Section id="coming" tone="paper">
-    <p class="lede reveal coming">More of this page is on its way.</p>
-  </Section>
+  <Hero page={page} />
+  <Worries />
+  <SeeItWork />
+  <GroupsBlock />
+  <Pillars />
+  <Pocket />
+  <StraightAnswers />
+  <WeRunOnIt />
+  <WhoFor />
+  <Questions tone={questionsTone} />
+  <Closing page={page} />
 </Base>
 
-<style>
-  .lede {
-    margin-block-start: var(--space-5);
+<style is:global>
+  /* With very large text on a 320 px phone, a long word in a big headline ("organised,", "number.")
+     breaks instead of pushing the page sideways. Nothing changes while the words fit. */
+  main :is(h1, h2, h3),
+  main [data-section='closing'] a {
+    overflow-wrap: anywhere;
   }
-  .actions {
-    margin-block-start: var(--space-6);
-  }
-  .coming {
-    min-block-size: 180svh;
+  /* The closing card's side padding is in rem, so at 200% text on a 320 px phone it leaves the
+     buttons no room. Capped in px it is unchanged at normal text sizes. Reported for the kit. */
+  @media (max-width: 639.98px) {
+    main [data-section='closing'] .closing {
+      padding-inline: min(var(--space-5), 24px);
+    }
   }
 </style>

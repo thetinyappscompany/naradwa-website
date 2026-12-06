@@ -1,0 +1,22 @@
+---
+// Lab only: home sections that a setting hides today, drawn switched on for their browser tests.
+// A release build makes no page here.
+import type { GetStaticPaths } from 'astro';
+import WhoFor from '../../../components/home/WhoFor.astro';
+import Base from '../../../components/layout/Base.astro';
+
+export const getStaticPaths = (() => {
+  if (process.env.NW_LAB !== '1') return [];
+  return [{ params: { view: 'who-for' } }];
+}) satisfies GetStaticPaths;
+---
+
+<Base
+  title="Lab: home who-for"
+  description="A test page that shows the home page's trade cards switched on. It is not part of the public site."
+  path="/lab/home/who-for/"
+  page="Lab home who-for"
+  noindex
+>
+  <WhoFor show />
+</Base>

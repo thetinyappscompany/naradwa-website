@@ -1,0 +1,45 @@
+---
+// Home, section "who-for": five trade cards linking to the industry pages (TRADES in nav.ts).
+// Renders nothing while site.show.industries is off. `show` exists only so the lab page can draw
+// the section switched on without touching site.config.ts.
+import { TRADES } from '../../data/nav';
+import { site } from '../../site.config';
+import Card from '../ui/Card.astro';
+import Grid from '../ui/Grid.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  show?: boolean;
+}
+
+const { show = site.show.industries } = Astro.props;
+
+const lines: Record<string, string> = {
+  '/for/distributors/': 'Dealer orders, rate questions and dispatch updates, each with one owner.',
+  '/for/service-teams/': 'One WhatsApp group for each client, answered by whoever is on duty.',
+  '/for/ca-firms/': 'Document requests and GST questions from every client, in one shared inbox.',
+  '/for/real-estate/': 'Site visit requests answered quickly, and buyer chats that stay when an agent leaves.',
+  '/for/logistics/': 'LR copies, delivery questions and transporter groups, with nobody left waiting.',
+};
+---
+
+{
+  show && (
+    <Section id="who-for">
+      <SectionHead label="Who it's for">
+        Teams that sell and serve on <em>WhatsApp</em>
+      </SectionHead>
+      <div class="reveal">
+        <Grid as="ul">
+          {TRADES.map((t) => (
+            <Card as="li" href={t.path}>
+              <h3>{t.label}</h3>
+              <p>{lines[t.path]}</p>
+            </Card>
+          ))}
+        </Grid>
+      </div>
+    </Section>
+  )
+}

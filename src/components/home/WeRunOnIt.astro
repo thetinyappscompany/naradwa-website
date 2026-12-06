@@ -1,0 +1,134 @@
+---
+// Home, section "we-run-on-it". The heading line stands on its own. The founder's note, name and
+// photo come from site.founder; while one is still a placeholder its place shows a bracketed note
+// in [data-placeholder], never "TODO:". The "answered from NaradWa" line prints only when
+// site.show.chatIsDemo is on. The stories slot prints nothing while site.show.stories is off.
+import { isPlaceholder, shown } from '../../lib/placeholders';
+import { site } from '../../site.config';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  tone?: 'bone' | 'paper';
+}
+
+const { tone = 'paper' } = Astro.props;
+const f = site.founder;
+const note = { text: shown(f.note, "founder's note"), placeholder: isPlaceholder(f.note) };
+const name = { text: shown(f.name, 'founder name'), placeholder: isPlaceholder(f.name) };
+const photo = { text: shown(f.photo, 'founder photo'), placeholder: isPlaceholder(f.photo) };
+---
+
+<Section id="we-run-on-it" tone={tone}>
+  <SectionHead label="We run on it">Our own company runs on NaradWa <em>every day</em>.</SectionHead>
+
+  <div class="founder reveal">
+    <div class="photo">
+      {
+        photo.placeholder ? (
+          <span data-placeholder>{photo.text}</span>
+        ) : (
+          <img src={f.photo} alt={isPlaceholder(f.name) ? 'The founder' : f.name} width="160" height="160" loading="lazy" decoding="async" />
+        )
+      }
+    </div>
+    <div class="words">
+      <blockquote>
+        <p data-placeholder={note.placeholder ? '' : undefined}>{note.text}</p>
+      </blockquote>
+      <p class="by">
+        <b data-placeholder={name.placeholder ? '' : undefined}>{name.text}</b>
+        <span>{f.role}, {site.company}</span>
+      </p>
+      {
+        site.show.chatIsDemo && (
+          <p class="demo">When you message us on WhatsApp, our team answers you from NaradWa.</p>
+        )
+      }
+    </div>
+  </div>
+
+  {site.show.stories && <div class="stories" data-stories><slot name="stories" /></div>}
+</Section>
+
+<style>
+  .founder {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+    max-inline-size: 56rem;
+  }
+  .photo {
+    inline-size: 7.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-card);
+    overflow: clip;
+    display: grid;
+    place-items: center;
+    padding: var(--space-3);
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    text-align: center;
+    color: var(--muted);
+  }
+  .photo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .photo:has(img) {
+    padding: 0;
+  }
+  blockquote {
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--saf);
+  }
+  blockquote p {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: var(--text-h3);
+    line-height: 1.35;
+    letter-spacing: var(--tracking-h3);
+    color: var(--ink);
+    max-inline-size: 34em;
+  }
+  blockquote p[data-placeholder] {
+    color: var(--muted);
+  }
+  .by {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: var(--space-5);
+    padding-inline-start: calc(var(--space-5) + 2px);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+  .by b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .by b[data-placeholder] {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .demo {
+    margin-block-start: var(--space-5);
+    padding-inline-start: calc(var(--space-5) + 2px);
+    color: var(--ink-2);
+  }
+  .stories {
+    margin-block-start: var(--space-8);
+  }
+  @media (min-width: 640px) {
+    .founder {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+    .photo {
+      inline-size: 10rem;
+    }
+  }
+</style>
