@@ -14,3 +14,5 @@ The page's own unset detail (governing law and courts) is listed at the top of `
 | Using NaradWa is covered by a separate agreement between your company and us; these terms cover the website only. | lawyer to confirm (design spec section 6: subscription terms are a separate document) |
 | The website is offered as it is; as far as the law allows, we are not responsible for loss caused by relying on it. | lawyer to confirm |
 | When these terms change, we will change them here with a new date. | lawyer to confirm |
+| WhatsApp and Meta: their names belong to their owners. | lawyer to confirm |
+| Links to other websites: we do not run those websites and cannot answer for them. | lawyer to confirm |

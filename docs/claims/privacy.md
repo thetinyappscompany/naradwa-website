@@ -17,3 +17,4 @@ The page's own unset details (counting tool, web host, grievance officer) are li
 | How we handle product data for a customer is set out in a separate agreement between that customer and us. | lawyer to confirm (design spec section 6: subscription terms are a separate document, not part of this build) |
 | You can ask us what we hold about you, and ask us to correct it or delete it. | lawyer to confirm |
 | When what we collect changes, we will change this notice and its date. | lawyer to confirm |
+| The website has no login and no account to sign up for. | Fact about this website. Checked by `tests/site/pages/legal.test.ts`, "no built page posts a form to us or asks for a password" (no form with an action or a post method, and no password field, on any built page). |

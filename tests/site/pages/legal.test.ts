@@ -26,8 +26,8 @@ describe.each(['/privacy/', '/terms/'])('%s', (path) => {
     const p = page(path);
     const notes = p.root.querySelectorAll('main [data-placeholder]').length;
     const line = p.root.querySelector('[data-section="hero"]')!.text.includes('Draft for legal review');
-    expect(notes, 'bracketed notes on the page').toBeGreaterThan(0);
-    expect(line).toBe(notes > 0);
+    // Holds both before and after go-live: the line shows exactly while a bracketed note is left.
+    expect(line, `${notes} bracketed notes on the page`).toBe(notes > 0);
   });
 
   test('shows unset company details as bracketed placeholders', () => {
@@ -48,4 +48,20 @@ test('privacy covers cookieless counting, the demo form, product data, the web h
 test('terms credit the Frappe Framework', () => {
   const notice = page('/terms/').root.querySelector('[data-section="terms"]')!;
   expect(notice.text).toContain('Frappe Framework');
+});
+
+test('the draft banner claims no review that has not happened', () => {
+  for (const path of ['/privacy/', '/terms/']) {
+    const hero = page(path).root.querySelector('[data-section="hero"]')!.text.replace(/\s+/g, ' ');
+    expect(hero).not.toContain('A lawyer is checking');
+  }
+});
+
+// Backs the privacy notice's "It has no login and no account to sign up for."
+test('no built page posts a form to us or asks for a password', () => {
+  for (const p of loadPages()) {
+    const posting = p.root.querySelectorAll('form').filter((f) => f.getAttribute('action') || /post/i.test(f.getAttribute('method') ?? ''));
+    expect(posting.length, `${p.path}: forms that post`).toBe(0);
+    expect(p.root.querySelectorAll('input[type="password"]').length, `${p.path}: password fields`).toBe(0);
+  }
 });
