@@ -264,3 +264,36 @@ test('sources: each site name is marked as an address and nothing else is', asyn
     expect(seen).toMatch(/^\S+, seen on \d{1,2} \w+ \d{4}$/);
   }
 });
+
+test('the closing card and long headlines fit a 320 px screen at 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  await page.addStyleTag({ content: 'html{font-size:200%}' });
+  // The lab page has no headline with a long word, so set one on an existing h2.
+  await page.evaluate(() => {
+    const h = document.querySelector('main h2');
+    if (h) h.textContent = 'All your customer groups, organised, even when several of your numbers are in the same group.';
+  });
+  await settle(page);
+  // Compare with the constant 320: the phone project's innerWidth can grow to whatever the page needs.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const edges = await page.evaluate(() => {
+    const els = [
+      ...document.querySelectorAll('h1, h2, h3'),
+      ...document.querySelectorAll('.note, [data-section="closing"] .closing, [data-section="closing"] a, [data-section="closing"] button'),
+    ];
+    return els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { what: `${el.tagName.toLowerCase()} ${(el.textContent ?? '').trim().slice(0, 40)}`, left: r.left, right: r.right };
+    });
+  });
+  expect(edges.length).toBeGreaterThan(3);
+  for (const e of edges) {
+    expect(e.right, `${e.what}: right edge`).toBeLessThanOrEqual(321);
+    expect(e.left, `${e.what}: left edge`).toBeGreaterThanOrEqual(-1);
+  }
+  const closing = page.locator('[data-section="closing"]');
+  for (const name of ['Chat on WhatsApp', 'Book a demo']) {
+    await expect(closing.getByRole('link', { name })).toBeVisible();
+  }
+});

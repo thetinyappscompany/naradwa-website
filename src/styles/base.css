@@ -66,6 +66,9 @@ h3 {
   font-family: var(--font-serif);
   color: var(--ink);
   text-wrap: balance;
+  /* A word that does not fit its line breaks instead of overflowing. "anywhere" (not "break-word")
+     also lowers the box's smallest width, so a headline inside a grid or flex cell can shrink. */
+  overflow-wrap: anywhere;
 }
 h1 {
   font-size: var(--text-h1);

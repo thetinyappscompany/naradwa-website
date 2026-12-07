@@ -37,8 +37,12 @@ const {
     margin-block-start: calc(var(--section) / -2);
     --focus-ring: var(--saf);
     display: grid;
+    /* One column that may shrink below its content: at large text the buttons wrap inside the card. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
-    padding: var(--space-7) var(--space-5);
+    /* The side padding is in rem, so large text would eat a 320 px card. 7.5vw is 24 px at 320 px,
+       so at normal text size nothing changes; at 200% text it caps the padding at 24 px. */
+    padding: var(--space-7) min(var(--space-5), 7.5vw);
     border-radius: var(--radius-tray);
     background: var(--forest);
     color: var(--on-forest);
