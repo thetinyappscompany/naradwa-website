@@ -29,7 +29,7 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Pocket: an alert for each new message in the chats you can see; tapping it opens the chat. | 11, "Phone alerts for new messages" |
 | Pocket: an alert when a chat is given to you or someone mentions you. | 11, "Phone alerts about you, and about what NaradWa noticed" |
 | We run on it: Our own company runs on NaradWa every day. | Founder's statement (wave-2 notes, Task 15); not a product feature |
-| Who it's for (shown only when `site.show.industries` is on): trade card lines (dispatch updates with one owner, one group per client, one shared inbox, buyer chats that stay, nobody left waiting). | 04-inbox-and-chats, "Assignment", "Waiting"; 06-groups, "Group chats in the inbox"; 02-how-it-works, "Where data is stored" |
+| Who it's for (`site.show.industries` is on): five trade cards to /for/<trade>/, each line that trade page's own description (who the page is for). The lines make no product claim, so nothing here repeats another section. | No product claim; each trade page's claims are in `for-<trade>.md` |
 
 ## What the mock-ups show
 

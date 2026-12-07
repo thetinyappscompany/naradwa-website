@@ -1,7 +1,10 @@
 ---
-// Home, section "who-for": five trade cards linking to the industry pages (TRADES in nav.ts).
-// Renders nothing while site.show.industries is off. `show` exists only so the lab page can draw
-// the section switched on without touching site.config.ts.
+// Home, section "who-for": five trade cards linking to the industry pages (TRADES in nav.ts). Each
+// card's line is that trade page's own description (src/content/industries/<id>.md): who the page is
+// for, so the section repeats no fact another home section states. Renders nothing while
+// site.show.industries is off. `show` exists only so the lab page can draw the section switched on
+// without touching site.config.ts.
+import { getCollection } from 'astro:content';
 import { TRADES } from '../../data/nav';
 import { site } from '../../site.config';
 import Card from '../ui/Card.astro';
@@ -15,13 +18,8 @@ interface Props {
 
 const { show = site.show.industries } = Astro.props;
 
-const lines: Record<string, string> = {
-  '/for/distributors/': 'Dealer orders, rate questions and dispatch updates, each with one owner.',
-  '/for/service-teams/': 'One WhatsApp group for each client, answered by whoever is on duty.',
-  '/for/ca-firms/': 'Document requests and GST questions from every client, in one shared inbox.',
-  '/for/real-estate/': 'Site visit requests answered quickly, and buyer chats that stay when an agent leaves.',
-  '/for/logistics/': 'LR copies, delivery questions and transporter groups, with nobody left waiting.',
-};
+const pages = await getCollection('industries');
+const lines: Record<string, string> = Object.fromEntries(pages.map((e) => [`/for/${e.id}/`, e.data.description]));
 ---
 
 {

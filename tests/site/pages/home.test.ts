@@ -2,11 +2,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { answer } from '../../../src/data/answers';
+import { TRADES } from '../../../src/data/nav';
 import { site } from '../../../src/site.config';
 import { loadPages } from '../dist';
 import { expectPage } from '../expect-page';
 
-const trades = site.show.industries; // off until Task 18 switches it on; then this test asks for the trade cards too
+const trades = site.show.industries; // on since the five trade pages (Task 18); the test asks for the trade cards
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 const home = () => loadPages().find((p) => p.path === '/')!;
 
@@ -14,10 +15,27 @@ test('home has its sections in order and the links it promises', () => {
   expectPage('/', {
     sections: [
       'hero', 'worries', 'see-it-work', 'groups', 'pillars', 'pocket', 'straight-answers', 'we-run-on-it',
-      ...(trades ? ['who-for'] : []), 'questions', 'closing',
+      'who-for', 'questions', 'closing',
     ],
-    mustLink: ['/how-naradwa-connects/', '/product/', ...(trades ? ['/for/distributors/'] : [])],
+    mustLink: ['/how-naradwa-connects/', '/product/', ...TRADES.map((t) => t.path)],
   });
+});
+
+test('the trades are on, and who-for shows the five trades, each with its own page line and no fact from another section', () => {
+  expect(trades).toBe(true);
+  const cards = home().root.querySelectorAll('[data-section="who-for"] li');
+  expect(cards.map((c) => c.querySelector('a')?.getAttribute('href'))).toEqual(TRADES.map((t) => t.path));
+  expect(cards.map((c) => squash(c.querySelector('h3')!.text))).toEqual(TRADES.map((t) => t.label));
+  // Each card says who the trade page is for, in that page's own description: who, not what NaradWa does.
+  const description = (path: string) => {
+    const id = path.split('/')[2];
+    const md = readFileSync(`src/content/industries/${id}.md`, 'utf8');
+    return squash(/^description: (.*)$/m.exec(md)![1]);
+  };
+  expect(cards.map((c) => squash(c.querySelector('p')!.text))).toEqual(TRADES.map((t) => description(t.path)));
+  const lines = cards.map((c) => squash(c.querySelector('p')!.text)).join(' ');
+  // No product fact at all (owners, waiting, chats that stay, the shared inbox, groups as chats).
+  expect(lines).not.toMatch(/owner|waiting|leaves|stay|shared inbox|chat|NaradWa/i);
 });
 
 test('headline is the spec wording', () => {
