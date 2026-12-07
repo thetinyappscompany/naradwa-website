@@ -22,7 +22,6 @@ function play(card: HTMLElement) {
   };
   const sync = () => {
     const run = onScreen && !document.hidden;
-    card.toggleAttribute('data-paused', !run);
     if (run && !timer) timer = window.setTimeout(next, holds[step]);
     if (!run && timer) {
       clearTimeout(timer);
