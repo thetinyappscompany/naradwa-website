@@ -4,7 +4,6 @@
 import PhoneFrame from '../mock/PhoneFrame.astro';
 import Checks from '../ui/Checks.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import PicBox from './PicBox.astro';
 import Section from '../ui/Section.astro';
 import Split from '../ui/Split.astro';
 ---
@@ -22,14 +21,8 @@ import Split from '../ui/Split.astro';
       ]}
     />
     <div slot="visual" class="reveal">
-      <PicBox class="phone" label="The phone picture, scrolls sideways"><PhoneFrame /></PicBox>
+      <PhoneFrame />
     </div>
   </Split>
 </Section>
 
-<style>
-  .phone {
-    display: grid;
-    justify-items: center;
-  }
-</style>

@@ -100,16 +100,7 @@ test('at 320 px with 200% text the page does not scroll sideways, and nothing is
   await bigText(page, '/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await pastTheEdge(page)).toEqual([]);
-  // PhoneFrame is checked on its own below (a known fault in that frozen mock-up, reported).
-  expect(await cutBoxes(page, 'main', '[data-mock="phone-frame"]')).toEqual([]);
-});
-
-// Known fault, reported to the controller: PhoneFrame's screen keeps its phone shape and crops its own
-// inside (the filter row, and the rows and tab bar below) at 200% text. It is a frozen mock-up that
-// this task may not edit; the controller rules on it. Remove fixme once PhoneFrame fits.
-test.fixme('at 320 px with 200% text the phone picture cuts nothing off', async ({ page }) => {
-  await bigText(page, '/');
-  expect(await cutBoxes(page, '[data-mock="phone-frame"]')).toEqual([]);
+  expect(await cutBoxes(page)).toEqual([]);
 });
 
 test.describe('scripts off', () => {

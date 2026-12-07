@@ -377,3 +377,26 @@ test('lit lines: at 320 px with 200% text a long word wraps, so nothing reaches 
   expect(await pastTheEdge(page)).toEqual([]);
   expect(await cutBoxes(page)).toEqual([]);
 });
+
+test.describe('phone frame at 320 px with 200% text', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('nothing of the phone picture is hidden out of reach, and the page does not scroll sideways', async ({ page }) => {
+    await bigText(page, '/lab/phone-frame/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await pastTheEdge(page)).toEqual([]);
+    expect(await cutBoxes(page)).toEqual([]);
+  });
+});
+
+test('phone frame: at normal text sizes the picture never scrolls and takes no tab stop', async ({ page }) => {
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/lab/phone-frame/');
+    const extra = await page.locator('[data-mock="phone-frame"]').evaluate((el) =>
+      [el, ...el.querySelectorAll('*')].filter(
+        (e) => (e.scrollWidth > e.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX)) || e.getAttribute('tabindex') === '0',
+      ).length,
+    );
+    expect(extra, `at ${width} px`).toBe(0);
+  }
+});

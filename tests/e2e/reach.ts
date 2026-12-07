@@ -3,6 +3,9 @@ import type { Page } from '@playwright/test';
 /** The narrowest phone with the reader's text at twice its size. */
 export async function bigText(page: Page, path: string) {
   await page.setViewportSize({ width: 320, height: 640 });
+  // Reduced motion: every part is drawn at once in its finished state (no reveal still waiting to
+  // fade in), so every part is checked.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   // The text size goes into the page's own HTML, so it holds with scripts off too.
   await page.route(`**${path}`, async (route) => {
     const res = await route.fetch();
