@@ -1,8 +1,8 @@
 ---
 title: Managing customer WhatsApp groups as a team
 question: How do you manage customer WhatsApp groups as a team?
-description: How a team can answer and look after its customer WhatsApp groups together, where each group lives today, and which routes keep the groups you already have.
-answer: On the WhatsApp Business app your groups work as they always have, but every linked device sees every group, so two people can answer the same message. As of December 2026 the official API cannot be added into existing customer groups, so a team that must share them can use a shared inbox that gives each group chat one owner.
+description: How a team can answer and look after its customer WhatsApp groups together, so each group has one person answering and a company number inside it.
+answer: Give each customer group one person who answers it, and keep a company number inside every group. On the office phone and its linked devices every device shows every group, so a team that shares many groups can use a shared inbox, where each group is one chat with one owner.
 lastReviewed: 2026-12-07
 order: 4
 sources:
@@ -12,44 +12,38 @@ sources:
   - label: 'Meta for Developers: Groups API'
     url: https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/
     seen: 2026-12-06
-  - label: 'Meta for Developers: Onboarding WhatsApp Business app users (coexistence)'
-    url: https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users
-    seen: 2026-12-06
 ---
 
-In many firms the real customer work happens in groups: one group per dealer, per site or per client, with the customer's owner and accountant in it. A team head then has two questions. Who answers each group, and how does anyone know it was answered?
+A customer group might hold your salesperson, the customer's owner and their accountant. When several people on your team look after such groups, two questions come up. Who answers each group, and how does anyone know it was answered?
 
-The answer depends on where your groups live today.
+## Keep a company number in every group
+
+If only a salesperson's own number is in a group, the company sees that group only on that person's phone. So keep a company number in every customer group on the Business app, its linked devices or a shared inbox. Then the company is in the conversation, whoever handles it. [What happens to customer chats when an employee leaves](/guides/employee-leaves-whatsapp-chats/) shows why this matters on a person's last day.
 
 ## Groups on the office phone and its linked devices
 
-Your groups work here as they always have. The phone and up to four linked devices can work the number together, and each linked device shows the same chats as the phone. So everyone sees every group, and two people can answer the same customer message. [How several people can use one WhatsApp Business number](/guides/whatsapp-business-multiple-users/) covers the device limit itself.
+The phone and up to four linked devices can work the office number together, and each linked device shows the same chats as the phone, groups included. So everyone sees every group, and two people can answer the same customer message. [How several people can use one WhatsApp Business number](/guides/whatsapp-business-multiple-users/) covers the device limit.
 
 ## Groups on your staff's own phones
 
-When a salesperson is in a customer's group on their own phone and answers from there, the office cannot tell that the group was answered. And when that salesperson leaves, the customer history leaves with the phone. [What happens to customer chats when an employee leaves](/guides/employee-leaves-whatsapp-chats/) goes through that day step by step.
+When a salesperson is in a customer's group on their own phone and answers from there, the office cannot tell that the group was answered.
 
-A simple habit helps on any route: keep a company number in every customer group, so the company is always in the conversation, whoever handles it.
+## Groups and the official API
 
-## Groups on the official API
+As of December 2026, the official API cannot be added into your existing customer groups. [The Business app, the official API and a shared inbox compared](/guides/whatsapp-app-vs-api-vs-shared-inbox/) explains that route.
 
-Meta's WhatsApp Business Platform, often called the official API, does not carry the groups you already have. As of December 2026, the official API supports only small invite-only groups (up to 8 people) that the business creates. It cannot be added into your existing customer groups.
+## The three ways side by side
 
-Meta also lets one number run on both the Business app and the API. On that route its page says "Group chats will not be synchronized", so your groups stay in the app only. [The Business app, the official API and a shared inbox compared](/guides/whatsapp-app-vs-api-vs-shared-inbox/) covers the rest of that route.
+This table sets the three ways a team can work its existing groups against what a team head needs to know.
 
-## The routes side by side
-
-This table sets each place your groups can live against what a team needs from them.
-
-| What matters | Office phone and linked devices | Staff's own phones | Official API | Shared inbox on a linked device |
-|---|---|---|---|---|
-| Your existing customer groups | All of them | The ones each person is in | As of December 2026, the official API cannot be added into existing customer groups | All of them |
-| Who sees each group | Every device sees every group | Only that person, in your team | Set in the tool | Set in the tool |
-| When a salesperson leaves | The groups stay on the office phone | The customer history leaves with the phone | Set in the tool | The groups stay in the inbox |
-| The catch | Two people can answer the same message | The office cannot tell a group was answered | No existing customer groups | The phone must stay on |
+| What matters | Office phone and linked devices | Staff's own phones | Shared inbox on a linked device |
+|---|---|---|---|
+| Which groups | Every group the office number is in | The groups each person's own number is in | Every group a linked number is in |
+| Who answers a group | Whoever is at the phone or a linked device | The salesperson in the group | Set in the tool |
+| The catch | Two people can answer the same message | The office cannot tell a group was answered | The phone must stay on |
 
 ## Where NaradWa fits
 
-NaradWa is a shared inbox of the last kind. Every WhatsApp group your numbers are in becomes a chat in the team inbox, with one owner, a status and a waiting clock like any other chat. A group that two of your numbers are in shows once, and Reply as lets you choose which number answers. When someone joins or leaves the group, a line in the chat says so.
+NaradWa is a shared inbox of the last kind. Every group a linked number of yours is in becomes a chat in the team inbox, with one owner, a status and a waiting clock like any other chat. A group that two of your numbers are in shows once, and Reply as lets you choose which number answers. When someone joins or leaves the group, a line in the chat says so.
 
-To change a group's members, name or invite link from NaradWa, your number must be an admin of that group. So when you start a new customer group, make your company number one of its admins. The page on [running customer groups in NaradWa](/whatsapp-group-management/) shows each of these, and [how NaradWa connects to WhatsApp](/how-naradwa-connects/) explains the link that makes it work.
+To change a group's members, name or invite link from NaradWa, your number must be an admin of that group, and the person making the change needs permission to manage groups, which is off for each person until it is turned on. So when you start a new customer group, make your company number one of its admins. The page on [running customer groups in NaradWa](/whatsapp-group-management/) shows each of these, and [how NaradWa connects to WhatsApp](/how-naradwa-connects/) explains the link that makes it work.

@@ -99,3 +99,26 @@ test('guide 3 carries the full risk line, and "bulk" only there', () => {
   expect(text).toContain(line);
   expect(text.replace(line, '')).not.toMatch(/\bbulk\b/i);
 });
+
+const guideText = (path: string) => squash(pageAt(path).root.querySelector('[data-section="guide"]')!.text);
+
+test('guide 6 carries the risk line and the honest-page link, and no inferred reassurance', () => {
+  const path = '/guides/why-whatsapp-restricts-numbers/';
+  const text = guideText(path);
+  expect(text).toContain('WhatsApp can restrict any number that sends bulk or automated messages, with any tool.');
+  const links = pageAt(path)
+    .root.querySelectorAll('[data-section="guide"] .guide-body a[href]')
+    .map((a) => a.getAttribute('href'));
+  expect(links).toContain('/how-naradwa-connects/');
+  expect(text).not.toContain('not the problem WhatsApp describes');
+  // "restrict" throughout; "ban" only inside a quoted source.
+  expect(text).not.toMatch(/\bbans may come\b/i);
+});
+
+test('guide 5 puts no research phrase in owners\' mouths', () => {
+  expect(guideText('/guides/employee-leaves-whatsapp-chats/')).not.toContain('Owners put it');
+});
+
+test('guide 4 makes no market claim about firms', () => {
+  expect(guideText('/guides/manage-whatsapp-groups-as-a-team/')).not.toContain('In many firms');
+});
