@@ -6,6 +6,7 @@ import Checks from '../ui/Checks.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Section from '../ui/Section.astro';
 import Split from '../ui/Split.astro';
+import PicBox from './PicBox.astro';
 ---
 
 <Section id="pocket" tone="paper">
@@ -20,8 +21,8 @@ import Split from '../ui/Split.astro';
         'Tap an alert and the chat opens.',
       ]}
     />
-    <div slot="visual" class="phone reveal">
-      <PhoneFrame />
+    <div slot="visual" class="reveal">
+      <PicBox class="phone"><PhoneFrame /></PicBox>
     </div>
   </Split>
 </Section>
@@ -30,7 +31,5 @@ import Split from '../ui/Split.astro';
   .phone {
     display: grid;
     justify-items: center;
-    overflow-x: clip;
-    overflow-clip-margin: var(--gutter);
   }
 </style>

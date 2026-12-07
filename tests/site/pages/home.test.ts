@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { answer } from '../../../src/data/answers';
 import { site } from '../../../src/site.config';
@@ -37,11 +39,39 @@ describe('home words', () => {
     expect(heroText).toContain('Keep your number and your groups. Link by scanning a QR code.');
   });
 
-  test('the groups heading is exact', () => {
-    const h2 = home().root.querySelector('[data-section="groups"] h2')!;
-    expect(squash(h2.text)).toBe(
-      'All your customer groups, organised, even when several of your numbers are in the same group.',
+  test('the groups heading is exact, and the line under it opens with the rest of chapter 18\'s line', () => {
+    const groups = home().root.querySelector('[data-section="groups"]')!;
+    expect(squash(groups.querySelector('h2')!.text)).toBe('All your customer groups, organised.');
+    const lede = squash(groups.querySelector('.section-head .lede')!.text);
+    expect(lede.startsWith('Even when several of your numbers are in the same group.')).toBe(true);
+    expect(lede.split(' ').length, `lede words: ${lede}`).toBeLessThanOrEqual(20);
+  });
+
+  test('every line under a headline is at most 20 words', () => {
+    for (const p of home().root.querySelectorAll('main .lede')) {
+      const words = squash(p.text).split(' ').length;
+      expect(words, squash(p.text)).toBeLessThanOrEqual(20);
+    }
+  });
+
+  test('the waiting line says what the product does: an alert past your limit, then a mark', () => {
+    expect(text()).not.toContain('Each chat shows how long the customer has waited');
+    expect(text()).toContain(
+      "Wait past your limit and the chat's owner gets an alert. From then on the chat shows how many minutes the customer has waited.",
     );
+  });
+
+  test('the page\'s own words do not repeat a fact: worries asides 1 and 3 are gone, pillar 2 has no private-note line', () => {
+    const worries = squash(home().root.querySelector('[data-section="worries"]')!.text);
+    expect(worries).not.toContain('The new person reads every message and private note');
+    expect(worries).not.toContain('Every chat carries one name');
+    const pillars = squash(home().root.querySelector('[data-section="pillars"]')!.text);
+    expect(pillars).not.toContain('private note and an @mention');
+  });
+
+  test('the reassurance line is a lede', () => {
+    const p = home().root.querySelector('[data-section="hero"] .hero-after p')!;
+    expect(p.classList.contains('lede')).toBe(true);
   });
 
   test('the three pillars are named', () => {
@@ -66,6 +96,28 @@ describe('home words', () => {
     const s = squash(home().root.querySelector('[data-section="we-run-on-it"]')!.text);
     expect(s).toContain('Our own company runs on NaradWa every day.');
     if (!site.show.chatIsDemo) expect(s).not.toMatch(/answered from NaradWa|answers you from NaradWa/);
+  });
+
+  test('the claims file follows the pictures as they are now', () => {
+    const claims = readFileSync('docs/claims/home.md', 'utf8');
+    expect(claims).not.toMatch(/NOT PROVEN/);
+    expect(claims).not.toMatch(/writing a note|Imran was mentioned|0 waiting|Waiting 0|2 open orders|due on the last invoice/);
+    expect(claims).toMatch(/only after a waiting alert/);
+    expect(claims).toMatch(/"You:"/);
+    expect(claims).toMatch(/leaves the Open list/);
+    expect(claims).toMatch(/Gets access to this chat/);
+    expect(claims).toMatch(/unpaid · 2 invoices this year/);
+  });
+
+  test('the page adds no global style and no clipping or wrapping rules around the pictures', () => {
+    const dir = 'src/components/home';
+    const files = ['src/pages/index.astro', ...readdirSync(dir).map((f) => join(dir, f))];
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).not.toMatch(/is:global/);
+      expect(src, f).not.toMatch(/overflow(-x)?:\s*(clip|hidden)/);
+      expect(src, f).not.toMatch(/overflow-clip-margin|overflow-wrap|word-break/);
+    }
   });
 
   test('the closing card has the spec line', () => {

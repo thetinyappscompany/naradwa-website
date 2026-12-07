@@ -41,18 +41,3 @@ const questionsTone = site.show.industries ? 'paper' : 'bone';
   <Closing page={page} />
 </Base>
 
-<style is:global>
-  /* With very large text on a 320 px phone, a long word in a big headline ("organised,", "number.")
-     breaks instead of pushing the page sideways. Nothing changes while the words fit. */
-  main :is(h1, h2, h3),
-  main [data-section='closing'] a {
-    overflow-wrap: anywhere;
-  }
-  /* The closing card's side padding is in rem, so at 200% text on a 320 px phone it leaves the
-     buttons no room. Capped in px it is unchanged at normal text sizes. Reported for the kit. */
-  @media (max-width: 639.98px) {
-    main [data-section='closing'] .closing {
-      padding-inline: min(var(--space-5), 24px);
-    }
-  }
-</style>

@@ -62,7 +62,6 @@ const photo = { text: shown(f.photo, 'founder photo'), placeholder: isPlaceholde
     inline-size: 7.5rem;
     aspect-ratio: 1;
     border-radius: var(--radius-card);
-    overflow: clip;
     display: grid;
     place-items: center;
     padding: var(--space-3);
@@ -77,6 +76,7 @@ const photo = { text: shown(f.photo, 'founder photo'), placeholder: isPlaceholde
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+    border-radius: inherit;
   }
   .photo:has(img) {
     padding: 0;

@@ -1,23 +1,23 @@
 ---
-// Home, section "groups": customer groups get their own headline space. The heading and the
-// picture carry the shared-group fact (one chat, "Reply as"); the words add what else groups do,
-// so the "groups" answer under Questions is not said twice.
+// Home, section "groups": customer groups get their own headline space. The heading and the line
+// under it are chapter 18's line, split in two (controller's ruling); the checks name other things
+// groups do, and the picture shows one group shared by two of our numbers with "Reply as".
 import GroupList from '../mock/GroupList.astro';
 import Checks from '../ui/Checks.astro';
 import Section from '../ui/Section.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import Split from '../ui/Split.astro';
+import PicBox from './PicBox.astro';
 ---
 
 <Section id="groups" tone="paper">
-  <SectionHead label="Customer groups">
-    All your customer groups, organised, even when several of your numbers are in the same group.
+  <SectionHead
+    label="Customer groups"
+    lede="Even when several of your numbers are in the same group. Each group is a chat in the shared inbox."
+  >
+    All your customer groups, <em>organised</em>.
   </SectionHead>
   <Split weight="text">
-    <p class="lede">
-      Dealer groups, site groups, one group for each client. Each one is a chat in the shared inbox, and the team
-      handles it like any other.
-    </p>
     <Checks
       items={[
         'Every message shows which person in the group sent it.',
@@ -26,19 +26,14 @@ import Split from '../ui/Split.astro';
       ]}
     />
     <p class="more"><a href="/whatsapp-group-management/">How NaradWa handles customer groups</a></p>
-    <div slot="visual" class="pic reveal">
-      <GroupList />
+    <div slot="visual" class="reveal">
+      <PicBox><GroupList /></PicBox>
     </div>
   </Split>
 </Section>
 
 <style>
-  /* A picture: with very large text it may be cut at the edge, never push the page sideways. */
-  .pic {
-    overflow-x: clip;
-    overflow-clip-margin: var(--gutter);
-  }
-  /* A tap target of at least 44 px for the one link. */
+  /* A tap target of at least 44 px for the link. */
   .more a {
     display: inline-flex;
     align-items: center;

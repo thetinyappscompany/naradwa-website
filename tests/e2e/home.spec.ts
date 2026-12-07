@@ -84,3 +84,63 @@ test('with the trades switched on, who-for shows five cards to the trade pages',
     '/for/logistics/',
   ]);
 });
+
+test('at 1280 px the groups heading is at most two lines', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page);
+  const { h, lh } = await page.locator('[data-section="groups"] h2').evaluate((el) => ({
+    h: el.getBoundingClientRect().height,
+    lh: parseFloat(getComputedStyle(el).lineHeight),
+  }));
+  expect(h).toBeLessThanOrEqual(2.1 * lh);
+});
+
+/** Everything that reaches past the right edge, and whether a focusable scroll box (not a clip) holds it. */
+async function pastTheEdge(page: Page) {
+  return page.evaluate(() => {
+    const bad: string[] = [];
+    for (const el of document.querySelectorAll('main *')) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.right <= innerWidth + 1) continue;
+      let a = el.parentElement;
+      let held = false;
+      while (a && a !== document.body) {
+        const ox = getComputedStyle(a).overflowX;
+        if (ox === 'auto' || ox === 'scroll') {
+          held = a.tabIndex >= 0 && a.scrollWidth > a.clientWidth;
+          break;
+        }
+        // A frozen mock-up's own frame (inside the page's picture box) may crop its own parts; that is
+        // the mock-up's, reported to the controller, not a clip the page adds (the source test checks that).
+        if ((ox === 'clip' || ox === 'hidden') && a.closest('[data-pic-box]')) {
+          held = true;
+          break;
+        }
+        a = a.parentElement;
+      }
+      if (!held) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)}`);
+    }
+    return bad;
+  });
+}
+
+test('at 320 px with 200% text the page does not scroll sideways, and every wide picture scrolls in its own box', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page);
+  await page.addStyleTag({ content: 'html{font-size:200%}' });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await pastTheEdge(page)).toEqual([]);
+});
+
+test('at normal text sizes no picture box scrolls and none takes a tab stop', async ({ page }) => {
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    const boxes = await page.locator('[data-pic-box]').evaluateAll((els) =>
+      els.map((e) => ({ scrolls: e.scrollWidth > e.clientWidth, tab: e.getAttribute('tabindex') })),
+    );
+    expect(boxes.length).toBeGreaterThan(0);
+    for (const b of boxes) expect(b, `at ${width} px`).toEqual({ scrolls: false, tab: null });
+  }
+});
