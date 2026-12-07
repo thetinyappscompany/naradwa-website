@@ -6,7 +6,7 @@ export const site = {
   supportHours: 'TODO:hours',
   founder: { name: 'TODO:founder-name', role: 'Founder', photo: 'TODO:founder-photo', note: 'TODO:founder-note' },
   show: { prices: false, trial: false, stories: false, chatIsDemo: false,
-          industries: false,                   // Task 18 switches this on when the five pages exist
+          industries: true,                    // the five pages at /for/<trade>/ (Task 18)
           trust: { gstInvoice: false, supportHours: false, dataLocation: false, madeInIndia: false } },
   trialUrl: 'https://my.naradwa.com/',         // used only when show.trial is on
   analytics: { provider: 'none' },             // the tool is chosen at go-live (docs/go-live.md)

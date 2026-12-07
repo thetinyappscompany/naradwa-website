@@ -34,4 +34,46 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { guides };
+// One industry page per trade (/for/<id>/). The file name is the last part of the trade's path
+// in TRADES (src/data/nav.ts); every word of the page lives in the front matter.
+const industries = defineCollection({
+  loader: glob({ base: './src/content/industries', pattern: '*.md' }),
+  schema: z.object({
+    /** The <title> without the brand; with " | NaradWa" added it stays within 60 characters. */
+    title: z.string().refine((t) => (t + BRAND_SUFFIX).length <= 60, {
+      message: 'title plus " | NaradWa" must be at most 60 characters',
+    }),
+    h1: z.string().min(1),
+    /** The meta description, also printed under the h1: 50 to 160 characters, at most 20 words. */
+    description: z
+      .string()
+      .min(50)
+      .max(160)
+      .refine((d) => d.split(/\s+/).length <= 20, { message: 'description must be at most 20 words' }),
+    /** The page's short name: it goes into the typed WhatsApp message, e.g. "Distributors page". */
+    waLabel: z.string().endsWith(' page'),
+    /** The trade as it reads inside a sentence, e.g. "distributors", "CA firms". */
+    who: z.string().min(1),
+    order: z.number(),
+    /** The trade's own words for its pain. */
+    pain: z.array(z.string().min(1)).min(2).max(4),
+    /** The line under the example's heading: what the chat shows, at most 20 words. */
+    exampleNote: z.string().refine((d) => d.split(/\s+/).length <= 20, { message: 'at most 20 words' }),
+    /** The example chat. Hinglish bubbles carry lang: hi-Latn. */
+    chat: z
+      .array(
+        z.object({
+          from: z.enum(['customer', 'us']),
+          who: z.string().optional(),
+          text: z.string().min(1),
+          lang: z.literal('hi-Latn').optional(),
+        }),
+      )
+      .min(2),
+    features: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string() })).min(3).max(4),
+    /** Only where the research describes a group habit for the trade. */
+    groups: z.string().optional(),
+  }),
+});
+
+export const collections = { guides, industries };

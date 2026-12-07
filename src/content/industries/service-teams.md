@@ -1,0 +1,38 @@
+---
+title: WhatsApp for service teams with client groups
+h1: Client groups where no request gets *buried*.
+description: A shared WhatsApp inbox for firms with a group per client. Each group gets an owner and a waiting clock.
+waLabel: Service teams page
+who: service teams
+order: 2
+pain:
+  - Every client has a group, with people from both sides writing at once.
+  - A request sits unanswered until the client escalates.
+  - Someone scrolls through WhatsApp late at night, looking for what the team missed.
+exampleNote: Two people from the client write in their group. Vikram owns the group's chat and answers for the team.
+chat:
+  - from: customer
+    who: Neha, client
+    text: Team, the AC in our third floor meeting room is still not working.
+  - from: customer
+    who: Arjun, client
+    text: Kal client visit hai, aaj hi theek ho jana chahiye.
+    lang: hi-Latn
+  - from: us
+    who: Vikram
+    text: Our technician reaches by 3 pm today. I will post an update in this group once it is fixed.
+features:
+  - title: An alert before the client escalates
+    text: When a client has waited 10 minutes, the chat's owner gets an alert that reads "Neha has waited 10 minutes". At 30 minutes the admins hear too. You can change both times.
+    icon: hourglass
+  - title: Flags on the message that matters
+    text: Flag a client's message in a busy group by hand, or let a word like "urgent" flag it by itself. The Flagged filter lists every one.
+    icon: flag
+  - title: Private notes inside the group's chat
+    text: Write a private note in the client's chat and @mention a teammate. Only your team sees it, and the teammate gets an alert.
+    icon: lock-simple
+  - title: A ticket from a message
+    text: If you use Helpdesk, turn a client's message into a ticket with its file attached. Replies to the client still go from the inbox.
+    icon: ticket
+groups: When a new account manager joins, add them to up to 10 client groups in one go. NaradWa adds them one group at a time, and the bell tells you how many groups it reached.
+---
