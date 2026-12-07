@@ -81,3 +81,14 @@ test('no element skips the banned-words check except a source site name', () => 
   const allowed = page().root.querySelectorAll('[data-sources] .seen [data-ns-skip]');
   expect(skipped.length).toBe(allowed.length);
 });
+
+test('no word says a tool or habit protects a number or makes it safe (R44)', () => {
+  const main = page().root.querySelector('main')!.text.replace(/\s+/g, ' ');
+  // A quoted source may say what it says; a sentence that denies safety is allowed.
+  const unquoted = main.replace(/[“"][^”"]*[”"]/g, ' ');
+  const sentences = unquoted.split(/(?<=[.!?])\s+/);
+  const bad = sentences.filter(
+    (s) => /\bprotect|\bsafe(ty|ly)?\b/i.test(s) && !/\b(no|not|never|none|nothing)\b/i.test(s),
+  );
+  expect(bad).toEqual([]);
+});
