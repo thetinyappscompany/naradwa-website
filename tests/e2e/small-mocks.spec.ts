@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { bigText, cutBoxes, pastTheEdge } from './reach';
 
 // The six supporting mock-ups, each on its own lab page (Task 10).
 
@@ -369,3 +370,10 @@ for (const name of ['waiting-board', 'presence-card', 'record-flow', 'group-list
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 }
+
+test('lit lines: at 320 px with 200% text a long word wraps, so nothing reaches past the screen', async ({ page }) => {
+  await bigText(page, '/lab/lit-lines/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await pastTheEdge(page)).toEqual([]);
+  expect(await cutBoxes(page)).toEqual([]);
+});

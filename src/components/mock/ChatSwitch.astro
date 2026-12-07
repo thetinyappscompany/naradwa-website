@@ -16,6 +16,7 @@ const panel = `${uid}-panel`;
 ---
 
 <div class="cs" data-mock="switch" data-mode="after">
+  <div class="cs-scroll" data-label="The comparison, scrolls sideways">
   <Tray>
     <div class="cs-card">
       <div class="cs-tabs" role="tablist" aria-label="Compare">
@@ -76,10 +77,13 @@ const panel = `${uid}-panel`;
       </div>
     </div>
   </Tray>
+  </div>
 </div>
 
 <script>
   import '../../scripts/chat-switch.ts';
+  import { watchScrollBoxes } from '../../scripts/scroll-box';
+  watchScrollBoxes(document.querySelectorAll<HTMLElement>('.cs-scroll'));
 </script>
 
 <style>
@@ -126,6 +130,28 @@ const panel = `${uid}-panel`;
       padding-inline: var(--space-1);
       font-size: var(--text-xs);
     }
+  }
+
+  /* Very large text on a narrow phone (the card narrower than 15 rem, which is 240 px at normal text,
+     so never at normal sizes): the picture keeps the phone layout it has at 17.5 rem and its frame
+     scrolls sideways inside .cs-scroll, so every part stays within reach. The script gives the frame
+     a tab stop and a name only while it scrolls. */
+  @container (max-width: 15rem) {
+    .cs-scroll {
+      overflow-x: auto;
+    }
+    .cs-scroll > :global(.tray) {
+      min-inline-size: 17.5rem;
+    }
+    /* The scroll box does the holding now, so the frame's own clip is not needed (nothing in it is
+       wider than the frame, and the card has no background to show past its corners). */
+    .cs-scroll :global(.tray-in) {
+      overflow: visible;
+    }
+  }
+  .cs-scroll:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
   }
 
   .cs-card {

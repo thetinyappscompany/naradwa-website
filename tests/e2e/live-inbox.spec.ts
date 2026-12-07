@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { bigText, cutBoxes, pastTheEdge } from './reach';
 
 // The live inbox on its lab page: a chat arrives, gets an owner, a private note, an answer, and is resolved.
 const URL = '/lab/live-inbox/';
@@ -275,4 +276,32 @@ test.describe('reduced motion', () => {
     const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
+});
+
+// Very large text on the narrowest phone: nothing of the inbox is cut off out of reach.
+test.describe('at 320 px with 200% text', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('the finished picture and the assign menu are all reachable, and the page does not scroll sideways', async ({ page }) => {
+    await bigText(page, URL);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await pastTheEdge(page)).toEqual([]);
+    // The assign menu, shown as it is in the story's second step.
+    await inbox(page).locator('[data-pop]').evaluate((el) => el.classList.add('is-open'));
+    await page.waitForTimeout(400);
+    expect(await pastTheEdge(page)).toEqual([]);
+    expect(await cutBoxes(page)).toEqual([]);
+  });
+});
+
+test('at normal text sizes the picture never scrolls and takes no tab stop', async ({ page }) => {
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(URL);
+    const extra = await inbox(page).evaluate((el) =>
+      [el, ...el.querySelectorAll('*')].filter(
+        (e) => (e.scrollWidth > e.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX)) || e.getAttribute('tabindex') === '0',
+      ).length,
+    );
+    expect(extra, `at ${width} px`).toBe(0);
+  }
 });
