@@ -65,6 +65,18 @@ export function websiteJsonLd(): object {
   };
 }
 
+/** The product as software. No offers and no rating: the site names no price and shows no review. */
+export function softwareJsonLd(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: BRAND,
+    url: HOME,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Android, iOS',
+  };
+}
+
 export function breadcrumbJsonLd(trail: { name: string; path: string }[]): object {
   return {
     '@context': 'https://schema.org',

@@ -14,7 +14,7 @@ import SectionHead from '../components/ui/SectionHead.astro';
 import Shot from '../components/ui/Shot.astro';
 import Split from '../components/ui/Split.astro';
 import Steps from '../components/ui/Steps.astro';
-import { breadcrumbJsonLd } from '../lib/seo';
+import { breadcrumbJsonLd, softwareJsonLd } from '../lib/seo';
 
 import inbox from '../assets/shots/inbox.png';
 import chatNote from '../assets/shots/chat-note.png';
@@ -31,7 +31,7 @@ const page = 'Product';
   description="Follow one customer chat through NaradWa: the shared inbox, owners, private notes, saved replies, groups, routine messages and the phone app."
   path="/product/"
   page={page}
-  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Product tour', path: '/product/' }])]}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Product tour', path: '/product/' }]), softwareJsonLd()]}
 >
   <Section id="intro">
     <PageHero

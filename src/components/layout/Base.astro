@@ -59,6 +59,9 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <link rel="canonical" href={url} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#eef0e7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-serif" preload={[{ weight: 800, style: 'normal' }]} />
     <Font cssVariable="--font-sans" preload={[{ weight: 400, style: 'normal' }]} />
 

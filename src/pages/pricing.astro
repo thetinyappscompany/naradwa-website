@@ -11,7 +11,7 @@ import Section from '../components/ui/Section.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import Sources from '../components/ui/Sources.astro';
 import TrustLines from '../components/ui/TrustLines.astro';
-import { breadcrumbJsonLd } from '../lib/seo';
+import { breadcrumbJsonLd, softwareJsonLd } from '../lib/seo';
 import { site } from '../site.config';
 
 const page = 'Pricing';
@@ -24,7 +24,7 @@ const seen = new Date('2026-12-06');
   description="NaradWa's price depends on your team. Tell us how many people reply to customers and how many WhatsApp numbers you use, and we will tell you."
   path={path}
   page={page}
-  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }])]}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }]), softwareJsonLd()]}
 >
   <Section id="talk">
     <PageHero
