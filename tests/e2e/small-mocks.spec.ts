@@ -103,6 +103,17 @@ test.describe('scripts off', () => {
     const sr = await page.locator('[data-mock="waiting-board"] .sr-only').textContent();
     expect(sr).not.toMatch(/Kavya Reddy 4 minutes/);
   });
+
+  // The product's row has no owner's name, and its number chip reads the number's own name.
+  test('waiting board rows carry no owner name, and the number chips read Support and Sales', async ({ page }) => {
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/lab/waiting-board/');
+      const rows = page.locator('[data-mock="waiting-board"] [data-row]');
+      for (const text of await rows.allTextContents()) expect(text, `at ${width} px`).not.toMatch(/Rohit|Ananya(?! alerted)/);
+      await expect(rows.locator('[data-number]')).toHaveText(['Support', 'Sales', 'Sales']);
+    }
+  });
   test('lit lines are readable with scripts off', async ({ page }) => {
     await page.goto('/lab/lit-lines/');
     const words = page.locator('[data-mock="lit-lines"] [data-word]');

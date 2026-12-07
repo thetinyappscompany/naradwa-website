@@ -12,8 +12,8 @@ import Icon from '../ui/Icon.astro';
 interface Row {
   initials: string;
   name: string;
+  /** The number chip: the number's own name, as the product's row shows it. */
   number: string;
-  owner?: string;
   alert?: string;
   /** Minutes waited when the board starts. */
   start: number;
@@ -27,9 +27,9 @@ const AHEAD = 3; // the finished picture is 3 steps into the run: the third row 
 
 // The finished picture is at 11:52 AM: each last message is that many minutes earlier.
 const rows: Row[] = [
-  { initials: 'KR', name: 'Kavya Reddy', number: 'Support number', owner: 'Rohit', start: 1, time: '11:48 AM', tone: 'saf' },
-  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales number', owner: 'Ananya', start: 4, time: '11:45 AM', tone: 'forest' },
-  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales number', alert: 'Ananya alerted', start: 7, time: '11:42 AM', tone: 'plain' },
+  { initials: 'KR', name: 'Kavya Reddy', number: 'Support', start: 1, time: '11:48 AM', tone: 'saf' },
+  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales', start: 4, time: '11:45 AM', tone: 'forest' },
+  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales', alert: 'Ananya alerted', start: 7, time: '11:42 AM', tone: 'plain' },
 ];
 
 /** The pill's words: only once the first alert has gone, as the product shows it. */
@@ -38,7 +38,7 @@ const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
 
 <div class="board" data-mock="waiting-board" data-limit={LIMIT}>
   <p class="sr-only">
-    Picture: three customer chats waiting for a reply. Kavya Reddy wrote at 11:48 AM and Dr. Farah Khan at 11:45 AM.
+    Picture: three customer chats waiting for a reply, on the Support and Sales numbers. Kavya Reddy wrote at 11:48 AM and Dr. Farah Khan at 11:45 AM.
     Greenleaf Agro wrote at 11:42 AM and has now waited 10 minutes, the limit, so Ananya is alerted and the chat shows
     an amber hourglass with 10 min.
   </p>
@@ -56,13 +56,7 @@ const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
           <span class:list={['av', `av-${r.tone}`]}>{r.initials}</span>
           <b class="name">{r.name}</b>
           <span class="time" data-time>{r.time}</span>
-          <span class="number">{r.number}</span>
-          {r.owner && (
-            <span class="own">
-              <span class="mini">{r.owner[0]}</span>
-              {r.owner}
-            </span>
-          )}
+          <span class="number" data-number>{r.number}</span>
           {r.alert && (
             <span class="alert" data-alert>
               <Icon name="bell-ringing" size={14} />
@@ -100,8 +94,8 @@ const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
     line-height: 1.35;
   }
 
-  /* A narrow card (the usual case, one of three side by side): the owner drops out and the alert
-     takes the place of the number line. Every row keeps the same height, so nothing shifts. */
+  /* A narrow card (the usual case, one of three side by side): the alert takes the place of the
+     number chip. Every row keeps the same height, so nothing shifts. */
   .row {
     --wait-w: calc(var(--space-8) + var(--space-2));
     max-inline-size: none; /* base.css caps a list item at the reading measure */
@@ -153,15 +147,19 @@ const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* The product's number chip (chapter 04, Line 3): the number's own name. */
   .number {
     grid-area: sub;
-    color: var(--muted);
+    justify-self: start;
+    max-inline-size: 100%;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--bone);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-2);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .own {
-    display: none;
   }
   .alert {
     grid-area: sub;
@@ -216,7 +214,9 @@ const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
     transform: none;
   }
 
-  /* A wide board: the sample's one-line rows, with the owner (or the alert) in its own column. */
+  /* A wide board: the sample's one-line rows, with the alert in its own column. The product's row
+     has no owner's name, so none is drawn. "Ananya alerted" is the story's caption of the alert
+     (the product tells Ananya by bell and push, chapter 09), not a mark of the product's row. */
   @container (min-width: 30rem) {
     .row {
       grid-template-columns: var(--space-6) minmax(0, 1fr) auto var(--wait-w);
@@ -224,31 +224,12 @@ const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
         'av name tag time'
         'av sub tag pill';
     }
-    .own {
-      grid-area: tag;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      color: var(--ink-2);
-      font-weight: 500;
-    }
     .alert {
       grid-area: tag;
     }
     .row[data-late] .number {
       opacity: 1;
     }
-  }
-  .mini {
-    inline-size: var(--space-5);
-    block-size: var(--space-5);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--bone);
-    box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--ink);
-    font-weight: 600;
   }
 
   @media (prefers-reduced-motion: no-preference) {
