@@ -98,6 +98,51 @@ describe.each(ids)('/for/%s/', (id) => {
   });
 });
 
+test('groups appear exactly where the research describes a group habit', () => {
+  const want: Record<string, boolean> = {
+    distributors: true,
+    'service-teams': true,
+    'ca-firms': true,
+    'real-estate': false,
+    logistics: false,
+  };
+  for (const id of ids) {
+    const has = pageAt(`/for/${id}/`).root.querySelector('[data-section="groups"]') !== null;
+    expect(has, id).toBe(want[id]);
+  }
+});
+
+// Every Hinglish bubble, by its opening words. These carry lang="hi-Latn"; no other bubble does.
+const HINGLISH: Record<string, string[]> = {
+  distributors: ['Namaste. 20 carton', 'Payment Rs 45,000'],
+  'service-teams': ['Kal client visit hai'],
+  'ca-firms': ['Maine Form 16', 'Achha, Monday ko'],
+  'real-estate': ['Hi, Wakad wale 2BHK'],
+  logistics: ['Jebel Ali wala container', 'Theek hai, thanks'],
+};
+
+test.each(ids)('/for/%s/: each Hinglish bubble, and only those, is marked hi-Latn', (id) => {
+  const bubbles = pageAt(`/for/${id}/`).root.querySelectorAll('[data-chat] .bubble');
+  const marked = bubbles.filter((b) => b.getAttribute('lang') === 'hi-Latn').map((b) => squash(b.text));
+  expect(marked.length, 'marked bubbles').toBe(HINGLISH[id].length);
+  for (const start of HINGLISH[id]) expect(marked.some((t) => t.startsWith(start)), start).toBe(true);
+});
+
+// The headline and the line under it say what the product does, never an outcome promise.
+const PROMISE = /\bnever\b|nothing is missed|do(es)? not slip|gets? buried|confirmed twice|every\b.*\banswered/i;
+
+test.each(ids)('/for/%s/: the h1 and the line under it make no outcome promise', (id) => {
+  const root = pageAt(`/for/${id}/`).root;
+  const h1 = squash(root.querySelector('h1')!.text);
+  const lede = squash(root.querySelector('[data-section="pain"] .lede')!.text);
+  expect(h1).not.toMatch(PROMISE);
+  expect(lede).not.toMatch(PROMISE);
+});
+
+test('no feature icon draws a currency sign (the rupee glyph is banned)', () => {
+  for (const id of ids) expect(front(id), id).not.toMatch(/icon:\s*currency-/);
+});
+
 test('no two industry pages share more than 40% of their sentences', () => {
   const sets = ids.map((id) => [id, sentences(`/for/${id}/`)] as const);
   for (let i = 0; i < sets.length; i++) {

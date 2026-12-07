@@ -38,10 +38,22 @@ for (const width of [980, 1024]) {
       const actions = header.querySelector('.actions')!;
       const items = [...nav.querySelectorAll(':scope > ul > li > a, summary')];
       const buttons = [...actions.querySelectorAll('a')];
-      const lineHeight = (el: Element) => parseFloat(getComputedStyle(el).lineHeight) || 24;
+      // The number of lines a label's own text takes: distinct tops of its text's line boxes.
+      const lines = (el: Element) => {
+        const tops: number[] = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          if (!n.textContent!.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const r of range.getClientRects()) if (r.width > 0) tops.push(r.top);
+        }
+        tops.sort((a, b) => a - b);
+        return tops.filter((t, i) => i === 0 || t - tops[i - 1] > 6).length;
+      };
       return {
-        labels: items.map((el) => ({ text: el.textContent!.trim(), h: box(el).height, line: lineHeight(el) })),
-        buttons: buttons.map((el) => ({ text: el.textContent!.trim(), h: box(el).height })),
+        labels: items.map((el) => ({ text: el.textContent!.trim(), lines: lines(el) })),
+        buttons: buttons.map((el) => ({ text: el.textContent!.trim(), lines: lines(el) })),
         tops: items.map((el) => Math.round(box(el).top)),
         brandRight: box(brand).right,
         navLeft: box(nav).left,
@@ -52,16 +64,32 @@ for (const width of [980, 1024]) {
       };
     });
     expect(r.labels.map((l) => l.text)).toContain("Who it's for");
-    for (const l of r.labels) expect(l.h, `"${l.text}" wraps`).toBeLessThan(l.line * 2 + 16);
+    for (const l of r.labels) expect(l.lines, `"${l.text}" wraps`).toBe(1);
     expect(new Set(r.tops).size, 'menu items on one row').toBe(1);
     expect(r.brandRight).toBeLessThanOrEqual(r.navLeft);
     expect(r.navRight).toBeLessThanOrEqual(r.actionsLeft);
     expect(r.actionsRight).toBeLessThanOrEqual(width);
-    const [demo, wa] = r.buttons;
-    expect(Math.abs(demo.h - wa.h), 'both buttons on one line').toBeLessThan(2);
+    expect(r.buttons).toHaveLength(2);
+    for (const b of r.buttons) expect(b.lines, `"${b.text}" wraps`).toBe(1);
     expect(r.scroll).toBeLessThanOrEqual(0);
   });
 }
+
+test.describe('at 1280 px', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test('every industry h1 is at most two lines', async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'a desktop width check');
+    for (const id of TRADES) {
+      await page.goto(`/for/${id}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const { h, line } = await page.locator('h1').evaluate((el) => ({
+        h: el.getBoundingClientRect().height,
+        line: parseFloat(getComputedStyle(el).lineHeight),
+      }));
+      expect(h / line, `${id}: lines in the h1`).toBeLessThan(2.5);
+    }
+  });
+});
 
 test('no sideways scroll on any industry page', async ({ page }) => {
   for (const id of TRADES) {

@@ -4,11 +4,11 @@ Written to product version 0.10.3. The Chapter column names the product-document
 
 | Claim | Chapter |
 |---|---|
-| Each client group gets an owner and a waiting clock (lede). | 06-groups, "Group chats in the inbox" (status, assignee, waiting clock) |
-| After 10 minutes the chat's owner gets an alert "{name} has waited 10 minutes"; at 30 minutes the admins; both times can be changed. | 09-automation-and-bulk, "Waiting timers and escalations (\"Customer is waiting\")" (first alert after 10 minutes to the owner, second after 30 to the admins, both changeable; the alert reads "{name} has waited N minutes") |
+| H1: Each client group is a chat with an owner. | 06-groups, "Group chats in the inbox" (a group is a chat with status, assignee and waiting clock); 04-inbox-and-chats, "Assignment" |
+| Once an admin switches on the waiting alert, the assigned teammate gets "{name} has waited 10 minutes"; at 30 minutes the admins; both times can be changed. | 09-automation-and-bulk, "Waiting timers and escalations (\"Customer is waiting\")" (the card is set up by admins; first alert after 10 minutes to the owner, second after 30 to the admins, both changeable; the alert reads "{name} has waited N minutes") |
 | Flag a client's message by hand, or a keyword like "urgent" flags it by itself; the Flagged filter lists them. | 04-inbox-and-chats, "Flags" (By hand, By keyword; the Flagged pill filters the list) |
 | A private note in the chat with an @mention; only the team sees it and the teammate gets an alert. | 05-messaging, "Private notes and @mentions" |
 | With Helpdesk, a client's message becomes a ticket with its file attached; replies still go from the inbox. | 10-integrations, "Create a Helpdesk ticket from a chat or a message" |
-| Add a new person to up to 10 client groups in one go; NaradWa adds them one group at a time and the bell says how many it reached. | 06-groups, "Add people (one group) and Add to groups (one person, many groups)" (at most 10 groups a run; bell "… was added to 7 of 8 groups") |
+| Add a new person to up to 10 client groups in one go, wherever your number is a group admin; NaradWa adds them one group at a time and the bell says how many it reached. | 06-groups, "Add people (one group) and Add to groups (one person, many groups)" (at most 10 groups a run; bell "… was added to 7 of 8 groups"); "Manage group (group admin actions)" (the acting number must be an admin of the group) |
 | (chat) In a group, each customer's name shows above their messages; the reply shows the teammate's name. | 05-messaging, "The conversation view and message bubbles" |
-| (chat) One person owns the group's chat. | 04-inbox-and-chats, "Assignment"; 06-groups, "Group chats in the inbox" |
+| (chat) A teammate answers in the group under his own name. | 05-messaging, "The conversation view and message bubbles" |

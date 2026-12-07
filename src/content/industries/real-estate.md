@@ -1,14 +1,14 @@
 ---
 title: WhatsApp inbox for real estate sales teams
 h1: When an agent leaves, the buyer's chat *stays*.
-description: For real estate sales teams. Every lead on your company WhatsApp number gets an owner, and follow-ups do not slip.
+description: For real estate brokers and builders' sales teams, from the first enquiry to the site visit.
 waLabel: Real estate page
 who: real estate teams
 order: 4
 pain:
-  - Leads from portals and ads land on WhatsApp, and agents answer from their own phones.
+  - Leads from portals and ads arrive on WhatsApp, and agents reply from their personal phones.
   - Follow-ups slip when newer leads come in.
-  - We pay for leads and cannot see who answered them, or when.
+  - We pay for leads and cannot see who answered.
 exampleNote: A lead writes late on Friday. Karan picks up the same chat first thing on Saturday.
 chat:
   - from: customer
@@ -23,15 +23,15 @@ chat:
     text: Good morning, Rahul. The 2BHK starts at Rs 72 lakh. Saturday at 11 am works for a site visit. Shall I book it?
 features:
   - title: New leads shared out
-    text: Every new chat gets an owner by itself, in turn or to the least busy agent. Agents marked Away are skipped.
+    text: Once an admin turns on auto-assign, each new chat goes to an agent in turn, or to the least busy one. Agents marked Away are skipped.
     icon: users-three
   - title: A reply at night
-    text: Outside business hours a lead gets an automatic reply that says when you open. The chat still waits for a person in the morning.
+    text: Switch on the out-of-hours reply, and a lead who writes after closing is told when you open. The chat still waits for a person in the morning.
     icon: moon
   - title: Follow-ups at the time you promised
     text: Promise a call after the site visit and schedule the message there and then. It goes from your number at that time, under your name.
     icon: clock-clockwise
-  - title: When an agent leaves
-    text: Remove them from NaradWa and their open chats become unassigned, ready for someone else. The buyer keeps writing to the same company number.
+  - title: Hand over the chats
+    text: Remove a person from NaradWa and their open chats become unassigned, ready for you to give to someone else.
     icon: user-minus
 ---

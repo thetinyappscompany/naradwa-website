@@ -4,11 +4,11 @@ Written to product version 0.10.3. The Chapter column names the product-document
 
 | Claim | Chapter |
 |---|---|
-| Client chats on the firm's number, each with an owner (lede). | 04-inbox-and-chats, "Assignment" |
+| H1: Chase every client's papers from one inbox (one shared inbox for the firm's numbers). | 01-product-overview, "What NaradWa is" |
 | Every message searchable; type a word and NaradWa finds it in every chat you can see; private notes are found too. | 04-inbox-and-chats, "Search" (messages by their words, only chats the person may see, includes private notes) |
 | A reminder set to repeat, e.g. on the 1st of every month; each one goes from the firm's number at its time. | 05-messaging, "Repeating messages" (every 1 to 24 months on a day of the month) |
-| Mark a chat Urgent and the Priority sort puts it at the top; it stays Urgent until someone changes it. | 04-inbox-and-chats, "Priority" |
+| Mark a chat Urgent; with the Priority sort on, Urgent chats come first in your list, under pinned chats; it stays Urgent until someone changes it. | 04-inbox-and-chats, "Priority" |
 | Each client group is one chat in the inbox with an owner and a status. | 06-groups, "Group chats in the inbox" |
-| One message to many groups, one group at a time, with a record of which groups got it. | 09-automation-and-bulk, "Group messages (one message to many groups)" |
+| Someone allowed to send bulk messages can post one notice to up to 25 groups at a time, one group after another, with a record of which groups got it. | 09-automation-and-bulk, "Group messages (one message to many groups)" (who: "May send bulk messages"; at most 25 groups per run; one group at a time per number; a record of which groups got it) |
 | (chat, line under the heading) Snooze until Monday; the chat comes back by itself. | 04-inbox-and-chats, "Snooze" ("Next Monday, 9:00 AM"; a job sets it back to Open) |
 | (chat) The reply shows the teammate's name. | 05-messaging, "The conversation view and message bubbles" |

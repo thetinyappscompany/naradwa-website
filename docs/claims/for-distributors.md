@@ -4,13 +4,13 @@ Written to product version 0.10.3. The Chapter column names the product-document
 
 | Claim | Chapter |
 |---|---|
-| Each chat on your number has an owner; nothing is confirmed twice (lede). | 04-inbox-and-chats, "Assignment"; 05-messaging, "Typing and \"who is here\"" |
-| Each chat is assigned to one person; everyone else sees who has it. | 04-inbox-and-chats, "Assignment" (assignee shown on the top bar) |
-| Teammates see who is typing in a chat, so two people do not answer the same customer. | 05-messaging, "Typing and \"who is here\"" |
+| H1: Every dealer order on WhatsApp gets an owner (a chat is assigned to one person). | 04-inbox-and-chats, "Assignment" |
+| Give a dealer's chat to one person from its top bar. | 04-inbox-and-chats, "Assignment" (assignee pill on the top bar) |
+| Before anyone else replies, they see who is viewing or typing in the chat. | 05-messaging, "Typing and \"who is here\"" |
 | Each reply shows the teammate who sent it. (chat too: "Asha" under the reply) | 05-messaging, "The conversation view and message bubbles" (the line under each of our bubbles) |
 | The chat's activity shows who assigned it and who resolved it, and when. | 04-inbox-and-chats, "Chat activity trail" |
-| A dealer's voice note or photo lands in the chat; anyone who can see the chat opens it with one click. | 05-messaging, "Downloading received media (auto-download is off)"; "Photos, videos, audio and documents" |
+| A dealer's voice note or photo arrives as a placeholder; one click downloads it, then it plays or opens. | 05-messaging, "Downloading received media (auto-download is off)" (placeholder, one tap downloads; a voice note downloads and then plays; a photo opens in a viewer) |
 | With ERPNext connected, the unpaid amount sits beside the chat; orders and invoices are one click away. | 07-contacts-and-people, "Contact panel in the inbox (chat details)" (Outstanding tile); "Contact page (the contact hub)" (Customer card: orders, invoices) |
-| Dealer groups sit in the same inbox as one-to-one chats, and each group has an owner. | 06-groups, "Group chats in the inbox"; 04-inbox-and-chats, "Assignment" (a group is one chat with one assignee) |
+| Dealer groups sit in the same inbox as one-to-one chats. | 06-groups, "Group chats in the inbox" |
 | When someone @mentions your number in a group, the message is flagged. | 04-inbox-and-chats, "Flags" (By mention) |
-| (chat) A dealer writes to the company number and the chat's owner replies in it. | 04-inbox-and-chats, "Assignment"; 05-messaging, "The conversation view and message bubbles" |
+| (chat) A dealer writes to the company number and a teammate replies in the chat, under her name. | 04-inbox-and-chats, "Assignment"; 05-messaging, "The conversation view and message bubbles" |

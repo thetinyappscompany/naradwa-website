@@ -1,14 +1,14 @@
 ---
 title: WhatsApp inbox for CA and tax firms
 h1: Chase every client's papers from *one inbox*.
-description: "For CA and tax firms: client chats on the firm's WhatsApp number, each with an owner, and every message searchable."
+description: For CA, tax and compliance firms whose clients send documents and questions on the firm's WhatsApp number.
 waLabel: CA firms page
 who: CA firms
 order: 3
 pain:
-  - Requests for documents and reminders bury the client's real questions.
-  - In filing season the firm's WhatsApp never stops, and juniors reply from their own phones.
-  - Nobody can find the document a client says was sent.
+  - Document requests and reminders bury the real conversations.
+  - Filing season brings overload, and staff often use their personal numbers.
+  - A client says a document was sent, and nobody can find it.
 exampleNote: Pooja answers Mrs Kulkarni, then snoozes the chat until Monday. On Monday morning it comes back by itself.
 chat:
   - from: customer
@@ -33,7 +33,7 @@ features:
     text: Write a reminder once and set it to repeat, for example on the 1st of every month. Each one goes from your firm's number at its time.
     icon: repeat
   - title: Urgent clients first
-    text: Mark a client's chat Urgent and the Priority sort puts it at the top of everyone's list. It stays Urgent until someone changes it.
+    text: Mark a client's chat Urgent. With the Priority sort on, Urgent chats come first in your list, under any pinned chats. It stays Urgent until someone changes it.
     icon: arrow-fat-up
-groups: If you keep a group per client, each group is one chat in the inbox with an owner and a status. A notice for all your client groups can go as one message to many groups, one group at a time, with a record of which groups got it.
+groups: If you keep a group per client, each group is one chat in the inbox with an owner and a status. Someone allowed to send bulk messages can post one notice to up to 25 client groups at a time, one group after another, with a record of which groups got it.
 ---
