@@ -20,7 +20,7 @@ This guide sets out what WhatsApp's own pages say about restricted numbers, and 
 
 WhatsApp's help page on automated messaging puts it in one line: "Our products are not intended for bulk or automated messaging." Its Terms of Service list bulk messaging, auto-messaging and auto-dialing among the uses that are not allowed.
 
-The same help page says restrictions may come from "machine-learning classifiers", and that "receiving many messages at once will not result in an account ban."
+The same help page says bans may come from "machine-learning classifiers", and that "receiving many messages at once will not result in an account ban."
 
 ## Does the tool you use matter?
 
@@ -42,4 +42,4 @@ These habits lower the chance of a restriction. None of them makes a number safe
 
 NaradWa links your number the way WhatsApp Web does. It is not the official WhatsApp Business API. It is an unofficial connection, and its own linking screen says so.
 
-NaradWa is built for conversations with customers. Its automatic messages are paced, limited per day and quiet at night, and one switch pauses them all. If WhatsApp says a number is restricted, NaradWa flags it, stops its automatic messages and warns your team. The page on how NaradWa connects describes each of these in full.
+NaradWa is built for conversations with customers. Its automatic messages are paced, limited per day and quiet at night, and one switch pauses them all. If WhatsApp says a number is restricted, NaradWa flags it, stops its automatic messages and warns your team. None of these measures makes a number safe. The page on [how NaradWa connects](/how-naradwa-connects/) describes each of them in full.

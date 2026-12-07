@@ -18,7 +18,7 @@ Whether a salesperson's chats go with them depends on where the chats were. Here
 
 ## Chats on the employee's own phone
 
-If customers wrote to the salesperson's own number, those chats are on that person's phone, not on a company number. NaradWa works only with the numbers your company links to it, so it cannot bring them back. The lasting fix is to have customers write to a company number from the start.
+If customers wrote to the salesperson's own number and that number was never linked to NaradWa, those chats are on that person's phone, not on a company number. NaradWa works only with the numbers your company links to it, so it cannot bring back chats from a number it never had. The lasting fix is to have customers write to a company number from the start.
 
 ## Chats on the office phone
 
@@ -49,6 +49,6 @@ In NaradWa, your team works chats from their own logins, so nobody's phone holds
 
 When someone leaves, you remove them from NaradWa. From then on they cannot use the inbox. Their messages, notes and history stay, and their open chats become unassigned, so you can give each one to someone else. Each chat keeps its history and a trail of who assigned and resolved it, so the next person can read what was said before they reply.
 
-If a salesperson's own number was linked to NaradWa and you unlink it, every chat that number had stays in the inbox, readable and searchable. New replies from that number stop until it is linked again.
+It is different if the salesperson's own number was linked to NaradWa. When you unlink it, every chat that number had stays in the inbox, readable and searchable. New replies from that number stop until it is linked again.
 
 To see where chats are kept and who on your team can see them, read [how NaradWa connects to WhatsApp](/how-naradwa-connects/). If several people share one number today, start with [how several people can use one WhatsApp Business number](/guides/whatsapp-business-multiple-users/).

@@ -111,8 +111,8 @@ test('guide 6 carries the risk line and the honest-page link, and no inferred re
     .map((a) => a.getAttribute('href'));
   expect(links).toContain('/how-naradwa-connects/');
   expect(text).not.toContain('not the problem WhatsApp describes');
-  // "restrict" throughout; "ban" only inside a quoted source.
-  expect(text).not.toMatch(/\bbans may come\b/i);
+  // What is attributed to WhatsApp's help page keeps the source's word.
+  expect(text).toContain('bans may come from');
 });
 
 test('guide 5 puts no research phrase in owners\' mouths', () => {

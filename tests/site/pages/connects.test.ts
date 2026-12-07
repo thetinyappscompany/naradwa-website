@@ -82,13 +82,41 @@ test('no element skips the banned-words check except a source site name', () => 
   expect(skipped.length).toBe(allowed.length);
 });
 
+// Ruling R44: no word says a tool or a habit protects a number or makes it safe.
+const WATCHED = /\b(protect\w*|safe|safely|safety|safeguard\w*|guarantee\w*)\b/i;
+const DENIAL = /\b(cannot|can't|can’t|does not|doesn't|doesn’t|won't|won’t|never|no|none|not)\b/i;
+
+/** Sentences that use a watched word with no denial before it. Each unit is one element's text. */
+function unguarded(units: string[]): string[] {
+  const bad: string[] = [];
+  for (const unit of units) {
+    // A quoted source may say what it says.
+    const text = unit.replace(/\s+/g, ' ').replace(/[“"][^”"]*[”"]/g, ' ').trim();
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      const hit = WATCHED.exec(sentence);
+      if (!hit) continue;
+      const before = sentence.slice(0, hit.index);
+      if (!DENIAL.test(before)) bad.push(sentence);
+    }
+  }
+  return bad;
+}
+
+test('the R44 guard: catches claims, allows denials and quotes', () => {
+  expect(unguarded(['Three habits that protect your number'])).toHaveLength(1);
+  expect(unguarded(['what we and you each do to protect your number.'])).toHaveLength(1);
+  expect(unguarded(['Built-in safeguards keep you covered'])).toHaveLength(1);
+  expect(unguarded(['It is safe, not risky.'])).toHaveLength(1);
+  expect(unguarded(['this cannot make your number safe'])).toEqual([]);
+  expect(unguarded(['None of these measures makes a number safe.'])).toEqual([]);
+  expect(unguarded(['WhatsApp says “keep your number safe”.'])).toEqual([]);
+});
+
 test('no word says a tool or habit protects a number or makes it safe (R44)', () => {
-  const main = page().root.querySelector('main')!.text.replace(/\s+/g, ' ');
-  // A quoted source may say what it says; a sentence that denies safety is allowed.
-  const unquoted = main.replace(/[“"][^”"]*[”"]/g, ' ');
-  const sentences = unquoted.split(/(?<=[.!?])\s+/);
-  const bad = sentences.filter(
-    (s) => /\bprotect|\bsafe(ty|ly)?\b/i.test(s) && !/\b(no|not|never|none|nothing)\b/i.test(s),
-  );
-  expect(bad).toEqual([]);
+  // Headings and ledes have no full stop, so every element is checked on its own.
+  const units = page()
+    .root.querySelectorAll('main :is(h1, h2, h3, h4, p, li, td, th, dt, dd, figcaption, blockquote)')
+    .map((el) => el.text);
+  expect(units.length).toBeGreaterThan(0);
+  expect(unguarded(units)).toEqual([]);
 });
