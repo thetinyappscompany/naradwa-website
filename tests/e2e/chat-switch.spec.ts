@@ -38,6 +38,30 @@ test.describe('scripts off', () => {
     await expect(tab(page, 'With NaradWa')).toHaveAttribute('aria-selected', 'true');
     await expect(tab(page, 'One office phone')).toHaveAttribute('aria-selected', 'false');
   });
+
+  test('the finished NaradWa side shows the owner and no waiting count', async ({ page }) => {
+    await page.goto(URL);
+    const head = root(page).locator('.cs-head');
+    await expect(head.locator('.cs-sub .is-after')).toHaveText('Sales number, assigned to Divya');
+    await expect(head.locator('.cs-tally .is-after')).toHaveCount(0);
+    await expect(head.locator('.cs-tally .is-before')).toHaveText(/27 unread/);
+    await expect(root(page).locator('[data-say="after"]')).not.toContainText('waiting');
+  });
+});
+
+// The product never writes "0 waiting" (chapter 04, Filters: only the status pill shows a number).
+test('no waiting count on either side, over a whole loop', async ({ page }) => {
+  await started(page);
+  // One loop is two flips of 3.8 s; sample every 200 ms for that and one second more.
+  const end = Date.now() + 8_600;
+  const modes = new Set<string>();
+  while (Date.now() < end) {
+    const seen = await root(page).evaluate((el) => ({ mode: el.getAttribute('data-mode') ?? '', text: el.textContent ?? '' }));
+    modes.add(seen.mode);
+    expect(seen.text).not.toMatch(/waiting/i);
+    await page.waitForTimeout(200);
+  }
+  expect([...modes].sort()).toEqual(['after', 'before']);
 });
 
 test('it flips by itself', async ({ page }) => {

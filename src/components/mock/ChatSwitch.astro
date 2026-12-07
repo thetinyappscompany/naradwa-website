@@ -32,7 +32,7 @@ const panel = `${uid}-panel`;
         <p class="sr-only" data-say="after">
           With NaradWa: the same chat from Meera Textiles comes in on the Sales number and is assigned to Divya. The team
           leaves a private note asking Imran to confirm the dispatch. Divya replies at 10:44 that the order leaves at 5 pm
-          today and tracking is on its way. No chat is waiting.
+          today and tracking is on its way.
         </p>
 
         <div class="cs-pic" aria-hidden="true">
@@ -45,9 +45,10 @@ const panel = `${uid}-panel`;
                 <span class="is-after">Sales number, assigned to Divya</span>
               </span>
             </div>
+            {/* The office phone's unread pile. The NaradWa side shows nothing here: the product writes
+                no "0 waiting" (only the inbox's status pill carries a number). */}
             <span class="cs-stack cs-tally">
               <span class="cs-bad is-before"><Icon name="warning" size={14} /> 27 unread</span>
-              <span class="cs-good is-after"><Icon name="check-circle" size={14} /> 0 waiting</span>
             </span>
           </div>
 
@@ -84,7 +85,7 @@ const panel = `${uid}-panel`;
 <style>
   /* Sizes run on a 4 px grid (--u) in rem, so the picture grows with the reader's text size.
      One green is mixed from tokens, not a new hue: a light forest wash (--_wash) for team
-     bubbles, avatars and the good badge. Soft yellow is the private note's own colour, used inside this mock-up only. */
+     bubbles and avatars. Soft yellow is the private note's own colour, used inside this mock-up only. */
   .cs {
     --u: var(--space-1);
     --_wash: color-mix(in srgb, var(--forest) 13%, var(--paper));
@@ -254,10 +255,6 @@ const panel = `${uid}-panel`;
   .cs-bad {
     background: var(--saf-soft);
     color: var(--ink-2);
-  }
-  .cs-good {
-    background: var(--_wash);
-    color: var(--forest);
   }
 
   .cs-field {
