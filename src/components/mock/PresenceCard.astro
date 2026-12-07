@@ -1,15 +1,16 @@
 ---
-// Who is in the chat right now: "Rohit is viewing", then "Rohit is writing a note", then the note
-// itself, which the customer never sees (sample A, the presence card). Server-rendered in its
-// finished state (the note showing); src/scripts/presence-card.ts plays the loop when motion is
-// allowed and the card is on screen.
+// Who is in the chat right now: the line under the chat's top bar reads "Rohit is viewing" (the
+// product's own presence line, chapter 05), and a private note from Rohit arrives under it, which the
+// customer never sees. The product sends no typing signal while a private note is written, so the
+// line never changes. Server-rendered in its finished state (line and note showing);
+// src/scripts/presence-card.ts plays the loop when motion is allowed and the card is on screen.
 import Icon from '../ui/Icon.astro';
 ---
 
 <div class="presence" data-mock="presence-card">
   <p class="sr-only">
-    Picture: a chat with the customer Arjun Nair, who asks to pay next month. Rohit is viewing the chat, then
-    writes a private note: "@Imran can we give him 30 days credit?" The customer never sees the note.
+    Picture: a chat with the customer Arjun Nair, who asks to pay next month. Rohit is viewing the chat. A
+    private note from Rohit asks @Imran: "can we give him 30 days credit?" The customer never sees the note.
   </p>
   <div class="panel" aria-hidden="true">
     <div class="head">
@@ -19,8 +20,7 @@ import Icon from '../ui/Icon.astro';
     </div>
     <p class="msg">Can I pay for this lot next month?<small>11:05</small></p>
     <p class="status">
-      <span data-status>Imran was mentioned</span>
-      <span class="dots" data-dots hidden><i></i><i></i><i></i></span>
+      <span data-status>Rohit is viewing</span>
     </p>
     <div class="note" data-note>
       <small><Icon name="lock-simple" size={13} /> Private note from Rohit</small>
@@ -126,19 +126,6 @@ import Icon from '../ui/Icon.astro';
     block-size: var(--space-5);
     color: var(--soft);
   }
-  .dots {
-    display: inline-flex;
-    gap: var(--space-1);
-  }
-  .dots[hidden] {
-    display: none;
-  }
-  .dots i {
-    inline-size: calc(var(--space-1) * 1.25);
-    block-size: calc(var(--space-1) * 1.25);
-    border-radius: 50%;
-    background: currentColor;
-  }
   .note {
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius);
@@ -162,8 +149,7 @@ import Icon from '../ui/Icon.astro';
   .note b {
     font-weight: 600;
   }
-  .presence[data-step='0'] .note,
-  .presence[data-step='1'] .note {
+  .presence[data-step='0'] .note {
     opacity: 0;
     transform: translateY(var(--space-2));
   }
@@ -173,30 +159,6 @@ import Icon from '../ui/Icon.astro';
       transition:
         opacity var(--dur) var(--ease),
         transform var(--dur) var(--ease);
-    }
-    .dots i {
-      animation: dot calc(var(--dur) * 2) var(--ease) infinite;
-    }
-    .dots i:nth-child(2) {
-      animation-delay: calc(var(--stagger) * 4);
-    }
-    .dots i:nth-child(3) {
-      animation-delay: calc(var(--stagger) * 8);
-    }
-    .presence[data-paused] .dots i {
-      animation-play-state: paused;
-    }
-  }
-  @keyframes dot {
-    0%,
-    60%,
-    100% {
-      opacity: 0.25;
-      transform: none;
-    }
-    30% {
-      opacity: 1;
-      transform: translateY(calc(-1 * var(--space-1)));
     }
   }
 </style>

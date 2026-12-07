@@ -155,18 +155,36 @@ test.describe('reduced motion', () => {
     await page.goto('/lab/presence-card/');
     const card = page.locator('[data-mock="presence-card"]');
     await expect(card.locator('[data-note]')).toHaveCSS('opacity', '1');
+    await expect(card.locator('[data-status]')).toHaveText('Rohit is viewing');
     await expect(card.locator('[data-note]')).toContainText('can we give him 30 days credit?');
   });
 });
 
-test('presence card moves from viewing to writing a note to the note', async ({ page }) => {
+test('presence card shows viewing, then the private note', async ({ page }) => {
   await page.goto('/lab/presence-card/');
   const card = page.locator('[data-mock="presence-card"]');
   await card.scrollIntoViewIfNeeded();
   const status = card.locator('[data-status]');
+  const note = card.locator('[data-note]');
   await expect(status).toHaveText('Rohit is viewing');
-  await expect(status).toHaveText('Rohit is writing a note', { timeout: 5000 });
-  await expect(card.locator('[data-note]')).toHaveCSS('opacity', '1', { timeout: 6000 });
+  await expect(note).toHaveCSS('opacity', '1', { timeout: 6000 });
+  await expect(status).toHaveText('Rohit is viewing');
+});
+
+test('presence card never says writing a note or was mentioned', async ({ page }) => {
+  await page.goto('/lab/presence-card/');
+  const card = page.locator('[data-mock="presence-card"]');
+  await card.scrollIntoViewIfNeeded();
+  const seen: string[] = [];
+  // One loop is 2200 + 4200 ms; sample for the loop plus one second.
+  for (let i = 0; i < 38; i++) {
+    seen.push((await card.innerText()).replace(/\s+/g, ' '));
+    await page.waitForTimeout(200);
+  }
+  const all = seen.join(' | ');
+  expect(all).not.toContain('writing a note');
+  expect(all).not.toContain('was mentioned');
+  expect(all).toContain('Rohit is viewing');
 });
 
 test('every mock-up gives a text equivalent and hides its picture from screen readers', async ({ page }) => {
@@ -199,6 +217,8 @@ test('no mock-up pushes the page sideways', async ({ page }) => {
 
 for (const name of ['waiting-board', 'presence-card', 'record-flow', 'group-list', 'phone-frame', 'lit-lines']) {
   test(`axe finds no serious or critical issue on /lab/${name}/`, async ({ page }) => {
+    // The finished picture is what is checked; a loop caught mid-fade is a moment of motion, not the page's text.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/lab/${name}/`);
     await expect(page.locator(`[data-mock="${name}"]`)).toHaveCount(1);
     await page.evaluate(() => document.fonts.ready);
