@@ -41,7 +41,7 @@ const {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
     /* The side padding is in rem, so large text would eat a 320 px card. 7.5vw is 24 px at 320 px,
-       so at normal text size nothing changes; at 200% text it caps the padding at 24 px. */
+       so at normal text size the padding is unchanged from 320 px up; at 200% text it caps at 24 px. */
     padding: var(--space-7) min(var(--space-5), 7.5vw);
     border-radius: var(--radius-tray);
     background: var(--forest);

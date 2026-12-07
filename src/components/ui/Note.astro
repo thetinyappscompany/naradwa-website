@@ -36,6 +36,7 @@ const { title, tone = 'plain', icon } = Astro.props;
     color: var(--ink);
   }
   .note-body {
+    /* A long word breaks instead of widening the note (and the grid track it sits in) at large text. */
     overflow-wrap: anywhere;
     min-inline-size: 0;
   }

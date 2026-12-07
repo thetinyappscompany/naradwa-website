@@ -275,6 +275,19 @@ test('the closing card and long headlines fit a 320 px screen at 200% text', asy
     if (h) h.textContent = 'All your customer groups, organised, even when several of your numbers are in the same group.';
   });
   await settle(page);
+  // The buttons sit inside the card (1 px tolerance).
+  const inside = await page.evaluate(() => {
+    const card = document.querySelector('[data-section="closing"] .closing')!.getBoundingClientRect();
+    return [...document.querySelectorAll('[data-section="closing"] .closing a, [data-section="closing"] .closing button')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { what: (el.textContent ?? '').trim(), left: r.left - card.left, right: card.right - r.right };
+    });
+  });
+  expect(inside.length).toBe(2);
+  for (const b of inside) {
+    expect(b.left, `${b.what}: inside the card on the left`).toBeGreaterThanOrEqual(-1);
+    expect(b.right, `${b.what}: inside the card on the right`).toBeGreaterThanOrEqual(-1);
+  }
   // Compare with the constant 320: the phone project's innerWidth can grow to whatever the page needs.
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const edges = await page.evaluate(() => {
