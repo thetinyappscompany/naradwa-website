@@ -5,7 +5,6 @@ import ChatSwitch from '../mock/ChatSwitch.astro';
 import Icon from '../ui/Icon.astro';
 import PageHero from '../ui/PageHero.astro';
 import Section from '../ui/Section.astro';
-import PicBox from './PicBox.astro';
 
 interface Props {
   page: string;
@@ -21,7 +20,7 @@ const { page } = Astro.props;
     lede="On one office phone, nobody knows. NaradWa gives every chat an owner, a status and a history."
   >
     <Fragment slot="title">Who replied to <em>this</em> customer?</Fragment>
-    <PicBox><ChatSwitch /></PicBox>
+    <ChatSwitch />
     <p slot="after" class="lede reassure">
       <Icon name="qr-code" size={20} />
       <span>Keep your number and your groups. Link by scanning a QR code.</span>

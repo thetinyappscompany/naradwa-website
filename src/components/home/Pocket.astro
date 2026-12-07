@@ -4,9 +4,9 @@
 import PhoneFrame from '../mock/PhoneFrame.astro';
 import Checks from '../ui/Checks.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import PicBox from './PicBox.astro';
 import Section from '../ui/Section.astro';
 import Split from '../ui/Split.astro';
-import PicBox from './PicBox.astro';
 ---
 
 <Section id="pocket" tone="paper">
@@ -22,7 +22,7 @@ import PicBox from './PicBox.astro';
       ]}
     />
     <div slot="visual" class="reveal">
-      <PicBox class="phone"><PhoneFrame /></PicBox>
+      <PicBox class="phone" label="The phone picture, scrolls sideways"><PhoneFrame /></PicBox>
     </div>
   </Split>
 </Section>

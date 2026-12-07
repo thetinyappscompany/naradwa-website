@@ -1,8 +1,10 @@
 ---
-// The box a home mock-up sits in. At normal sizes it is a plain block: it clips nothing, passes no
-// text rule into the picture and takes no tab stop. Only when the picture is wider than the box (a
-// reader's very large text on a narrow phone) does it scroll sideways, so every part of the picture
-// can still be reached; then it also takes a tab stop, so keyboard users can scroll it too.
+// The box a home mock-up sits in, for a picture that can be wider than the screen (GroupList's open
+// "Reply as" menu at very large text on a narrow phone). At normal sizes it is a plain block: it clips
+// nothing, passes no text rule into the picture and takes no tab stop. When the reader's text is so
+// large that the box is narrower than 15 rem, CSS alone lets its inside scroll sideways, so every part
+// of the picture can be reached with scripts off too; the script adds a tab stop and a name only
+// while it truly scrolls (src/scripts/scroll-box.ts).
 interface Props {
   class?: string;
   /** What the box holds, read out only while it scrolls. */
@@ -12,49 +14,31 @@ interface Props {
 const { class: extra, label = 'Picture, scrolls sideways' } = Astro.props;
 ---
 
-<div class:list={['pic-box', extra]} data-pic-box data-label={label}>
-  <slot />
+<div class:list={['pic-box', extra]} data-pic-box>
+  <div class="pic-in" data-pic-in data-label={label}><slot /></div>
 </div>
 
 <script>
-  // Watch each box; mark it as scrolling (and focusable) only while its picture is wider than it.
-  const boxes = document.querySelectorAll<HTMLElement>('[data-pic-box]');
-  const check = (box: HTMLElement) => {
-    box.removeAttribute('data-scrolls');
-    const wide = box.scrollWidth > box.clientWidth + 1;
-    if (wide) {
-      box.setAttribute('data-scrolls', '');
-      box.tabIndex = 0;
-      box.setAttribute('role', 'group');
-      box.setAttribute('aria-label', box.dataset.label ?? '');
-    } else {
-      box.removeAttribute('tabindex');
-      box.removeAttribute('role');
-      box.removeAttribute('aria-label');
-    }
-  };
-  // The box and its picture are both watched; either one changing size re-checks the box.
-  const ro = new ResizeObserver((entries) =>
-    entries.forEach((e) => {
-      const box = (e.target as HTMLElement).closest<HTMLElement>('[data-pic-box]');
-      if (box) check(box);
-    }),
-  );
-  boxes.forEach((box) => {
-    ro.observe(box);
-    const inner = box.firstElementChild;
-    if (inner) ro.observe(inner);
-  });
+  import { watchScrollBoxes } from '../../scripts/scroll-box';
+  watchScrollBoxes(document.querySelectorAll<HTMLElement>('[data-pic-in]'));
 </script>
 
 <style>
   .pic-box {
+    container-type: inline-size;
     min-inline-size: 0;
   }
-  .pic-box[data-scrolls] {
+  /* 15 rem is 240 px at normal text, narrower than any phone's column, so this only ever applies when
+     the text is very large for the screen. The script's data-scrolls covers anything in between. */
+  @container (max-width: 15rem) {
+    .pic-in {
+      overflow-x: auto;
+    }
+  }
+  .pic-in[data-scrolls] {
     overflow-x: auto;
   }
-  .pic-box[data-scrolls]:focus-visible {
+  .pic-in:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }

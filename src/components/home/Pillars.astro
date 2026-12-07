@@ -1,15 +1,15 @@
 ---
 // Home, section "pillars": chapter 18's three pillars, each a heading beside one small mock-up.
 // Alternating splits, never three equal cards. The words name what the worries above did not:
-// statuses, snooze and flags; who is viewing, teammates and the trail; tickets, leads and records.
+// statuses, snooze and flags; bringing in a teammate and the trail; tickets, leads and records.
 import PresenceCard from '../mock/PresenceCard.astro';
 import RecordFlow from '../mock/RecordFlow.astro';
 import WaitingBoard from '../mock/WaitingBoard.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import PicBox from './PicBox.astro';
 import Section from '../ui/Section.astro';
 import SectionHead from '../ui/SectionHead.astro';
 import Split from '../ui/Split.astro';
-import PicBox from './PicBox.astro';
 ---
 
 <Section id="pillars">
@@ -26,7 +26,7 @@ import PicBox from './PicBox.astro';
         chat until Monday and it comes back by itself. Flag the message that still needs an answer.
       </p>
       <div slot="visual" class="reveal">
-        <PicBox><WaitingBoard /></PicBox>
+        <PicBox label="The waiting picture, scrolls sideways"><WaitingBoard /></PicBox>
       </div>
     </Split>
 
@@ -34,11 +34,11 @@ import PicBox from './PicBox.astro';
       <Eyebrow>02</Eyebrow>
       <h3>The team works as one</h3>
       <p>
-        Teammates see who else is viewing a chat, so two people do not answer at once. Bring in a teammate to see one
-        chat without handing it over. The activity trail shows who assigned, flagged or resolved it, and when.
+        Bring in a teammate to see one chat without handing it over. The activity trail shows who assigned, flagged or
+        resolved it, and when.
       </p>
       <div slot="visual" class="reveal">
-        <PicBox><PresenceCard /></PicBox>
+        <PresenceCard />
       </div>
     </Split>
 
@@ -54,7 +54,7 @@ import PicBox from './PicBox.astro';
         <a href="/product/">The full product tour</a>
       </p>
       <div slot="visual" class="reveal">
-        <PicBox><RecordFlow /></PicBox>
+        <PicBox label="The records picture, scrolls sideways"><RecordFlow /></PicBox>
       </div>
     </Split>
   </div>

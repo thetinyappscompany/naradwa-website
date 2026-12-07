@@ -2,7 +2,6 @@
 // Home, section "worries": the three lines of the design document's section 6, each lighting up as
 // it is read, each with a short answer. The answers say how, not what the pillars below repeat.
 import LitLines from '../mock/LitLines.astro';
-import PicBox from './PicBox.astro';
 import Section from '../ui/Section.astro';
 import SectionHead from '../ui/SectionHead.astro';
 
@@ -10,13 +9,13 @@ const lines = [
   {
     text: 'When a salesperson leaves, the chats stay with the company.',
     asideTitle: 'Your history, kept',
-    aside: 'Give their chats to someone else, with every message still in them.',
+    aside: 'Give their chats to a teammate, and no customer has to explain again.',
     icon: 'vault',
   },
   {
     text: 'When a customer waits, you see it before they complain.',
     asideTitle: 'Waiting timer and alerts',
-    aside: "Wait past your limit and the chat's owner gets an alert. From then on the chat shows how many minutes the customer has waited.",
+    aside: "When a customer waits past your limit, the chat's owner gets an alert. From then on the chat shows how many minutes the customer has waited.",
     icon: 'hourglass-medium',
   },
   {
@@ -30,6 +29,6 @@ const lines = [
 
 <Section id="worries" tone="paper">
   <SectionHead label="What changes">What changes when every chat has an <em>owner</em></SectionHead>
-  <PicBox label="The three lines, scroll sideways"><LitLines lines={lines} /></PicBox>
+  <LitLines lines={lines} />
 </Section>
 

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import { bigText, cutBoxes, pastTheEdge } from './reach';
 
 // The home page, from the lab build (the same page as the release build, plus lab pages).
 
@@ -95,50 +96,51 @@ test('at 1280 px the groups heading is at most two lines', async ({ page }) => {
   expect(h).toBeLessThanOrEqual(2.1 * lh);
 });
 
-/** Everything that reaches past the right edge, and whether a focusable scroll box (not a clip) holds it. */
-async function pastTheEdge(page: Page) {
-  return page.evaluate(() => {
-    const bad: string[] = [];
-    for (const el of document.querySelectorAll('main *')) {
-      const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.right <= innerWidth + 1) continue;
-      let a = el.parentElement;
-      let held = false;
-      while (a && a !== document.body) {
-        const ox = getComputedStyle(a).overflowX;
-        if (ox === 'auto' || ox === 'scroll') {
-          held = a.tabIndex >= 0 && a.scrollWidth > a.clientWidth;
-          break;
-        }
-        // A frozen mock-up's own frame (inside the page's picture box) may crop its own parts; that is
-        // the mock-up's, reported to the controller, not a clip the page adds (the source test checks that).
-        if ((ox === 'clip' || ox === 'hidden') && a.closest('[data-pic-box]')) {
-          held = true;
-          break;
-        }
-        a = a.parentElement;
-      }
-      if (!held) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)}`);
-    }
-    return bad;
-  });
-}
-
-test('at 320 px with 200% text the page does not scroll sideways, and every wide picture scrolls in its own box', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await open(page);
-  await page.addStyleTag({ content: 'html{font-size:200%}' });
-  await page.waitForTimeout(300);
+test('at 320 px with 200% text the page does not scroll sideways, and nothing is cut off out of reach', async ({ page }) => {
+  await bigText(page, '/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await pastTheEdge(page)).toEqual([]);
+  // PhoneFrame is checked on its own below (a known fault in that frozen mock-up, reported).
+  expect(await cutBoxes(page, 'main', '[data-mock="phone-frame"]')).toEqual([]);
+});
+
+// Known fault, reported to the controller: PhoneFrame's screen keeps its phone shape and crops its own
+// inside (the filter row, and the rows and tab bar below) at 200% text. It is a frozen mock-up that
+// this task may not edit; the controller rules on it. Remove fixme once PhoneFrame fits.
+test.fixme('at 320 px with 200% text the phone picture cuts nothing off', async ({ page }) => {
+  await bigText(page, '/');
+  expect(await cutBoxes(page, '[data-mock="phone-frame"]')).toEqual([]);
+});
+
+test.describe('scripts off', () => {
+  test.use({ javaScriptEnabled: false });
+  test('at 320 px with 200% text a wide picture still scrolls in its own box, by CSS alone', async ({ page }) => {
+    await bigText(page, '/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const boxes = await page.locator('[data-pic-box] [data-pic-in]').evaluateAll((els) =>
+      els.map((e) => ({ wide: e.scrollWidth > e.clientWidth + 1, ox: getComputedStyle(e).overflowX })),
+    );
+    expect(boxes.some((b) => b.wide)).toBe(true);
+    for (const b of boxes.filter((b) => b.wide)) expect(b.ox).toBe('auto');
+  });
+});
+
+test('the worries lines need no sideways box, and each line is read once', async ({ page }) => {
+  await open(page);
+  const worries = page.locator('[data-section="worries"]');
+  expect(await worries.locator('[data-pic-box]').count()).toBe(0);
+  const lines = await worries.locator('[data-line] .big .sr-only').allTextContents();
+  expect(lines.length).toBe(3);
+  const snap = await worries.ariaSnapshot();
+  for (const line of lines) expect(snap.split(line.trim()).length - 1, line).toBe(1);
 });
 
 test('at normal text sizes no picture box scrolls and none takes a tab stop', async ({ page }) => {
   for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await open(page);
-    const boxes = await page.locator('[data-pic-box]').evaluateAll((els) =>
-      els.map((e) => ({ scrolls: e.scrollWidth > e.clientWidth, tab: e.getAttribute('tabindex') })),
+    const boxes = await page.locator('[data-pic-box] [data-pic-in]').evaluateAll((els) =>
+      els.map((e) => ({ scrolls: e.scrollWidth > e.clientWidth + 1, tab: e.getAttribute('tabindex') })),
     );
     expect(boxes.length).toBeGreaterThan(0);
     for (const b of boxes) expect(b, `at ${width} px`).toEqual({ scrolls: false, tab: null });

@@ -4,7 +4,6 @@
 import LiveInbox from '../mock/LiveInbox.astro';
 import Section from '../ui/Section.astro';
 import SectionHead from '../ui/SectionHead.astro';
-import PicBox from './PicBox.astro';
 ---
 
 <Section id="see-it-work">
@@ -15,7 +14,7 @@ import PicBox from './PicBox.astro';
     One chat, from <em>hello</em> to resolved
   </SectionHead>
   <div class="inbox reveal">
-    <PicBox><LiveInbox /></PicBox>
+    <LiveInbox />
   </div>
 </Section>
 

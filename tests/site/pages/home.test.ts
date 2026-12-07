@@ -57,7 +57,7 @@ describe('home words', () => {
   test('the waiting line says what the product does: an alert past your limit, then a mark', () => {
     expect(text()).not.toContain('Each chat shows how long the customer has waited');
     expect(text()).toContain(
-      "Wait past your limit and the chat's owner gets an alert. From then on the chat shows how many minutes the customer has waited.",
+      "When a customer waits past your limit, the chat's owner gets an alert. From then on the chat shows how many minutes the customer has waited.",
     );
   });
 
@@ -67,6 +67,20 @@ describe('home words', () => {
     expect(worries).not.toContain('Every chat carries one name');
     const pillars = squash(home().root.querySelector('[data-section="pillars"]')!.text);
     expect(pillars).not.toContain('private note and an @mention');
+  });
+
+  test('worries aside 1 says what its heading does not, and only worries aside 3 says teammates see each other', () => {
+    const worries = squash(home().root.querySelector('[data-section="worries"]')!.text);
+    expect(worries).not.toContain('with every message still in them');
+    expect(worries).toContain('typing a reply');
+    // The pillars' own words (the PresenceCard picture beside them shows "Rohit is viewing").
+    const pillars = squash(home().root.querySelectorAll('[data-section="pillars"] .split-words').map((w) => w.text).join(' '));
+    expect(pillars).not.toMatch(/viewing|answer at once|answers twice/);
+    expect(pillars).toContain('Bring in a teammate to see one chat without handing it over.');
+    const claims = readFileSync('docs/claims/home.md', 'utf8');
+    expect(claims).not.toMatch(/Pillar 2: teammates see who else is viewing/);
+    expect(claims).not.toContain('with every message still in them');
+    expect(claims).toMatch(/Worries: When a customer waits past your limit/);
   });
 
   test('the reassurance line is a lede', () => {

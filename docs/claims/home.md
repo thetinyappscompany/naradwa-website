@@ -9,9 +9,9 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Hero: NaradWa gives every chat an owner, a status and a history. | 18-marketing-and-sales-messages, "Positioning"; 04-inbox-and-chats, "Assignment", "Chat status", "Chat activity trail" |
 | Hero: Keep your number and your groups. Link by scanning a QR code. | 03-numbers-and-connection, "Link a number by QR code"; 06-groups, "Group chats in the inbox"; 18, "Messages by audience" |
 | Worries: When a salesperson leaves, the chats stay with the company. | 01-product-overview, problem table; 02-how-it-works, "Where data is stored" |
-| Worries: Give their chats to someone else, with every message still in them. | 04-inbox-and-chats, "Assignment" (being given a chat gives access to it); 02-how-it-works, "Where data is stored" |
-| Worries: Wait past your limit and the chat's owner gets an alert; from then on the chat shows how many minutes the customer has waited. | 09-automation-and-bulk, "Waiting timers and escalations" (first alert to the chat's owner); 04-inbox-and-chats, "Chat list rows" line 127 (the waiting pill shows only after a waiting alert, in whole minutes) |
-| Worries: You see when a teammate is already typing a reply. | 05-messaging, "Typing and "who is here"" ("Priya is typing…") |
+| Worries: Give their chats to a teammate, and no customer has to explain again (the new owner sees the whole history). | 04-inbox-and-chats, "Assignment" (being given a chat gives access to it); 02-how-it-works, "Where data is stored" |
+| Worries: When a customer waits past your limit, the chat's owner gets an alert; from then on the chat shows how many minutes the customer has waited. | 09-automation-and-bulk, "Waiting timers and escalations" (first alert to the chat's owner); 04-inbox-and-chats, "Chat list rows" line 127 (the waiting pill shows only after a waiting alert, in whole minutes) |
+| Worries: You see when a teammate is already typing a reply, so you hold back (the only line on the page that says teammates see each other at work; the PresenceCard picture shows it). | 05-messaging, "Typing and "who is here"" ("Priya is typing…") |
 | Groups: All your customer groups, organised, even when several of your numbers are in the same group. | 18, "Messages by audience"; 06-groups, "Shared groups: one chat, "+N" and "Reply as"" |
 | Groups: each group is a chat in the shared inbox. | 06-groups, "Group chats in the inbox" |
 | Groups: every message shows which person in the group sent it. | 06-groups, "Members and who said what" |
@@ -20,7 +20,6 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Pillar 1: a chat is Open, Pending, Snoozed or Resolved; a new customer message opens it again. | 04-inbox-and-chats, "Chat status" |
 | Pillar 1: a snoozed chat comes back by itself. | 04-inbox-and-chats, "Snooze" |
 | Pillar 1: flag the message that still needs an answer. | 04-inbox-and-chats, "Flags" |
-| Pillar 2: teammates see who else is viewing a chat, so two people do not answer at once. | 05-messaging, "Typing and "who is here"" ("Priya is viewing") |
 | Pillar 2: bring in a teammate to see one chat without handing it over. | 04-inbox-and-chats, "Bring in a teammate" |
 | Pillar 2: the activity trail shows who assigned, flagged or resolved a chat, and when. | 04-inbox-and-chats, "Chat activity trail" |
 | Pillar 3: a message becomes a Helpdesk ticket or a CRM lead in one click. | 10-integrations, "Create a Helpdesk ticket from a chat or a message", "Create a Frappe CRM lead from a chat"; 18, "Messages by audience" |
