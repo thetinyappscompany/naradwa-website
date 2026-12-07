@@ -4,32 +4,33 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { MAIN, MORE } from '../../data/nav';
 import { ogCard } from '../../lib/og';
+import { readBaseTitle, withoutBrand } from '../../lib/og-title';
 import { ogName } from '../../lib/seo';
 
 const sources = import.meta.glob('../*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const nested = import.meta.glob('../guides/index.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
-/** The `title="..."` a static page hands to Base, read from its own file so the words are never copied. */
 function pageTitle(path: string): string {
   const key = path === '/' ? '../index.astro' : path === '/guides/' ? '../guides/index.astro' : `..${path.slice(0, -1)}.astro`;
   const src = sources[key] ?? nested[key];
-  const m = src?.match(/<Base[^>]*?\btitle="([^"]+)"/s);
-  if (!m) throw new Error(`No title="..." found in the page file for ${path}`);
-  return m[1];
+  if (src === undefined) throw new Error(`No page file for ${path}`);
+  return readBaseTitle(src, path);
 }
 
-const clean = (t: string) => t.replace(/\s*\|\s*NaradWa$/, '');
+// The home page's own <title> already says "shared WhatsApp inbox for teams", which the card's label
+// repeats. So the home card alone shows the home headline instead of the page title.
+const HOME_CARD_TITLE = 'Who replied to this customer?';
 
 export const getStaticPaths = (async () => {
   const statics = ['/', ...MAIN.map((i) => i.path), ...MORE.map((i) => i.path)];
   const guides = await getCollection('guides');
   const trades = await getCollection('industries');
   const cards = [
-    ...statics.map((path) => ({ path, title: pageTitle(path) })),
+    ...statics.map((path) => ({ path, title: path === '/' ? HOME_CARD_TITLE : pageTitle(path) })),
     ...guides.map((g) => ({ path: `/guides/${g.id}/`, title: g.data.title })),
     ...trades.map((t) => ({ path: `/for/${t.id}/`, title: t.data.title })),
   ];
-  return cards.map(({ path, title }) => ({ params: { name: ogName(path) }, props: { title: clean(title) } }));
+  return cards.map(({ path, title }) => ({ params: { name: ogName(path) }, props: { title: withoutBrand(title) } }));
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute = async ({ props }) =>

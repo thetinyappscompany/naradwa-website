@@ -23,9 +23,9 @@ const measure = fontkit.create(zodiak) as unknown as {
   unitsPerEm: number;
   layout(s: string): { advanceWidth: number };
 };
-const logoUri = `data:image/svg+xml;base64,${Buffer.from(
-  readFileSync(join(root, 'src/assets/logo.svg'), 'utf8').replace('currentColor', FOREST),
-).toString('base64')}`;
+const logoSvg = readFileSync(join(root, 'src/assets/logo.svg'), 'utf8');
+if (!logoSvg.includes('currentColor')) throw new Error('src/assets/logo.svg no longer contains "currentColor"; the share card cannot colour it');
+const logoUri = `data:image/svg+xml;base64,${Buffer.from(logoSvg.replace('currentColor', FOREST)).toString('base64')}`;
 
 const wordWidth = (s: string, size: number) => (measure.layout(s).advanceWidth / measure.unitsPerEm) * size;
 

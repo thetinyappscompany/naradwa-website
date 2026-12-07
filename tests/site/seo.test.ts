@@ -79,3 +79,11 @@ test('all JSON-LD parses and no page has FAQ structured data', () => {
 test('there is no llms.txt', () => {
   expect(existsSync(join(DIST, 'llms.txt'))).toBe(false);
 });
+
+test('the home share card is a file of its own, drawn with the home headline', () => {
+  const src = readFileSync(join(fileURLToPath(new URL('../../src/pages/og/[name].png.ts', import.meta.url))), 'utf8');
+  expect(src).toContain('Who replied to this customer?');
+  const stat = readFileSync(join(DIST, 'og/home.png'));
+  const other = readFileSync(join(DIST, 'og/pricing.png'));
+  expect(stat.equals(other)).toBe(false);
+});
