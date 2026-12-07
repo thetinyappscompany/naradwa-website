@@ -1,15 +1,18 @@
 ---
-// A customer message becomes a Helpdesk ticket, beside the customer's record (sample A, the flow).
+// A customer message becomes a Helpdesk ticket, beside the customer's card (sample A, the flow). The
+// third card says what the product's ERPNext customer card says (product document, chapter 07,
+// Overview): its line "unpaid · invoices this year" and its "overdue" pill, in Rs as the site writes
+// amounts.
 // The sample's sequence: the cards arrive at 0.2 s, 0.85 s and 1.45 s and the links between them draw
 // at 0.5 s and 1.1 s, once the piece scrolls into view (src/scripts/record-flow.ts). The server HTML
 // is the finished picture, and stays so with scripts off or reduced motion. Cards stack in a narrow
 // card (links draw downward) and sit in a row once the mock-up is wide enough (links draw across).
 import Icon from '../ui/Icon.astro';
 
-const cards = [
+const cards: { icon: string; kind: string; title: string; line: string; at: string; pill?: boolean }[] = [
   { icon: 'chat-circle-text', kind: 'Message', title: 'Greenleaf Agro', line: 'Machine stopped again since morning', at: '0.2s' },
   { icon: 'ticket', kind: 'Ticket', title: 'Opened in Helpdesk', line: 'Linked to this chat and message', at: '0.85s' },
-  { icon: 'receipt', kind: 'Customer record', title: '2 open orders', line: 'Rs 18,400 due on the last invoice', at: '1.45s' },
+  { icon: 'receipt', kind: 'Customer', title: 'Rs 18,400 unpaid · 2 invoices this year', line: 'Rs 9,200 overdue', at: '1.45s', pill: true },
 ];
 const links = ['0.5s', '1.1s'];
 ---
@@ -17,21 +20,21 @@ const links = ['0.5s', '1.1s'];
 <div class="flow" data-mock="record-flow">
   <p class="sr-only">
     Picture: a WhatsApp message from Greenleaf Agro, "Machine stopped again since morning", becomes a ticket opened
-    in Helpdesk, linked to the chat and the message. Beside it, the customer record shows 2 open orders and Rs
-    18,400 due on the last invoice.
+    in Helpdesk, linked to the chat and the message. Beside it, the customer card from ERPNext shows Rs 18,400 unpaid
+    and 2 invoices this year, with Rs 9,200 overdue.
   </p>
   <ol class="cards" aria-hidden="true">
     {
       cards.map((c, n) => (
         <>
           {n > 0 && <li class="link" data-link style={`--at: ${links[n - 1]}`} />}
-          <li class="card" data-card style={`--at: ${c.at}`}>
+          <li class:list={['card', { 'has-pill': c.pill }]} data-card style={`--at: ${c.at}`}>
             <small>
               <Icon name={c.icon} size={14} />
               {c.kind}
             </small>
             <b>{c.title}</b>
-            <span>{c.line}</span>
+            <span class:list={{ pill: c.pill }}>{c.line}</span>
           </li>
         </>
       ))
@@ -68,6 +71,16 @@ const links = ['0.5s', '1.1s'];
     line-height: 1.35;
     color: var(--ink-2);
   }
+  /* The customer card's attention pill (chapter 07: the red "overdue" pill), drawn in the site's tokens. */
+  .card .pill {
+    justify-self: start;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--saf-soft);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
   .card small {
     display: flex;
     align-items: center;
@@ -81,6 +94,41 @@ const links = ['0.5s', '1.1s'];
     font-weight: 600;
     color: var(--ink);
   }
+  /* Where the customer line needs two lines, the card keeps the height of the others, so the piece
+     keeps its size: with room, the pill moves up beside "Customer"; in the narrowest row, where it
+     has no room there, the card's rows close up instead. */
+  @container (max-width: 20.1rem) {
+    .has-pill {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .has-pill b {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .has-pill .pill {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+  @container (min-width: 40rem) and (max-width: 49.99rem) {
+    .has-pill {
+      row-gap: 0;
+    }
+  }
+  @container (min-width: 50rem) and (max-width: 61.5rem) {
+    .has-pill {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .has-pill b {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .has-pill .pill {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
   /* The link from one card to the next: a short forest line, drawn downward in a stack. */
   .link {
     inline-size: 2px;

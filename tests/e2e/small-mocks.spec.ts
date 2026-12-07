@@ -157,6 +157,37 @@ test('record flow plays in the sample order once on screen: card, link, card, li
   for (const link of await flow.locator('[data-link]').all()) await expect(link).toHaveCSS('transform', 'none');
 });
 
+// The customer card says what the product's ERPNext customer card says (chapter 07, Overview:
+// 'Line: "₹ 96,500 unpaid · 2 invoices this year"; pill "₹ 38,500 overdue"'), with amounts in Rs as
+// the site writes them. The product shows no "open orders" line.
+const flowText = (page: Page) =>
+  page.locator('[data-mock="record-flow"]').evaluate((el) => (el.textContent ?? '').replace(/\s+/g, ' '));
+
+test('record flow: no "open orders" or "due on the last invoice", over the whole play', async ({ page }) => {
+  await page.goto('/lab/record-flow/');
+  await page.locator('[data-mock="record-flow"]').scrollIntoViewIfNeeded();
+  // It plays once: the last card lands at 1.45 s plus its fade; sample every 200 ms for 3 s more.
+  const end = Date.now() + 3_500;
+  while (Date.now() < end) {
+    const text = await flowText(page);
+    expect(text).not.toMatch(/open orders?/i);
+    expect(text).not.toMatch(/due on the last invoice/i);
+    await page.waitForTimeout(200);
+  }
+});
+
+test('record flow: the finished customer card reads as the product writes it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/lab/record-flow/');
+  const card = page.locator('[data-mock="record-flow"] [data-card]').nth(2);
+  await expect(card.locator('small')).toHaveText('Customer');
+  await expect(card.locator('b')).toHaveText('Rs 18,400 unpaid · 2 invoices this year');
+  await expect(card.locator('span').last()).toHaveText('Rs 9,200 overdue');
+  const sr = await page.locator('[data-mock="record-flow"] .sr-only').textContent();
+  expect(sr).toContain('Rs 18,400 unpaid');
+  expect(sr).not.toMatch(/open orders/);
+});
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
@@ -164,7 +195,7 @@ test.describe('reduced motion', () => {
     await page.goto('/lab/record-flow/');
     const cards = page.locator('[data-mock="record-flow"] [data-card]');
     await expect(cards).toHaveCount(3);
-    for (const [i, text] of ['Message', 'Opened in Helpdesk', 'Customer record'].entries()) {
+    for (const [i, text] of ['Message', 'Opened in Helpdesk', 'Customer'].entries()) {
       const card = cards.nth(i);
       await expect(card).toContainText(text);
       await expect(card).toBeVisible();
