@@ -37,4 +37,7 @@ export const GUIDES: NavItem[] = [
   { label: 'Many users on one number', path: '/guides/whatsapp-business-multiple-users/' },
   { label: 'More than 4 linked devices', path: '/guides/whatsapp-business-more-than-4-devices/' },
   { label: 'Which WhatsApp route fits', path: '/guides/whatsapp-app-vs-api-vs-shared-inbox/' },
+  { label: 'Customer groups as a team', path: '/guides/manage-whatsapp-groups-as-a-team/' },
+  { label: 'When an employee leaves', path: '/guides/employee-leaves-whatsapp-chats/' },
+  { label: 'Why numbers get restricted', path: '/guides/why-whatsapp-restricts-numbers/' },
 ];
