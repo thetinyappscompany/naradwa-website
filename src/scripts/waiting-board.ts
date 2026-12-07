@@ -1,13 +1,16 @@
 // The waiting board, time-lapsed (WaitingBoard.astro; sample A, #board; ruling R31): every step adds
-// one minute to every row, written "N min" as the product writes it. The row that alerts is marked
-// late when it reaches the limit (10 min, about 6 s into the loop, as the sample's 5:00 was about 7 s
-// in), and two steps later the board starts again, before a second row could reach the limit.
+// one minute to every row's wait (kept in data-m). A row shows the hourglass pill, written "N min" as
+// the product writes it, only once it reaches the limit of the first waiting alert (10 min, about 6 s
+// into the loop, as the sample's 5:00 was about 7 s in); before that it shows only the time of its last
+// message, which never moves. Two steps after the alert the board starts again, before a second row
+// could reach the limit.
 // With reduced motion nothing runs and the server's finished picture stays. One interval per board,
 // running only while the board is on screen and the tab is showing.
 const STEP_MS = 2000;
 const RESTART_AFTER = 2; // steps past the limit
 
-const wait = (m: number) => `${m} min`;
+/** The pill's words, only once the first alert has gone; a merely waiting row shows none. */
+const pill = (m: number, limit: number) => (m >= limit ? `${m} min` : '');
 
 function play(board: HTMLElement) {
   const limit = Number(board.dataset.limit);
@@ -21,7 +24,8 @@ function play(board: HTMLElement) {
 
   const draw = () => {
     for (const r of rows) {
-      r.clock.textContent = wait(r.m);
+      r.clock.textContent = pill(r.m, limit);
+      r.row.dataset.m = String(r.m);
       r.row.toggleAttribute('data-late', r.m >= limit);
     }
   };

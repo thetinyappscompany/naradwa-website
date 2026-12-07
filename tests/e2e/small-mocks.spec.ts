@@ -3,49 +3,76 @@ import AxeBuilder from '@axe-core/playwright';
 
 // The six supporting mock-ups, each on its own lab page (Task 10).
 
-// The product writes every wait in whole minutes ("7 min"), never as a seconds clock (ruling R31).
+// The waiting board (task M2). The product shows the hourglass pill "N min" on a row only after a
+// waiting alert has gone for that wait (chapter 04, chat row: "A chat that is merely waiting shows no
+// pill"); a row that is only waiting shows the time of its last message in that place.
 const minutes = (t: string) => {
   const m = /^(\d+) min$/.exec(t.trim());
   expect(m, `"${t}" is written as whole minutes`).not.toBeNull();
   return Number(m![1]);
 };
 const LIMIT = 10;
+const CLOCK = /^\d{1,2}:\d{2} (AM|PM)$/;
 
 const boardRows = (page: Page) =>
   page.locator('[data-mock="waiting-board"] [data-row]').evaluateAll((rows) =>
     rows.map((row) => ({
-      clock: row.querySelector('[data-clock]')?.textContent ?? '',
+      m: row.getAttribute('data-m') ?? '',
+      time: row.querySelector('[data-time]')?.textContent?.trim() ?? '',
+      pill: row.querySelector('[data-pill]')?.textContent?.trim() ?? '',
+      text: (row.textContent ?? '').replace(/\s+/g, ' ').trim(),
       late: row.hasAttribute('data-late'),
       alert: row.querySelector('[data-alert]')?.textContent?.trim() ?? '',
     })),
   );
 
-test('waiting board never shows two rows past the 10 min limit, and starts again', async ({ page }) => {
+test('waiting board: only the row whose alert has gone shows the pill, and the board starts again', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('/lab/waiting-board/');
   await page.locator('[data-mock="waiting-board"]').scrollIntoViewIfNeeded();
   let sawLate = false;
   let restarted = false;
-  let previous: number[] | null = null;
-  for (let i = 0; i < 50; i++) {
+  let wasLate = false;
+  let times: string[] | null = null;
+  for (let i = 0; i < 30; i++) {
     const rows = await boardRows(page);
     expect(rows).toHaveLength(3);
-    const waits = rows.map((r) => minutes(r.clock));
-    const past = rows.filter((r) => minutes(r.clock) >= LIMIT);
-    expect(past.length, `sample ${i}: ${rows.map((r) => r.clock).join(' / ')}`).toBeLessThanOrEqual(1);
-    for (const r of past) {
-      expect(r.late, `the row at ${r.clock} is marked late`).toBe(true);
+    // The time of each row's last message never moves while the minutes go by.
+    times ??= rows.map((r) => r.time);
+    expect(rows.map((r) => r.time)).toEqual(times);
+    for (const r of rows) expect(r.time, 'each row shows the time of its last message').toMatch(CLOCK);
+    const late = rows.filter((r) => r.late);
+    expect(late.length, `sample ${i}: ${rows.map((r) => r.text).join(' / ')}`).toBeLessThanOrEqual(1);
+    for (const r of late) {
+      expect(minutes(r.pill)).toBeGreaterThanOrEqual(LIMIT);
       expect(r.alert).toBe('Ananya alerted');
     }
-    for (const r of rows.filter((r) => minutes(r.clock) < LIMIT)) expect(r.late, `the row at ${r.clock} is not late`).toBe(false);
-    if (past.length) sawLate = true;
-    // The restart: the alerting row drops from past the limit back below it between two samples.
-    if (previous && previous[2] > LIMIT && waits[2] < LIMIT) restarted = true;
-    previous = waits;
+    for (const r of rows.filter((r) => !r.late)) expect(r.pill, `a row that is only waiting shows no pill: ${r.text}`).toBe('');
+    if (late.length) sawLate = true;
+    if (wasLate && !late.length) restarted = true;
+    wasLate = late.length > 0;
     await page.waitForTimeout(1000);
   }
   expect(sawLate, 'a row reached the limit').toBe(true);
   expect(restarted, 'the board started again').toBe(true);
+});
+
+test('waiting board: no "min" on a row that is only waiting, over a whole loop', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto('/lab/waiting-board/');
+  await page.locator('[data-mock="waiting-board"]').scrollIntoViewIfNeeded();
+  // One loop is six steps of 2 s (the alerting row from 7 min to 12 min, then the restart); sample
+  // every 200 ms for that and one second more.
+  const end = Date.now() + 13_000;
+  let samples = 0;
+  while (Date.now() < end) {
+    const rows = await boardRows(page);
+    for (const r of rows.filter((r) => !r.late)) expect(r.text, 'a merely waiting row shows no minutes').not.toMatch(/\bmin\b/);
+    expect(rows.filter((r) => /\bmin\b/.test(r.text)).length).toBeLessThanOrEqual(1);
+    samples++;
+    await page.waitForTimeout(200);
+  }
+  expect(samples).toBeGreaterThan(30);
 });
 
 test('waiting board stops its clocks while it is off screen', async ({ page }) => {
@@ -57,14 +84,25 @@ test('waiting board stops its clocks while it is off screen', async ({ page }) =
     scrollTo(0, document.documentElement.scrollHeight);
   });
   await page.waitForTimeout(500);
-  const before = (await boardRows(page)).map((r) => r.clock).join(' ');
+  const before = (await boardRows(page)).map((r) => r.m);
+  for (const m of before) expect(m).toMatch(/^\d+$/);
   await page.waitForTimeout(4500); // more than two steps of the time-lapse
-  const after = (await boardRows(page)).map((r) => r.clock).join(' ');
-  expect(after).toBe(before);
+  const after = (await boardRows(page)).map((r) => r.m);
+  expect(after).toEqual(before);
 });
 
 test.describe('scripts off', () => {
   test.use({ javaScriptEnabled: false });
+  test('waiting board: the finished picture shows the pill only on the alerted row', async ({ page }) => {
+    await page.goto('/lab/waiting-board/');
+    const rows = await boardRows(page);
+    expect(rows.map((r) => r.pill)).toEqual(['', '', '10 min']);
+    expect(rows.map((r) => r.time)).toEqual(['11:48 AM', '11:45 AM', '11:42 AM']);
+    expect(rows.map((r) => r.late)).toEqual([false, false, true]);
+    expect(rows[2].alert).toBe('Ananya alerted');
+    const sr = await page.locator('[data-mock="waiting-board"] .sr-only').textContent();
+    expect(sr).not.toMatch(/Kavya Reddy 4 minutes/);
+  });
   test('lit lines are readable with scripts off', async ({ page }) => {
     await page.goto('/lab/lit-lines/');
     const words = page.locator('[data-mock="lit-lines"] [data-word]');

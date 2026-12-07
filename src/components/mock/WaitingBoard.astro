@@ -1,9 +1,12 @@
 ---
-// Three chats waiting for a reply, each with its wait in whole minutes and the hourglass, as the
-// product shows it (ruling R31). The third reaches the 10-minute limit and shows "Ananya alerted";
-// the board starts again before a second row could reach it (sample A, #board, time-lapsed: one step
-// is one minute). Server-rendered in its finished state (the third row at 10 min, alerted);
-// src/scripts/waiting-board.ts rewinds it and plays only when motion is allowed and it is on screen.
+// Three chats waiting for a reply (sample A, #board, time-lapsed: one step is one minute). As in the
+// product's chat row (product document, chapter 04), each row shows the time of its last message, and
+// the hourglass pill with the wait ("10 min") shows only once a waiting alert has gone for that wait,
+// in amber after the first alert; a chat that is merely waiting shows no pill. The third row reaches
+// the 10-minute limit of the first alert (chapter 09), its pill appears and "Ananya alerted" shows; the
+// board starts again before a second row could reach it. Server-rendered in its finished state (the
+// third row at 10 min, alerted); src/scripts/waiting-board.ts rewinds it and plays only when motion is
+// allowed and it is on screen.
 import Icon from '../ui/Icon.astro';
 
 interface Row {
@@ -14,26 +17,30 @@ interface Row {
   alert?: string;
   /** Minutes waited when the board starts. */
   start: number;
+  /** The time of the customer's last message: it does not move while the minutes go by. */
+  time: string;
   tone: 'saf' | 'forest' | 'plain';
 }
 
 const LIMIT = 10; // minutes: the product's first waiting alert
 const AHEAD = 3; // the finished picture is 3 steps into the run: the third row has just reached 10 min
 
+// The finished picture is at 11:52 AM: each last message is that many minutes earlier.
 const rows: Row[] = [
-  { initials: 'KR', name: 'Kavya Reddy', number: 'Support number', owner: 'Rohit', start: 1, tone: 'saf' },
-  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales number', owner: 'Ananya', start: 4, tone: 'forest' },
-  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales number', alert: 'Ananya alerted', start: 7, tone: 'plain' },
+  { initials: 'KR', name: 'Kavya Reddy', number: 'Support number', owner: 'Rohit', start: 1, time: '11:48 AM', tone: 'saf' },
+  { initials: 'FK', name: 'Dr. Farah Khan', number: 'Sales number', owner: 'Ananya', start: 4, time: '11:45 AM', tone: 'forest' },
+  { initials: 'GA', name: 'Greenleaf Agro', number: 'Sales number', alert: 'Ananya alerted', start: 7, time: '11:42 AM', tone: 'plain' },
 ];
 
-const wait = (m: number) => `${m} min`;
+/** The pill's words: only once the first alert has gone, as the product shows it. */
+const pill = (m: number) => (m >= LIMIT ? `${m} min` : '');
 ---
 
 <div class="board" data-mock="waiting-board" data-limit={LIMIT}>
   <p class="sr-only">
-    Picture: three customer chats waiting for a reply, each showing how many minutes the customer has waited:
-    Kavya Reddy 4 minutes, Dr. Farah Khan 7 minutes and Greenleaf Agro 10 minutes. Greenleaf Agro has reached the
-    ten-minute limit, so Ananya is alerted.
+    Picture: three customer chats waiting for a reply. Kavya Reddy wrote at 11:48 AM and Dr. Farah Khan at 11:45 AM.
+    Greenleaf Agro wrote at 11:42 AM and has now waited 10 minutes, the limit, so Ananya is alerted and the chat shows
+    an amber hourglass with 10 min.
   </p>
   <ol class="rows" aria-hidden="true">
     {
@@ -42,11 +49,13 @@ const wait = (m: number) => `${m} min`;
           class="row"
           data-row
           data-start={r.start}
+          data-m={r.start + AHEAD}
           data-alerts={r.alert ? '' : undefined}
           data-late={r.start + AHEAD >= LIMIT ? '' : undefined}
         >
           <span class:list={['av', `av-${r.tone}`]}>{r.initials}</span>
           <b class="name">{r.name}</b>
+          <span class="time" data-time>{r.time}</span>
           <span class="number">{r.number}</span>
           {r.owner && (
             <span class="own">
@@ -60,9 +69,9 @@ const wait = (m: number) => `${m} min`;
               {r.alert}
             </span>
           )}
-          <span class="wait">
-            <Icon name="hourglass-medium" size={14} />
-            <span data-clock>{wait(r.start + AHEAD)}</span>
+          <span class="wait" data-pill>
+            <Icon name="hourglass-medium" size={12} />
+            <span data-clock>{pill(r.start + AHEAD)}</span>
           </span>
         </li>
       ))
@@ -97,12 +106,13 @@ const wait = (m: number) => `${m} min`;
     --wait-w: calc(var(--space-8) + var(--space-2));
     max-inline-size: none; /* base.css caps a list item at the reading measure */
     display: grid;
-    /* The wait column has a fixed width, so nothing moves when 9 min becomes 10 min. */
+    /* The right column has a fixed width: the time of the last message on the first line, the
+       pill (once an alert has gone) under it, so nothing moves when the pill appears. */
     grid-template-columns: var(--space-6) minmax(0, 1fr) var(--wait-w);
     grid-template-rows: auto var(--space-5);
     grid-template-areas:
-      'av name clock'
-      'av sub clock';
+      'av name time'
+      'av sub pill';
     column-gap: var(--space-3);
     align-items: center;
     padding: var(--space-2) var(--space-3);
@@ -176,17 +186,34 @@ const wait = (m: number) => `${m} min`;
   .row[data-late] .number {
     opacity: 0;
   }
+  .time {
+    grid-area: time;
+    justify-self: end;
+    align-self: end;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  /* The product's waiting pill after the first alert: amber, an hourglass and the wait. */
   .wait {
-    grid-area: clock;
+    grid-area: pill;
     justify-self: end;
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
+    block-size: var(--space-5);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--saf-soft);
+    color: var(--ink);
     white-space: nowrap;
-    font-size: var(--text-sm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--ink);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  .row[data-late] .wait {
+    opacity: 1;
+    transform: none;
   }
 
   /* A wide board: the sample's one-line rows, with the owner (or the alert) in its own column. */
@@ -194,8 +221,8 @@ const wait = (m: number) => `${m} min`;
     .row {
       grid-template-columns: var(--space-6) minmax(0, 1fr) auto var(--wait-w);
       grid-template-areas:
-        'av name tag clock'
-        'av sub tag clock';
+        'av name tag time'
+        'av sub tag pill';
     }
     .own {
       grid-area: tag;
@@ -225,7 +252,8 @@ const wait = (m: number) => `${m} min`;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .alert {
+    .alert,
+    .wait {
       transition:
         opacity var(--dur) var(--ease),
         transform var(--dur) var(--ease);
