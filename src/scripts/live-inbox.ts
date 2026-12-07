@@ -4,8 +4,9 @@
 // One loop per inbox, guarded by one AbortController: the loop runs only while the inbox is on
 // screen and the tab is visible. Leaving either aborts it; coming back starts it again from the
 // beginning. The four messages are the page's own nodes, moved out and back in, never copied, so
-// there can never be more than four. The row's wait reads in whole minutes, as in the product
-// ("1 min", then "2 min"), set by the loop itself; there is no clock of its own.
+// there can never be more than four. As in the product, the row shows no waiting pill (no waiting alert
+// goes in this story) and the only count is the status pill's number of open chats: one more while
+// the chat is open, one fewer once it is resolved.
 
 type State = 'idle' | 'arrived' | 'assigned' | 'noted' | 'answered' | 'resolved';
 
@@ -40,8 +41,7 @@ function setup(root: HTMLElement) {
   const list = $('[data-chat-list]');
   const row = $('[data-new-chat]');
   const meta = $('[data-meta]');
-  const tick = $('[data-tick]');
-  const waiting = $('[data-waiting]');
+  const count = $('[data-open-count]');
   const owner = $('[data-owner]');
   const status = $('[data-status]');
   const body = $('[data-body]');
@@ -51,12 +51,14 @@ function setup(root: HTMLElement) {
   const tabNote = $('[data-tab-note]');
   const pop = $('[data-pop]');
   const pick = $('[data-pick]');
-  if (!app || !list || !row || !meta || !tick || !waiting || !owner || !status || !body || !composer || !typed) return;
+  if (!app || !list || !row || !meta || !count || !owner || !status || !body || !composer || !typed) return;
   if (!tabReply || !tabNote || !pop || !pick) return;
   const msgs = [...body.querySelectorAll<HTMLElement>('.msg')];
   if (msgs.length !== 4) return;
   root.dataset.inboxReady = '1';
   const [mIn, mNote, mThem, mOut] = msgs;
+  const open = Number(count.dataset.open); // open chats besides this one
+  const setOpen = (n: number) => (count!.textContent = String(n));
   const captions = [...root.querySelectorAll<HTMLElement>('[data-captions] > li')];
 
   function setState(s: State) {
@@ -94,7 +96,7 @@ function setup(root: HTMLElement) {
     composer!.classList.remove('is-typing');
   }
 
-  /** The start: no chat yet, nobody waiting. */
+  /** The start: no chat yet, none open. */
   function reset() {
     snap(() => {
       for (const m of msgs) {
@@ -112,8 +114,7 @@ function setup(root: HTMLElement) {
       list!.classList.add('is-idle');
       row!.classList.remove('is-new');
       meta!.classList.remove('is-on');
-      tick!.textContent = '1 min';
-      waiting!.classList.remove('is-on');
+      setOpen(open);
       app!.classList.add('is-empty');
       setState('idle');
     });
@@ -139,7 +140,7 @@ function setup(root: HTMLElement) {
       owner!.classList.add('is-on');
       status!.classList.add('is-on');
       meta!.classList.add('is-on');
-      waiting!.classList.remove('is-on');
+      setOpen(open);
       setState('resolved');
     });
   }
@@ -147,7 +148,7 @@ function setup(root: HTMLElement) {
   function arrive() {
     list!.classList.remove('is-idle');
     row!.classList.add('is-new');
-    waiting!.classList.add('is-on');
+    setOpen(open + 1);
     app!.classList.remove('is-empty');
     add(mIn);
     setState('arrived');
@@ -179,17 +180,16 @@ function setup(root: HTMLElement) {
     await sleep(1500, signal);
     add(mThem);
     await sleep(1300, signal);
-    tick!.textContent = '2 min'; // whole minutes, as the product counts a wait: 10:42 to 10:44
     tab(false);
     setState('answered');
     await type(REPLY, signal);
     add(mOut);
-    waiting!.classList.remove('is-on');
     meta!.classList.add('is-on');
     await sleep(900, signal);
     mOut.classList.add('is-read');
     await sleep(700, signal);
     status!.classList.add('is-on');
+    setOpen(open);
     setState('resolved');
     await sleep(3600, signal);
   }

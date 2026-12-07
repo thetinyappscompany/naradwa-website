@@ -13,9 +13,27 @@ test.describe('scripts off', () => {
     await expect(inbox(page)).toHaveAttribute('data-state', 'resolved');
     await expect(msgs(page)).toHaveCount(4);
     await expect(inbox(page).locator('[data-captions] li').nth(4)).toHaveAttribute('aria-current', 'step');
-    // The product's own words for an empty inbox, and its way of counting a wait.
-    await expect(inbox(page).locator('.empty')).toHaveText(/You're all caught up\s*No one is waiting for a reply\./);
-    await expect(inbox(page).locator('[data-new-chat] .wait')).toHaveText(/^\d+ min$/);
+    // The product's own words for a conversation column with no chat open (chapter 04, layout).
+    await expect(inbox(page).locator('.empty')).toHaveText(/No chat selected\s*Pick a conversation from the list to start replying\./);
+  });
+
+  test('the finished picture shows the product list head and assign menu', async ({ page }) => {
+    await page.goto(URL);
+    const root = inbox(page);
+    // Only the status pill carries a number: the open chats, while it reads Open (chapter 04, Filters).
+    await expect(root.locator('[data-status-pill]')).toHaveText(/^Open\s*12$/);
+    await expect(root.locator('.list-head')).not.toContainText('Waiting');
+    // The row shows the time of its latest message, not a minutes pill (no alert has gone).
+    await expect(root.locator('[data-new-chat] [data-meta]')).not.toContainText('min');
+    // The assignee menu: Assign to me, the Team list (alphabetical, green dot only for Online), Unassign.
+    const pop = root.locator('[data-pop]');
+    await expect(pop.locator('[data-item] [data-label]')).toHaveText(['Assign to me', 'Ananya', 'Imran', 'Rohit', 'Unassign']);
+    await expect(pop.locator('[data-item]').nth(2)).toContainText('Gets access to this chat');
+    await expect(pop.locator('p')).toHaveText('Team');
+    await expect(pop.locator('[data-online]')).toHaveCount(2);
+    await expect(pop.locator('[data-item]').nth(1).locator('[data-online]')).toHaveCount(1);
+    await expect(pop.locator('[data-item]').nth(3).locator('[data-online]')).toHaveCount(1);
+    await expect(pop).not.toContainText(/Sales|Dispatch|Accounts/);
   });
 });
 
@@ -91,21 +109,11 @@ test('one loop only, across hide and show', async ({ page }) => {
   };
 
   let max = 0;
-  let waitsSeen = 0;
   const start = Date.now();
   let step = 0;
   while (Date.now() - start < 45_000) {
     const n = await msgs(page).count();
     max = Math.max(max, n);
-    // The product counts a wait in whole minutes: whenever the row's waiting chip shows, it reads "N min".
-    const wait = await page.evaluate(() => {
-      const meta = document.querySelector('[data-mock="inbox"] [data-meta]');
-      return meta && !meta.classList.contains('is-on') ? meta.querySelector('.wait')!.textContent!.trim() : null;
-    });
-    if (wait !== null) {
-      waitsSeen++;
-      expect(wait).toMatch(/^\d+ min$/);
-    }
     const t = Date.now() - start;
     // Midway: hidden then visible twice, then back and forward once.
     if (step === 0 && t > 10_000) { await setHidden(true); step++; }
@@ -139,7 +147,6 @@ test('one loop only, across hide and show', async ({ page }) => {
   expect(step).toBe(7);
   expect(max).toBeGreaterThan(0);
   expect(max).toBeLessThanOrEqual(4);
-  expect(waitsSeen, 'the waiting chip was seen while the chat waited').toBeGreaterThan(0);
   checkSequence(1);
 
   // It still plays after all that, and a hidden tab really holds it still.
@@ -153,6 +160,37 @@ test('one loop only, across hide and show', async ({ page }) => {
   expect(await msgs(page).count()).toBeLessThanOrEqual(4);
 
   checkSequence(2);
+});
+
+// No alert goes in this story, so no waiting pill (chapter 04: "A chat that is merely waiting shows
+// no pill"); no "Waiting N" count anywhere (only the status pill has a number); no team words in the
+// assign menu. Sampled every 200 ms over one whole loop (about 20 s) and one second more.
+test('no wait pill, no waiting count and no team words, over a whole loop', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto(URL);
+  await expect(inbox(page)).toHaveAttribute('data-state', 'idle', { timeout: 10_000 });
+  const end = Date.now() + 21_000;
+  let samples = 0;
+  const states = new Set<string>();
+  while (Date.now() < end) {
+    const seen = await page.evaluate(() => {
+      const root = document.querySelector<HTMLElement>('[data-mock="inbox"]')!;
+      const picture = root.querySelector('.frame')!;
+      return {
+        state: root.dataset.state ?? '',
+        text: (picture.textContent ?? '').replace(/\s+/g, ' '),
+        pop: (root.querySelector('[data-pop]')?.textContent ?? '').replace(/\s+/g, ' '),
+      };
+    });
+    states.add(seen.state);
+    expect(seen.text, 'no minutes pill').not.toMatch(/\d+ min\b/);
+    expect(seen.text, 'no waiting count').not.toMatch(/Waiting\s*\d|\d+\s*waiting/i);
+    expect(seen.pop, 'no team words beside a name').not.toMatch(/Sales|Dispatch|Accounts/);
+    samples++;
+    await page.waitForTimeout(200);
+  }
+  expect(samples).toBeGreaterThan(50);
+  expect([...states]).toEqual(expect.arrayContaining(['arrived', 'assigned', 'resolved']));
 });
 
 test('the finished chat fits inside the inbox, nothing clipped', async ({ page }) => {

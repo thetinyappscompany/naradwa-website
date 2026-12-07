@@ -1,6 +1,10 @@
 ---
 // The live inbox: a small copy of the product's inbox. One customer chat arrives, gets an owner,
-// a private note, an answer, and is resolved. Rebuilt from design sample A (#app).
+// a private note, an answer, and is resolved. Rebuilt from design sample A (#app). Every word, pill and
+// count is the product's (product document, chapter 04): the list head carries the status pill "Open"
+// with the number of open chats, the only count the inbox shows; a row shows the time of its latest
+// message (no waiting pill, because no waiting alert goes in this story); the assignee menu has Assign
+// to me, the Team list (a green dot for people who are Online) and Unassign.
 // The HTML is the finished picture (state "resolved", all four messages). src/scripts/live-inbox.ts
 // rewinds and plays it only when motion is allowed. The picture is hidden from screen readers;
 // the paragraph beside it tells the same story in words, and the captions are real text.
@@ -18,13 +22,16 @@ const steps = ['A chat arrives', 'It gets an owner', 'The team talks privately',
 
 // Avatar tones come from the tokens only: forest, saffron-soft, ink-2 and plain paper.
 type Tone = 'forest' | 'saf' | 'ink' | 'plain';
-const team: Record<string, Tone> = { A: 'forest', R: 'ink', I: 'saf', D: 'plain' };
-const others: { av: string; tone: Tone; name: string; sub: string; time: string; who: string }[] = [
-  { av: 'ST', tone: 'plain', name: 'Sunrise Travels', sub: 'Thanks, tickets received', time: '10:31', who: 'R' },
-  { av: 'AN', tone: 'ink', name: 'Arjun Nair', sub: 'Sending the PO by evening', time: '10:12', who: 'I' },
-  { av: 'PH', tone: 'forest', name: 'Patel Hardware', sub: 'Okay, noted', time: '09:48', who: 'D' },
-  { av: 'FK', tone: 'plain', name: 'Dr. Farah Khan', sub: 'Report looks fine, thank you', time: '09:20', who: 'A' },
+const others: { av: string; tone: Tone; name: string; sub: string; time: string }[] = [
+  { av: 'ST', tone: 'plain', name: 'Sunrise Travels', sub: 'Thanks, tickets received', time: '10:31' },
+  { av: 'AN', tone: 'ink', name: 'Arjun Nair', sub: 'Sending the PO by evening', time: '10:12' },
+  { av: 'PH', tone: 'forest', name: 'Patel Hardware', sub: 'Okay, noted', time: '09:48' },
+  { av: 'FK', tone: 'plain', name: 'Dr. Farah Khan', sub: 'Report looks fine, thank you', time: '09:20' },
 ];
+
+// Open chats the reader can see, as the status pill counts them: more than the rows on show.
+// Meera Textiles makes it 13 while her chat is open; resolved, it is 12 again.
+const OPEN = 12;
 ---
 
 <div class="live-inbox" data-mock="inbox" data-state="resolved">
@@ -32,8 +39,7 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
     An example of the NaradWa inbox. A new chat arrives on the Sales number from Meera Textiles: "Hi, is the 20 pc order
     dispatched?" The chat is assigned to Ananya. In a private note, which the customer never sees, Ananya asks Rohit "is
     this dispatched?" and Rohit answers "Left at 11 am. LR copy is on the order." Ananya replies to the customer "Yes,
-    dispatched at 11 am today. Sending the LR copy now." The customer reads it, no one is left waiting, and the chat is
-    resolved.
+    dispatched at 11 am today. Sending the LR copy now." The customer reads it, and the chat is resolved.
   </p>
 
   <div class="frame" aria-hidden="true">
@@ -42,18 +48,15 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
         <div class="list fade">
           <div class="list-head">
             <strong>Inbox</strong>
-            <span class="swap waiting" data-waiting>
-              <span class="layer cool"><Icon name="hourglass-medium" size={14} />Waiting <b>0</b></span>
-              <span class="layer hot"><Icon name="hourglass-medium" size={14} />Waiting <b>1</b></span>
-            </span>
+            <span class="status-pill" data-status-pill>Open <b data-open-count data-open={OPEN}>{OPEN}</b></span>
           </div>
           <ul class="chats" data-chat-list>
             <li class="chat sel" data-new-chat>
               <span class="av" data-tone="saf">MT</span>
               <span class="chat-text"><span class="chat-name">Meera Textiles</span><span class="chat-sub">Is the 20 pc order dispatched?</span></span>
               <span class="swap meta is-on" data-meta>
-                <span class="layer wait"><Icon name="hourglass-medium" size={12} /><span data-tick>1 min</span></span>
-                <span class="layer done">10:44<span class="mini" data-tone="forest">A</span></span>
+                <span class="layer">10:42</span>
+                <span class="layer">10:44</span>
               </span>
             </li>
             {
@@ -61,7 +64,7 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
                 <li class="chat">
                   <span class="av" data-tone={c.tone}>{c.av}</span>
                   <span class="chat-text"><span class="chat-name">{c.name}</span><span class="chat-sub">{c.sub}</span></span>
-                  <span class="meta-plain">{c.time}<span class="mini" data-tone={team[c.who]}>{c.who}</span></span>
+                  <span class="meta-plain">{c.time}</span>
                 </li>
               ))
             }
@@ -72,7 +75,7 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
           <div class="convo-head">
             <div class="who">
               <span class="av" data-tone="saf">MT</span>
-              <span class="who-text"><b>Meera Textiles</b><small>Sales number</small></span>
+              <span class="who-text"><b>Meera Textiles</b><small>via Sales</small></span>
             </div>
             <div class="chips">
               <span class="swap chip is-on" data-owner>
@@ -111,18 +114,31 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
           </div>
 
           <div class="pop" data-pop>
-            <p>Assign to</p>
             <ul>
-              <li data-pick><span class="mini" data-tone="forest">A</span>Ananya<span class="team">Sales</span></li>
-              <li><span class="mini" data-tone="ink">R</span>Rohit<span class="team">Dispatch</span></li>
-              <li><span class="mini" data-tone="saf">I</span>Imran<span class="team">Accounts</span></li>
+              <li data-item data-pick><Icon name="user-plus" size={16} /><span data-label>Assign to me</span></li>
+            </ul>
+            <p>Team</p>
+            <ul>
+              <li data-item>
+                <span class="mini" data-tone="forest">A</span><span data-label>Ananya</span><span class="online" data-online />
+              </li>
+              <li data-item>
+                <span class="mini" data-tone="saf">I</span>
+                <span class="person"><span data-label>Imran</span><small>Gets access to this chat</small></span>
+              </li>
+              <li data-item>
+                <span class="mini" data-tone="ink">R</span><span data-label>Rohit</span><span class="online" data-online />
+              </li>
+            </ul>
+            <ul>
+              <li data-item><Icon name="user-minus" size={16} /><span data-label>Unassign</span></li>
             </ul>
           </div>
 
           <div class="empty">
-            <Icon name="check-circle" size={30} />
-            <b>You're all caught up</b>
-            <span>No one is waiting for a reply.</span>
+            <Icon name="chats" size={30} />
+            <b>No chat selected</b>
+            <span>Pick a conversation from the list to start replying.</span>
           </div>
         </div>
       </div>
@@ -283,23 +299,21 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
   .list-head strong {
     font-size: var(--text-sm);
   }
-  .waiting > .layer {
+  /* The status pill: the chosen status and, while it is Open, the number of open chats. */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
     block-size: 1.625rem;
-    padding-inline: var(--space-2) var(--space-3);
+    padding-inline: var(--space-3);
     border-radius: var(--radius-pill);
-    font-weight: 600;
-  }
-  .waiting .cool {
     background: var(--paper);
     color: var(--ink-2);
     box-shadow: inset 0 0 0 1px var(--line-2);
+    font-weight: 600;
   }
-  .waiting .hot {
-    background: var(--saf);
+  .status-pill b {
     color: var(--ink);
-  }
-  .waiting b {
-    margin-inline-start: 2px;
   }
 
   .chats {
@@ -358,17 +372,6 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
   }
   .meta {
     justify-items: end;
-  }
-  .meta > .wait {
-    flex-direction: row;
-    align-self: center;
-    gap: var(--space-1);
-    block-size: 1.375rem;
-    padding-inline: var(--space-2);
-    border-radius: var(--radius-pill);
-    background: var(--saf);
-    color: var(--ink);
-    font-weight: 600;
   }
 
   /* Before the chat arrives its row is clear and the rows under it sit one row higher; on arrival
@@ -622,9 +625,15 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
     transform: none;
   }
   .pop p {
-    padding: var(--space-1) var(--space-2);
+    padding: var(--space-1) var(--space-2) 0;
     color: var(--muted);
     font-weight: 600;
+  }
+  .pop ul + p,
+  .pop p + ul + ul {
+    margin-block-start: var(--space-1);
+    border-block-start: 1px solid var(--line);
+    padding-block-start: var(--space-1);
   }
   .pop li {
     position: relative;
@@ -647,10 +656,24 @@ const others: { av: string; tone: Tone; name: string; sub: string; time: string;
   .pop li.is-pick::before {
     opacity: 1;
   }
-  .pop .team {
-    margin-inline-start: auto;
+  .pop li > * {
+    position: relative; /* above the picked row's tint */
+  }
+  .pop .person {
+    display: grid;
+  }
+  .pop .person small {
+    font-size: var(--text-xs);
     font-weight: 400;
     color: var(--muted);
+  }
+  /* A green dot only for someone shown as Online. */
+  .pop .online {
+    margin-inline-start: auto;
+    inline-size: var(--space-2);
+    block-size: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--forest);
   }
 
   .empty {
