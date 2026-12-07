@@ -35,13 +35,13 @@ const seen = new Date('2026-12-06');
       <Fragment slot="title">Pricing: <em>talk to us</em>.</Fragment>
       <div slot="after" class="after">
         <TrustLines />
-        <p class="after-line">To see what you would be paying for, read <a href="/product/">what NaradWa does</a>.</p>
+        <p class="lede">To see what you would be paying for, read <a href="/product/">what NaradWa does</a>.</p>
       </div>
     </PageHero>
   </Section>
 
   <Section id="what-we-ask" tone="paper">
-    <SectionHead label="What we ask" lede="Put these in your first message and our first reply can answer you properly.">
+    <SectionHead label="What we ask" lede="Count both before you write to us.">
       Two things help us <em>quote</em>.
     </SectionHead>
     <div class="reveal">
@@ -66,9 +66,10 @@ const seen = new Date('2026-12-06');
         number the way WhatsApp Web does. Read <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>
         before you decide.
       </p>
-      <p>This is about WhatsApp's charges only. What NaradWa costs is the answer we send you.</p>
+      <p>This line is about WhatsApp's charges only. It says nothing about NaradWa's own price.</p>
       <Sources
         level={3}
+        title="Source for the Business Platform's prices"
         items={[
           {
             label: 'Meta for Developers: Pricing on the WhatsApp Business Platform',
@@ -89,7 +90,7 @@ const seen = new Date('2026-12-06');
   }
 
   <Closing page={page} line="Talk to us to get started.">
-    <Fragment slot="title">Ask what it costs for <em>your team</em>.</Fragment>
+    <Fragment slot="title">Send us your <em>two answers</em>.</Fragment>
   </Closing>
 </Base>
 
@@ -97,9 +98,6 @@ const seen = new Date('2026-12-06');
   .after {
     display: grid;
     gap: var(--space-4);
-  }
-  .after-line {
-    color: var(--ink-2);
   }
   .nowrap {
     white-space: nowrap;

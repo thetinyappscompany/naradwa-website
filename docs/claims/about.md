@@ -10,5 +10,6 @@ Written to product version 0.10.3. Nothing is said about the founder, the team, 
 | A new install sends nothing automatic at night; every automatic message is paced and limited; an admin loosens what they need. | 01-product-overview, "Design principles" 1 |
 | Only a person's reply ends a customer's wait; auto-replies and alerts never count. | 01-product-overview, "Design principles" 2 |
 | Screens show a fact once; the first screen shows the essentials and the rest opens on demand. | 01-product-overview, "Design principles" 5 |
-| The linking screen says what kind of connection it is and what can get a number restricted. | 01-product-overview, "Design principles" 8 |
+| NaradWa is an unofficial connection, and the linking screen says so. | 01-product-overview, "Design principles" 8 |
+| WhatsApp can restrict any number that sends automated messages, with any tool. | 18-marketing-and-sales-messages, "Honest answers" (Can my number get banned?), written without the word "bulk" because `/about/` is not on the `bulk` allow-list |
 | Narad Muni is the messenger who carries news between worlds; NaradWa carries the customer's message to the right person and the answer back. | 01-product-overview, "What NaradWa is" (The name). What "Wa" stands for is not said. |

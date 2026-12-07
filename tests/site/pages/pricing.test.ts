@@ -30,3 +30,12 @@ test('/pricing/ has the agreed title and h1', () => {
   expect(page().root.querySelector('title')?.text).toBe('Pricing | NaradWa');
   expect(page().root.querySelector('h1')?.text.replace(/\s+/g, ' ').trim()).toBe('Pricing: talk to us.');
 });
+
+test('/pricing/ says "we tell you what it costs" once', () => {
+  expect((page().text.match(/what (NaradWa|it) costs/gi) ?? []).length).toBeLessThanOrEqual(1);
+});
+
+test('/pricing/ labels its source as the source for the Business Platform prices only', () => {
+  const head = page().root.querySelector('[data-section="fact"] .sources-title')!.text.replace(/\s+/g, ' ').trim();
+  expect(head).toBe("Source for the Business Platform's prices");
+});

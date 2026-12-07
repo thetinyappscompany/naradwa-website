@@ -37,7 +37,7 @@ const hasPhoto = !isPlaceholder(f.photo);
       lede="In many firms one office phone holds every customer chat, and nobody knows who replied. We built NaradWa for that."
     >
       <Fragment slot="title">Why we built <em>NaradWa</em>.</Fragment>
-      <p slot="after" class="after-line">Our own company runs on NaradWa every day.</p>
+      <p slot="after" class="lede">Our own company runs on NaradWa every day.</p>
     </PageHero>
 
     {
@@ -84,8 +84,9 @@ const hasPhoto = !isPlaceholder(f.photo);
         <Card tone="bone">
           <h3>Honest about WhatsApp</h3>
           <p>
-            The screen where you link a number says plainly what kind of connection it is, and what can get a number
-            restricted. Read <a href="/how-naradwa-connects/">how NaradWa connects</a>.
+            NaradWa is an unofficial connection, and the screen where you link a number says so. WhatsApp can restrict
+            any number that sends automated messages, with any tool. Read
+            <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>.
           </p>
         </Card>
       </Grid>
@@ -106,9 +107,6 @@ const hasPhoto = !isPlaceholder(f.photo);
 </Base>
 
 <style>
-  .after-line {
-    color: var(--ink-2);
-  }
   .note {
     display: grid;
     gap: var(--space-4);

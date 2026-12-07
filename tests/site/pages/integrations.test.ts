@@ -19,3 +19,26 @@ test('/integrations/ names Frappe CRM and Frappe Helpdesk in full', () => {
 test('/integrations/ has the agreed title', () => {
   expect(page().root.querySelector('title')?.text).toBe('Integrations: ERPNext, CRM, Helpdesk | NaradWa');
 });
+
+const count = (s: string, re: RegExp) => (s.match(new RegExp(re.source, 'g' + re.flags.replace('g', ''))) ?? []).length;
+
+test('/integrations/ ERPNext heading says only what sits beside the chat (R43)', () => {
+  const h2 = page().root.querySelector('[data-section="erpnext"] h2')!.text.replace(/\s+/g, ' ').trim();
+  expect(h2).toBe('What the customer owes, beside the chat.');
+  expect(page().text).not.toMatch(/Orders[^.]*beside the chat/);
+});
+
+test('/integrations/ claims no more than chapter 10 about statuses', () => {
+  expect(page().text).not.toContain('never out of date');
+  expect(page().text).toContain('each time the panel is drawn');
+});
+
+test('/integrations/ says each fact once', () => {
+  expect(count(page().text, /by phone number/)).toBeLessThanOrEqual(1);
+  expect(count(page().text, /agent's name|lead's owner/)).toBeLessThanOrEqual(1);
+});
+
+test('/integrations/ says quiet hours are a default and linking needs CRM access', () => {
+  expect(page().text).toMatch(/by default/);
+  expect(page().text).toMatch(/with CRM access links/);
+});

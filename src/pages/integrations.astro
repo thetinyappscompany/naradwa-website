@@ -31,7 +31,7 @@ const path = '/integrations/';
     <PageHero
       page={page}
       label="Integrations"
-      lede="Tickets, leads and customer records sit beside the WhatsApp chat, so nobody retypes anything."
+      lede="NaradWa connects your WhatsApp chats to Helpdesk, CRM and ERPNext, so nobody retypes a customer's details."
     >
       <Fragment slot="title">WhatsApp joins your <em>business records</em>.</Fragment>
     </PageHero>
@@ -47,7 +47,7 @@ const path = '/integrations/';
         <Checks
           items={[
             'When one record matches, it is linked by itself. When several could, an agent picks the right one.',
-            'Ticket and deal statuses are read from the other app each time, so they are never out of date.',
+            'Ticket and deal statuses are read from the other app each time the panel is drawn.',
             'Unlink a wrong match once, and it is never linked to that chat again by itself.',
           ]}
         />
@@ -69,7 +69,7 @@ const path = '/integrations/';
           { title: 'Tap Create ticket', text: "On a message, or in the chat's header. The subject fills in from the message's first line." },
           { title: 'Choose who takes it', text: 'Pick the Helpdesk team, the person it is assigned to and a due date.' },
           { title: 'The specialist gets the full story', text: 'The ticket holds the message, its photo or document, and a link back to the chat.' },
-          { title: 'Add what comes later', text: 'The customer sends the order number ten minutes later. One tap adds it to the same ticket.' },
+          { title: 'Add what comes later', text: 'The customer sends the order number ten minutes later. Add to ticket puts it in the same ticket.' },
         ]}
       />
     </div>
@@ -103,15 +103,14 @@ const path = '/integrations/';
         <Card>
           <h3>What goes into CRM</h3>
           <p>
-            The person's name and mobile number from the chat, the company name and a one-line note if the agent adds
-            them, and the agent as the lead's owner.
+            The person's name and mobile number from the chat, and the company name and a one-line note if the agent
+            adds them.
           </p>
         </Card>
         <Card>
           <h3>What stays in NaradWa</h3>
           <p>
-            The messages and files stay in the chat. Once the lead is made, NaradWa writes nothing more into CRM. It
-            only reads the lead's status.
+            The messages and files stay in the chat. Once the lead is made, NaradWa writes nothing more into CRM.
           </p>
         </Card>
       </Grid>
@@ -119,7 +118,7 @@ const path = '/integrations/';
     <div class="after reveal">
       <Checks
         items={[
-          'If CRM already has this number, the agent links the lead or deal that is there instead.',
+          'If CRM already has this number, the form says so. An agent with CRM access links the lead or deal that is there instead.',
           'Nothing is created by itself, so CRM does not fill up with every unknown number.',
           'When the lead becomes a deal in CRM, the chat shows the deal and its status.',
         ]}
@@ -130,12 +129,12 @@ const path = '/integrations/';
   <Section id="erpnext" tone="paper">
     <Split weight="text" align="start">
       <Eyebrow>ERPNext</Eyebrow>
-      <h2>Orders, invoices and money due, <em>beside the chat</em>.</h2>
-      <p class="lede">Turn on ERPNext and each chat is matched to its customer by phone number.</p>
+      <h2>What the customer owes, <em>beside the chat</em>.</h2>
+      <p class="lede">Turn on ERPNext and each chat is matched to its customer record there.</p>
       <Checks
         items={[
-          'The panel beside the chat shows what the customer owes, and what is overdue.',
-          'One click opens their quotations, orders, deliveries, invoices and payments.',
+          'Money that is overdue shows in red.',
+          "One click opens the customer's card, with their quotations, orders, deliveries, invoices and payments.",
           'Amounts show only to people ERPNext lets see them. Everyone else reads Hidden.',
           'NaradWa never changes anything in ERPNext.',
         ]}
@@ -149,8 +148,8 @@ const path = '/integrations/';
             <p class="bubble">Hi Asha, your invoice INV-0042 for Rs&nbsp;12,500 is ready.</p>
           </figure>
           <p>
-            An admin sets up each alert and switches it on. Alerts work with any kind of record, not only ERPNext's,
-            and they go out paced and stay quiet at night.
+            An admin sets up each alert and switches it on. Alerts work with any kind of record, not only ERPNext's.
+            They go out paced, and by default stay quiet at night; an admin can change those hours.
           </p>
         </Card>
       </div>
@@ -160,7 +159,7 @@ const path = '/integrations/';
   <Section id="works-alone">
     <SectionHead
       label="Works alone"
-      lede="Each app has its own switch. An admin turns on only the ones your team uses."
+      lede="Each app has its own switch, so you connect only the apps your team uses."
     >
       Use NaradWa with <em>none of them</em>, or all three.
     </SectionHead>
