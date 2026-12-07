@@ -199,6 +199,47 @@ test('record flow: the finished customer card reads as the product writes it', a
   expect(sr).not.toMatch(/open orders/);
 });
 
+test('record flow: nothing is clipped or overlapping at 320, 360, 768 and 1280 px, with the real font', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/lab/record-flow/');
+    await page.evaluate(() => document.fonts.ready);
+    const bad = await page.evaluate(() => {
+      const out: string[] = [];
+      for (const card of document.querySelectorAll<HTMLElement>('[data-mock="record-flow"] [data-card]')) {
+        const box = card.getBoundingClientRect();
+        if (card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1) out.push(`card clips: ${card.textContent}`);
+        const parts = [...card.children].map((el) => ({ el, r: el.getBoundingClientRect() }));
+        for (const { el, r } of parts) {
+          if (el.scrollWidth > el.clientWidth + 1) out.push(`clipped: ${el.textContent}`);
+          if (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.bottom > box.bottom + 0.5) out.push(`outside its card: ${el.textContent}`);
+        }
+        for (let i = 0; i < parts.length; i++)
+          for (let j = i + 1; j < parts.length; j++) {
+            const a = parts[i].r, b = parts[j].r;
+            if (a.left < b.right && b.left < a.right && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5)
+              out.push(`overlap: ${parts[i].el.textContent} / ${parts[j].el.textContent}`);
+          }
+      }
+      return out;
+    });
+    expect(bad, `at ${width} px`).toEqual([]);
+  }
+});
+
+test('record flow: no fitted width ranges, the customer line simply wraps', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/lab/record-flow/');
+  await page.evaluate(() => document.fonts.ready);
+  const card = page.locator('[data-mock="record-flow"] [data-card]').nth(2);
+  // The pill keeps its own line under the customer line at every width, and the rows keep their gap.
+  const [b, pill] = await Promise.all([card.locator('b').boundingBox(), card.locator('.pill').boundingBox()]);
+  expect(pill!.y).toBeGreaterThan(b!.y + b!.height);
+  await expect(card).not.toHaveCSS('row-gap', '0px');
+});
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
