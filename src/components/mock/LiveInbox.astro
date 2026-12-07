@@ -1,10 +1,12 @@
 ---
 // The live inbox: a small copy of the product's inbox. One customer chat arrives, gets an owner,
 // a private note, an answer, and is resolved. Rebuilt from design sample A (#app). Every word, pill and
-// count is the product's (product document, chapter 04): the list head carries the status pill "Open"
-// with the number of open chats, the only count the inbox shows; a row shows the time of its latest
-// message (no waiting pill, because no waiting alert goes in this story); the assignee menu has Assign
-// to me, the Team list (a green dot for people who are Online) and Unassign.
+// count is the product's (product document, chapter 04): the status pill "Open" with the number of open
+// chats, the only count the inbox shows; a row shows the time of its latest message (no waiting pill,
+// because no waiting alert goes in this story) and, once we have replied, a preview that starts "You:";
+// the assignee menu has Assign to me, the Team list (a green dot for people who are Online; the viewer
+// is not in it) and Unassign. The picture is Ananya's own screen. Resolved takes the chat off the Open
+// list, so the finished picture shows the list without it and the count at 12 again.
 // The HTML is the finished picture (state "resolved", all four messages). src/scripts/live-inbox.ts
 // rewinds and plays it only when motion is allowed. The picture is hidden from screen readers;
 // the paragraph beside it tells the same story in words, and the captions are real text.
@@ -23,10 +25,10 @@ const steps = ['A chat arrives', 'It gets an owner', 'The team talks privately',
 // Avatar tones come from the tokens only: forest, saffron-soft, ink-2 and plain paper.
 type Tone = 'forest' | 'saf' | 'ink' | 'plain';
 const others: { av: string; tone: Tone; name: string; sub: string; time: string }[] = [
-  { av: 'ST', tone: 'plain', name: 'Sunrise Travels', sub: 'Thanks, tickets received', time: '10:31' },
-  { av: 'AN', tone: 'ink', name: 'Arjun Nair', sub: 'Sending the PO by evening', time: '10:12' },
-  { av: 'PH', tone: 'forest', name: 'Patel Hardware', sub: 'Okay, noted', time: '09:48' },
-  { av: 'FK', tone: 'plain', name: 'Dr. Farah Khan', sub: 'Report looks fine, thank you', time: '09:20' },
+  { av: 'ST', tone: 'plain', name: 'Sunrise Travels', sub: 'Thanks, tickets received', time: '10:31 AM' },
+  { av: 'AN', tone: 'ink', name: 'Arjun Nair', sub: 'Sending the PO by evening', time: '10:12 AM' },
+  { av: 'PH', tone: 'forest', name: 'Patel Hardware', sub: 'Okay, noted', time: '9:48 AM' },
+  { av: 'FK', tone: 'plain', name: 'Dr. Farah Khan', sub: 'Report looks fine, thank you', time: '9:20 AM' },
 ];
 
 // Open chats the reader can see, as the status pill counts them: more than the rows on show.
@@ -39,7 +41,7 @@ const OPEN = 12;
     An example of the NaradWa inbox. A new chat arrives on the Sales number from Meera Textiles: "Hi, is the 20 pc order
     dispatched?" The chat is assigned to Ananya. In a private note, which the customer never sees, Ananya asks Rohit "is
     this dispatched?" and Rohit answers "Left at 11 am. LR copy is on the order." Ananya replies to the customer "Yes,
-    dispatched at 11 am today. Sending the LR copy now." The customer reads it, and the chat is resolved.
+    dispatched at 11 am today. Sending the LR copy now." The customer reads it, and the chat is resolved, which takes it off the list of open chats.
   </p>
 
   <div class="frame" aria-hidden="true">
@@ -48,15 +50,17 @@ const OPEN = 12;
         <div class="list fade">
           <div class="list-head">
             <strong>Inbox</strong>
+            {/* In the product the status pill sits in the filter row under the heading (chapter 04,
+                Filters). This small copy has no filter row, so it sits on the heading line. */}
             <span class="status-pill" data-status-pill>Open <b data-open-count data-open={OPEN}>{OPEN}</b></span>
           </div>
-          <ul class="chats" data-chat-list>
+          <ul class="chats is-left" data-chat-list>
             <li class="chat sel" data-new-chat>
               <span class="av" data-tone="saf">MT</span>
-              <span class="chat-text"><span class="chat-name">Meera Textiles</span><span class="chat-sub">Is the 20 pc order dispatched?</span></span>
+              <span class="chat-text"><span class="chat-name">Meera Textiles</span><span class="chat-sub sub-swap is-on" data-sub><span>Is the 20 pc order dispatched?</span><span>You: Yes, dispatched at 11 am today. Sending the LR copy now.</span></span></span>
               <span class="swap meta is-on" data-meta>
-                <span class="layer">10:42</span>
-                <span class="layer">10:44</span>
+                <span class="layer">10:42 AM</span>
+                <span class="layer">10:44 AM</span>
               </span>
             </li>
             {
@@ -90,7 +94,7 @@ const OPEN = 12;
           </div>
 
           <div class="body" data-body>
-            <div class="msg in">Hi, is the 20 pc order dispatched?<small>10:42</small></div>
+            <div class="msg in">Hi, is the 20 pc order dispatched?<small>10:42 AM</small></div>
             <div class="msg note">
               <b><Icon name="lock-simple" size={12} />Private note from Ananya</b><span class="at">@Rohit</span> is this dispatched?
             </div>
@@ -98,7 +102,7 @@ const OPEN = 12;
               <b><Icon name="lock-simple" size={12} />Private note from Rohit</b>Left at 11 am. LR copy is on the order.
             </div>
             <div class="msg out is-read">
-              Yes, dispatched at 11 am today. Sending the LR copy now.<small>10:44<Icon name="checks" size={14} /></small>
+              Yes, dispatched at 11 am today. Sending the LR copy now.<small>10:44 AM<Icon name="checks" size={14} /></small>
             </div>
           </div>
 
@@ -115,13 +119,10 @@ const OPEN = 12;
 
           <div class="pop" data-pop>
             <ul>
-              <li data-item data-pick><Icon name="user-plus" size={16} /><span data-label>Assign to me</span></li>
+              <li data-item data-pick><Icon name="user-circle" size={16} /><span data-label>Assign to me</span></li>
             </ul>
             <p>Team</p>
             <ul>
-              <li data-item>
-                <span class="mini" data-tone="forest">A</span><span data-label>Ananya</span><span class="online" data-online />
-              </li>
               <li data-item>
                 <span class="mini" data-tone="saf">I</span>
                 <span class="person"><span data-label>Imran</span><small>Gets access to this chat</small></span>
@@ -329,7 +330,9 @@ const OPEN = 12;
     padding-inline: var(--space-4) var(--space-3);
     border-block-end: 1px solid var(--line);
     background: var(--bone);
-    transition: transform var(--dur) var(--ease);
+    transition:
+      transform var(--dur) var(--ease),
+      opacity var(--dur) var(--ease);
   }
   .chat.sel {
     background: var(--paper);
@@ -365,21 +368,39 @@ const OPEN = 12;
   .meta-plain,
   .meta > .layer {
     display: flex;
-    flex-direction: column;
     align-items: flex-end;
-    gap: var(--space-1);
     color: var(--muted);
+  }
+  /* The preview before and after our reply share one cell; only opacity changes. */
+  .sub-swap {
+    display: grid;
+  }
+  .sub-swap > span {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .sub-swap > span:last-child,
+  .sub-swap.is-on > span:first-child {
+    opacity: 0;
+  }
+  .sub-swap.is-on > span:last-child {
+    opacity: 1;
   }
   .meta {
     justify-items: end;
   }
 
-  /* Before the chat arrives its row is clear and the rows under it sit one row higher; on arrival
-     they slide down and the new row drops in. Transform and opacity only, so nothing reflows. */
-  .chats.is-idle .chat {
+  /* Before the chat arrives (is-idle), and once it is resolved and leaves the Open list (is-left), its
+     row is clear and the rows under it sit one row higher; on arrival they slide down and the new row
+     drops in; on leaving the row fades and the rows slide up. Transform and opacity only, so nothing
+     reflows. */
+  .chats:is(.is-idle, .is-left) .chat {
     transform: translateY(-100%);
   }
-  .chats.is-idle .chat.sel {
+  .chats:is(.is-idle, .is-left) .chat.sel {
     transform: none;
     opacity: 0;
   }
@@ -629,7 +650,7 @@ const OPEN = 12;
     color: var(--muted);
     font-weight: 600;
   }
-  .pop ul + p,
+  /* AssigneeMenu.tsx: the "Team" label follows Assign to me; a separator comes before Unassign. */
   .pop p + ul + ul {
     margin-block-start: var(--space-1);
     border-block-start: 1px solid var(--line);

@@ -5,8 +5,10 @@
 // screen and the tab is visible. Leaving either aborts it; coming back starts it again from the
 // beginning. The four messages are the page's own nodes, moved out and back in, never copied, so
 // there can never be more than four. As in the product, the row shows no waiting pill (no waiting alert
-// goes in this story) and the only count is the status pill's number of open chats: one more while
-// the chat is open, one fewer once it is resolved.
+// goes in this story), its preview starts "You:" once Ananya (the viewer) has replied, and the only
+// count is the status pill's number of open chats. Resolved takes the chat off the Open list: the row
+// fades and the rows under it slide up, and the count goes back to 12. The list and the count change
+// together, so they agree in every state.
 
 type State = 'idle' | 'arrived' | 'assigned' | 'noted' | 'answered' | 'resolved';
 
@@ -41,6 +43,7 @@ function setup(root: HTMLElement) {
   const list = $('[data-chat-list]');
   const row = $('[data-new-chat]');
   const meta = $('[data-meta]');
+  const sub = $('[data-sub]');
   const count = $('[data-open-count]');
   const owner = $('[data-owner]');
   const status = $('[data-status]');
@@ -51,7 +54,7 @@ function setup(root: HTMLElement) {
   const tabNote = $('[data-tab-note]');
   const pop = $('[data-pop]');
   const pick = $('[data-pick]');
-  if (!app || !list || !row || !meta || !count || !owner || !status || !body || !composer || !typed) return;
+  if (!app || !list || !row || !meta || !sub || !count || !owner || !status || !body || !composer || !typed) return;
   if (!tabReply || !tabNote || !pop || !pick) return;
   const msgs = [...body.querySelectorAll<HTMLElement>('.msg')];
   if (msgs.length !== 4) return;
@@ -111,9 +114,11 @@ function setup(root: HTMLElement) {
       status!.classList.remove('is-on');
       pop!.classList.remove('is-open');
       pick!.classList.remove('is-pick');
+      list!.classList.remove('is-left');
       list!.classList.add('is-idle');
       row!.classList.remove('is-new');
       meta!.classList.remove('is-on');
+      sub!.classList.remove('is-on');
       setOpen(open);
       app!.classList.add('is-empty');
       setState('idle');
@@ -125,6 +130,7 @@ function setup(root: HTMLElement) {
     snap(() => {
       app!.classList.remove('is-out', 'is-empty');
       list!.classList.remove('is-idle');
+      list!.classList.add('is-left');
       row!.classList.remove('is-new');
       for (const m of msgs) {
         m.classList.remove('is-new');
@@ -140,6 +146,7 @@ function setup(root: HTMLElement) {
       owner!.classList.add('is-on');
       status!.classList.add('is-on');
       meta!.classList.add('is-on');
+      sub!.classList.add('is-on');
       setOpen(open);
       setState('resolved');
     });
@@ -185,10 +192,13 @@ function setup(root: HTMLElement) {
     await type(REPLY, signal);
     add(mOut);
     meta!.classList.add('is-on');
+    sub!.classList.add('is-on');
     await sleep(900, signal);
     mOut.classList.add('is-read');
     await sleep(700, signal);
     status!.classList.add('is-on');
+    row!.classList.remove('is-new'); // its drop-in animation would hold it in place
+    list!.classList.add('is-left'); // Resolved leaves the Open list
     setOpen(open);
     setState('resolved');
     await sleep(3600, signal);

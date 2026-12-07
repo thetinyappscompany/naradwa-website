@@ -27,13 +27,22 @@ test.describe('scripts off', () => {
     await expect(root.locator('[data-new-chat] [data-meta]')).not.toContainText('min');
     // The assignee menu: Assign to me, the Team list (alphabetical, green dot only for Online), Unassign.
     const pop = root.locator('[data-pop]');
-    await expect(pop.locator('[data-item] [data-label]')).toHaveText(['Assign to me', 'Ananya', 'Imran', 'Rohit', 'Unassign']);
-    await expect(pop.locator('[data-item]').nth(2)).toContainText('Gets access to this chat');
+    // The picture is Ananya's own screen, and the product's Team list leaves out the viewer
+    // (AssigneeMenu.tsx: `.filter((m) => m.user !== me?.user)`), under a "Team" label.
+    await expect(pop.locator('[data-item] [data-label]')).toHaveText(['Assign to me', 'Imran', 'Rohit', 'Unassign']);
+    await expect(pop.locator('[data-item]').nth(1)).toContainText('Gets access to this chat');
     await expect(pop.locator('p')).toHaveText('Team');
-    await expect(pop.locator('[data-online]')).toHaveCount(2);
-    await expect(pop.locator('[data-item]').nth(1).locator('[data-online]')).toHaveCount(1);
-    await expect(pop.locator('[data-item]').nth(3).locator('[data-online]')).toHaveCount(1);
+    await expect(pop.locator('[data-online]')).toHaveCount(1);
+    await expect(pop.locator('[data-item]').nth(2).locator('[data-online]')).toHaveCount(1);
     await expect(pop).not.toContainText(/Sales|Dispatch|Accounts/);
+    // Resolved takes the chat off the Open list (chapter 04, Chat status): the row is gone and the
+    // count does not include it.
+    await expect(root.locator('[data-chat-list]')).toHaveClass(/is-left/);
+    await expect(root.locator('[data-new-chat]')).toHaveCSS('opacity', '0');
+    // Times carry AM/PM, as the product's clock times do.
+    const times = await root.locator('.meta-plain, .msg small').allTextContents();
+    expect(times.length).toBeGreaterThan(4);
+    for (const t of times) expect(t.trim()).toMatch(/^\d{1,2}:\d{2} (AM|PM)$/);
   });
 });
 
@@ -191,6 +200,39 @@ test('no wait pill, no waiting count and no team words, over a whole loop', asyn
   }
   expect(samples).toBeGreaterThan(50);
   expect([...states]).toEqual(expect.arrayContaining(['arrived', 'assigned', 'resolved']));
+});
+
+// The count and the list agree in every state: 12 open chats, 13 while Meera Textiles' chat is in
+// the list. After the reply the row's preview starts with who sent it: "You:", since the picture is
+// Ananya's own screen (chapter 04, Line 2: 'When the latest message is ours it starts with who sent it').
+test('the open count matches the list, and the row shows "You:" after the reply, over a whole loop', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto(URL);
+  await expect(inbox(page)).toHaveAttribute('data-state', 'idle', { timeout: 10_000 });
+  const end = Date.now() + 21_000;
+  const states = new Set<string>();
+  let sawYou = false;
+  while (Date.now() < end) {
+    const seen = await page.evaluate(() => {
+      const root = document.querySelector<HTMLElement>('[data-mock="inbox"]')!;
+      const list = root.querySelector('[data-chat-list]')!;
+      const sub = root.querySelector('[data-sub]')!;
+      return {
+        state: root.dataset.state ?? '',
+        inList: !list.classList.contains('is-idle') && !list.classList.contains('is-left'),
+        count: root.querySelector('[data-open-count]')!.textContent!.trim(),
+        subOn: sub.classList.contains('is-on'),
+      };
+    });
+    states.add(seen.state);
+    expect(seen.count, `state ${seen.state}`).toBe(seen.inList ? '13' : '12');
+    expect(seen.inList, `state ${seen.state}`).toBe(['arrived', 'assigned', 'noted', 'answered'].includes(seen.state));
+    if (seen.state === 'answered' && seen.subOn) sawYou = true;
+    await page.waitForTimeout(200);
+  }
+  expect([...states]).toEqual(expect.arrayContaining(['idle', 'arrived', 'answered', 'resolved']));
+  expect(sawYou, 'the preview switched to the reply while the chat was answered').toBe(true);
+  await expect(inbox(page).locator('[data-sub] > :last-child')).toHaveText(/^You: Yes, dispatched at 11 am today/);
 });
 
 test('the finished chat fits inside the inbox, nothing clipped', async ({ page }) => {
