@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 
-const FOREST = '#0e3b2c';
+const FOREST = '#023a24';
 const BONE = '#eef0e7';
 const logo = readFileSync('src/assets/logo.svg', 'utf8');
 if (!logo.includes('fill="currentColor"')) throw new Error('src/assets/logo.svg no longer has fill="currentColor"; the icons cannot be coloured');

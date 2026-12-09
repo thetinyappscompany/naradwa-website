@@ -5,8 +5,8 @@
   /* Colour. One accent (saffron); no other hues. */
   --bone: #eef0e7;
   --paper: #f8f9f3;
-  --forest: #0e3b2c;
-  --forest-deep: #0a3024; /* forest, pressed */
+  --forest: #023a24;
+  --forest-deep: #012e1c; /* forest, pressed */
   --ink: #0b2a20;
   --ink-2: #36514a;
   /* Muted is 4.7:1 on bone and 5.1:1 on paper (tests/unit/contrast.test.ts). On --saf-soft it drops
@@ -23,7 +23,7 @@
   /* A link's resting underline: one fixed, opaque colour, so it keeps 3:1 against bone (3.4) and
      paper (3.7) whatever the text colour around it (tests/unit/contrast.test.ts). */
   --link-underline: #6f857d;
-  --link-underline-on-forest: #8fa69b; /* 4.8:1 on forest */
+  --link-underline-on-forest: #8fa69b; /* passes 4.5:1 on forest (tests/unit/contrast.test.ts) */
 
   /* Type. Fluid sizes run from a 320 px phone to a 1440 px screen and stay in rem,
      so a reader's own text size still scales them. */
