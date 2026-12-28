@@ -15,5 +15,6 @@ Static marketing site for NaradWa, built with Astro 7.
 | `npm run test:site` | Checks on the built `dist/` |
 | `npm run test:e2e` | Browser tests against `dist-lab/` |
 | `npm run verify` | Build, unit, site, lab build, browser tests, in that order |
+| `npm run budget` | Build, then the speed limits on five pages (Lighthouse, mobile setting) |
 
 Setup: `npm install`, then `npx playwright install chromium`.
