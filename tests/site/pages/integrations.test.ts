@@ -38,13 +38,19 @@ test('/integrations/ says each fact once', () => {
   expect(count(page().text, /agent's name|lead's owner/)).toBeLessThanOrEqual(1);
 });
 
-test('/integrations/ says what 0.14.0 does: work inside NaradWa, messages to the customer, same site only', () => {
+test('/integrations/ says what 0.14.0 does: roles, messages to the customer, same set-up only', () => {
   const text = page().text.replace(/\s+/g, ' ');
   expect(text).not.toContain('writes nothing more into CRM');
   expect(text).not.toContain('or opening one, needs a login there');
-  expect(text).toContain('open and update tickets, leads and deals inside NaradWa');
+  // Where the work is done is told once for tickets and once for leads, in the two ledes.
+  expect(count(text, /in Helpdesk or in NaradWa/)).toBe(1);
+  expect(count(text, /in CRM or in NaradWa/)).toBe(1);
+  expect(text).toContain('CRM changes only when someone on your team changes it.');
+  expect(text).not.toMatch(/NaradWa's CRM screen|inside NaradWa/);
+  expect(text).toContain("Each person's role decides whether they may open tickets, leads and deals. Opening an ERPNext record still needs an ERPNext login.");
   expect(count(text, /rating from 1 to 5/)).toBe(1);
-  expect(text).toMatch(/same site as NaradWa/);
+  expect(text).toContain('Helpdesk, CRM and ERPNext connect when they run together with NaradWa, on the same set-up, so talk to us first if any of them runs somewhere else.');
+  expect(text).not.toMatch(/same site as/);
 });
 
 test('/integrations/ says quiet hours are a default and linking needs CRM access', () => {
