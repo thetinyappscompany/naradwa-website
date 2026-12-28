@@ -93,6 +93,7 @@ const steps = [
   }
   .steps {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* a card is never wider than its column */
     gap: var(--space-8);
   }
   .step h3 {
