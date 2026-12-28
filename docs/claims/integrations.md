@@ -6,7 +6,7 @@ Claims made in words on the page:
 
 | Claim | Chapter |
 |---|---|
-| NaradWa connects WhatsApp chats to Helpdesk, CRM and ERPNext, so nobody retypes a customer's details. | 10-integrations, "In one line" |
+| NaradWa connects WhatsApp chats to Helpdesk, CRM and ERPNext, without retyping the customer's details. | 10-integrations, "In one line" |
 | Every chat is matched by phone number to Frappe Helpdesk tickets, Frappe CRM leads and deals, and ERPNext customers. | 10-integrations, "Linked records on a chat" (What it is; How it works 2); 07-contacts-and-people, "Matching to other apps" |
 | One matching record is linked by itself; when several could match, an agent picks. | 10-integrations, "Linked records on a chat", How it works 2 |
 | Ticket and deal statuses are read from the other app each time the panel is drawn. | 10-integrations, "Linked records on a chat", How it works 6 ("reads it from the other app each time the panel is drawn") |

@@ -9,7 +9,7 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Hero: NaradWa gives every chat an owner, a status and a history. | 18-marketing-and-sales-messages, "Positioning"; 04-inbox-and-chats, "Assignment", "Chat status", "Chat activity trail" |
 | Hero: Keep your number and your groups. Link by scanning a QR code. | 03-numbers-and-connection, "Link a number by QR code"; 06-groups, "Group chats in the inbox"; 18, "Messages by audience" |
 | Worries: When a salesperson leaves, the chats stay with the company. | 01-product-overview, problem table; 02-how-it-works, "Where data is stored" |
-| Worries: Give their chats to a teammate, and no customer has to explain again (the new owner sees the whole history). | 04-inbox-and-chats, "Assignment" (being given a chat gives access to it); 02-how-it-works, "Where data is stored" |
+| Worries: Give their chats to a teammate, who can read what was said before. | 04-inbox-and-chats, "Assignment" (being given a chat gives access to it); 02-how-it-works, "Where data is stored" |
 | Worries: When a customer waits past your limit, the chat's owner gets an alert; from then on the chat shows how many minutes the customer has waited. | 09-automation-and-bulk, "Waiting timers and escalations" (first alert to the chat's owner); 04-inbox-and-chats, "Chat list rows" line 127 (the waiting pill shows only after a waiting alert); `frontend/src/features/automation/WaitingPill.tsx` (0.12.6: the wait in words) |
 | Worries: You see when a teammate is already typing a reply, so you hold back (the only line on the page that says teammates see each other at work; the PresenceCard picture shows it). | 05-messaging, "Typing and "who is here"" ("Priya is typing…") |
 | Groups: All your customer groups, organised, even when several of your numbers are in the same group. | 18, "Messages by audience"; 06-groups, "Shared groups: one chat, "+N" and "Reply as"" |
@@ -23,7 +23,7 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Pillar 1: admins and managers see how long customers usually wait for a reply, and which hours of the week are slow. | `frontend/src/features/insights/OverviewTab.tsx`, `HeatMap.tsx`; `naradwa/api/insights.py` needs `see_reports` (0.15.0) |
 | Pillar 2: bring in a teammate to see one chat without handing it over. | 04-inbox-and-chats, "Bring in a teammate" |
 | Pillar 2: the activity trail shows who assigned, flagged or resolved a chat, and when. | 04-inbox-and-chats, "Chat activity trail" |
-| Pillar 3: a message becomes a Helpdesk ticket or a CRM lead in one click. | 10-integrations, "Create a Helpdesk ticket from a chat or a message", "Create a Frappe CRM lead from a chat"; 18, "Messages by audience" |
+| Pillar 3: a message becomes a Helpdesk ticket or a CRM lead from the chat. | 10-integrations, "Create a Helpdesk ticket from a chat or a message", "Create a Frappe CRM lead from a chat"; 18, "Messages by audience" |
 | Pillar 3: with ERPNext connected, the customer's orders and money due sit beside the chat. | 07-contacts-and-people, "Contact panel in the inbox"; 10-integrations, "ERPNext, and WhatsApp Alerts from any Frappe app" |
 | Pillar 3: records can send WhatsApp alerts such as "invoice due". | 09-automation-and-bulk, "WhatsApp alerts from your records"; 18, "Messages by audience" |
 | Pocket: add NaradWa to the home screen on Android or iPhone from the browser. | 11-phone-app-and-notifications, "Install NaradWa on a phone" |

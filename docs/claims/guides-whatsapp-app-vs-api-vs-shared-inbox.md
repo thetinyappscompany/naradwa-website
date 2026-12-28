@@ -11,7 +11,7 @@
 | A shared inbox on a linked device uses one of the four places; the phone must stay on. | 02-how-it-works, "When NaradWa cannot work"; answers.md (`phone-on`) |
 | One phone and up to four linked devices (quoted); logged out after about two weeks unused. | facts-sheet.md §A, §C |
 | Per delivered message by category (marketing, utility, authentication) and country since 1 July 2025; quote "Businesses are only charged when a message is delivered."; 1,000 free service messages, charged from the 1,001st from 1 October 2026; provider fees on top. | facts-sheet.md §E |
-| As of December 2026 API groups are invite-only, up to 8 people, created by the business; the official API cannot be added into existing customer groups (also the answer line, the groups row and the "main catch" cell). | facts-sheet.md §F |
+| As of December 2026 API groups are invite-only, up to 8 people, created by the business; the official API cannot be added into existing customer groups (once in the text and once in the table's groups row). | facts-sheet.md §F |
 | Coexistence: "Group chats will not be synchronized"; groups stay in the app only; broadcast lists switched off. | facts-sheet.md §I |
 | A shared inbox linked the way WhatsApp Web is linked is an unofficial connection, not the official route. | 03-numbers-and-connection, "Link a number by QR code" (the dialog's own words: "This is an unofficial WhatsApp connection."); answers.md (`official`); ruling R32 |
 | WhatsApp can restrict any number that sends bulk or automated messages, with any tool. | answers.md (`restricted`); facts-sheet.md §D; ruling R32 and the Concern A ruling (guide 3 joins the `bulk` allow-list) |

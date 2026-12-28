@@ -59,7 +59,7 @@ export const ANSWERS: Answer[] = [
   {
     id: 'outage',
     q: 'What if our internet or NaradWa is down for a while?',
-    a: 'Messages wait at WhatsApp and come in when the connection returns. Only a very long gap matters: if the phone that owns the number stays unused for about two weeks, WhatsApp logs the link out. Then you scan the QR code again.',
+    a: 'After a short outage, messages that waited at WhatsApp come in when the connection returns. A very long gap is different: if the phone that owns the number stays unused for about two weeks, WhatsApp logs the link out. Then you scan the QR code again.',
     chapter: CH18,
   },
   {

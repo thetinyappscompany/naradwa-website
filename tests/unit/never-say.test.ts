@@ -17,7 +17,7 @@ test('"official" is banned on a product page and allowed on the honest page', ()
   expect(findBanned('not the official WhatsApp Business API', '/how-naradwa-connects/')).toEqual([]);
 });
 test('official and API are allowed on the listed pages only', () => {
-  for (const p of ['/', HC, GR, '/for/dispatch/', G1, G2, G3, G4, G6]) {
+  for (const p of ['/', HC, GR, '/for/dispatch/', '/guides/', G1, G2, G3, G4, G6]) {
     expect(findBanned('officially, the API', p)).toEqual([]);
   }
   expect(rules('officially', '/pricing/')).toEqual(['official']);

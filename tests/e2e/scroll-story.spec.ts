@@ -129,5 +129,5 @@ test('step 4 shows what the product shows beside a chat', async ({ page }) => {
   expect(texts.some((t) => t.includes('Outstanding') && t.includes('Nothing overdue'))).toBe(true);
   expect(texts.filter((t) => t.includes('open orders') || t.includes('Opened in Helpdesk'))).toEqual([]);
   const sentence = (await root.locator('article[data-n="4"] p').first().textContent())?.trim();
-  expect(sentence).toBe("One click makes it a ticket or a lead, beside the customer's tickets, deals and unpaid amount.");
+  expect(sentence).toBe("Make it a ticket or a lead from the chat, beside the customer's tickets, deals and unpaid amount.");
 });

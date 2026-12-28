@@ -76,6 +76,8 @@ describe.each(paths)('%s', (path) => {
     expect(article, 'an Article block').toBeDefined();
     expect(article!.headline).toBeTruthy();
     expect(article!.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(article!.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(String(article!.datePublished) <= String(article!.dateModified)).toBe(true);
     expect(JSON.stringify(article)).not.toContain('TODO:');
   });
 
@@ -121,4 +123,23 @@ test('guide 5 puts no research phrase in owners\' mouths', () => {
 
 test('guide 4 makes no market claim about firms', () => {
   expect(guideText('/guides/manage-whatsapp-groups-as-a-team/')).not.toContain('In many firms');
+});
+
+test('guide 6 keeps to the one line on bulk sending', () => {
+  const text = guideText('/guides/why-whatsapp-restricts-numbers/');
+  expect(text).not.toContain('Send no bulk messages from your number');
+  expect(text).toContain('not for cold bulk messaging');
+  expect(text).toContain('wrote to you or asked to hear from you');
+});
+
+test('guide 3 says once in prose, and once in its table, that the API leaves existing groups out', () => {
+  const guide = pageAt('/guides/whatsapp-app-vs-api-vs-shared-inbox/').root.querySelector('[data-section="guide"]')!;
+  const said = guide.querySelectorAll('p, li, td').filter((el) => /cannot be added|no existing customer groups/.test(el.text));
+  expect(said.filter((el) => el.tagName !== 'TD')).toHaveLength(1);
+  expect(said.filter((el) => el.tagName === 'TD')).toHaveLength(1);
+});
+
+test('the guides index shows each guide under its own question', () => {
+  const shown = pageAt('/guides/').root.querySelectorAll('[data-section="list"] h3').map((h) => squash(h.text));
+  expect(shown.sort()).toEqual(paths.map((p) => squash(pageAt(p).root.querySelector('h1')!.text)).sort());
 });

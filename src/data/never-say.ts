@@ -30,7 +30,7 @@ const G6 = '/guides/why-whatsapp-restricts-numbers/';
 const HC = '/how-naradwa-connects/';
 const GR = '/whatsapp-group-management/';
 
-const officialPages = ['/', HC, GR, '/for/*', G1, G2, G3, G4, G6];
+const officialPages = ['/', HC, GR, '/for/*', '/guides/', G1, G2, G3, G4, G6];
 const legalPages = ['/terms/', '/privacy/'];
 
 /** A shared answer's exact words, so a word may be allowed inside that answer and nowhere else. */

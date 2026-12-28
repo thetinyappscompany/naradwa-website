@@ -50,8 +50,8 @@ const PAGE = 'Guides';
         {
           guides.map((g) => (
             <Card as="li" tone="bone" href={`/guides/${g.id}/`}>
-              <h3>{g.data.listed?.heading ?? g.data.question}</h3>
-              <p>{g.data.listed?.line ?? g.data.description}</p>
+              <h3>{g.data.question}</h3>
+              <p>{g.data.description}</p>
               <p class="checked">
                 Last reviewed <time datetime={isoDate(g.data.lastReviewed)}>{longDate(g.data.lastReviewed)}</time>
               </p>

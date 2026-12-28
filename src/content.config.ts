@@ -25,11 +25,6 @@ const guides = defineCollection({
     lastReviewed: z.coerce.date(),
     /** Order on the guides index, smallest first. */
     order: z.number(),
-    /**
-     * Optional: what the guides index shows instead of the question and description. Only for a
-     * guide whose question uses a word the never-say list allows on the guide but not on /guides/.
-     */
-    listed: z.object({ heading: z.string().min(1), line: z.string().min(1) }).optional(),
     sources: z
       .array(z.object({ label: z.string(), url: z.string().url(), seen: z.coerce.date() }))
       .min(2),

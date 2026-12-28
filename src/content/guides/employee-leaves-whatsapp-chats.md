@@ -2,7 +2,7 @@
 title: What happens to chats when an employee leaves
 question: What happens to customer chats when an employee leaves?
 description: When a salesperson leaves, chats on their phone can leave too. What you can keep in each set-up, and what to do on their last day.
-answer: Chats on an employee's own phone leave with that phone. In NaradWa, chats are kept in your company's own NaradWa, not on anyone's handset, so when someone leaves you remove them from NaradWa and their open chats become unassigned, ready for someone else.
+answer: Chats on an employee's own phone leave with that phone. Chats on a company number stay with the company, if you take the office phone back, log out the person's linked laptop and give their customers to someone else.
 published: 2026-12-07
 lastReviewed: 2026-12-07
 order: 5
@@ -46,10 +46,10 @@ This table lists each place the chats can be and the step for each.
 
 ## Where NaradWa fits
 
-In NaradWa, your team works chats from their own logins, so nobody's phone holds the only copy.
+In NaradWa, your team works chats from their own logins. The chats are kept in your company's own NaradWa, not on anyone's handset.
 
 When someone leaves, you remove them from NaradWa. From then on they cannot use the inbox. Their messages, notes and history stay, and their open chats become unassigned, so you can give each one to someone else. Each chat keeps its history and a trail of who assigned and resolved it, so the next person can read what was said before they reply.
 
-It is different if the salesperson's own number was linked to NaradWa. When you unlink it, every chat that number had stays in the inbox, readable and searchable. New replies from that number stop until it is linked again.
+If the salesperson's own number was linked to NaradWa, unlinking it keeps every chat that number had in the inbox, readable and searchable. New replies from that number stop until it is linked again.
 
 To see where chats are kept and who on your team can see them, read [how NaradWa connects to WhatsApp](/how-naradwa-connects/). If several people share one number today, start with [how several people can use one WhatsApp Business number](/guides/whatsapp-business-multiple-users/).

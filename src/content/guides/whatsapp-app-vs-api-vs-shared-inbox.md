@@ -2,13 +2,10 @@
 title: WhatsApp Business app vs API vs shared inbox
 question: 'WhatsApp Business app, the official API, or a shared inbox: which fits your team?'
 description: How the WhatsApp Business app, the official API and a shared inbox differ on people, customer groups and per-message charges, so you can pick one.
-answer: The WhatsApp Business app fits one person or a small team, on one phone and up to four linked devices. The official API fits software that sends messages, with per-message charges, and as of December 2026 cannot be added into existing customer groups; a shared inbox fits a team answering customers, groups included, on its existing number.
+answer: The WhatsApp Business app fits one person or a small team, on one phone and up to four linked devices. The official API fits software that sends messages, with per-message charges; a shared inbox fits a team answering customers, groups included, on its existing number.
 published: 2026-12-06
 lastReviewed: 2026-12-06
 order: 3
-listed:
-  heading: 'The Business app, the WhatsApp Business Platform, or a shared inbox: which fits your team?'
-  line: How the three routes differ on people, customer groups and per-message charges, so you can pick one.
 sources:
   - label: 'WhatsApp Help Center: About linked devices on the WhatsApp Business app'
     url: https://faq.whatsapp.com/647349420360876/?cms_platform=android&lang=en
@@ -66,7 +63,7 @@ This table compares the three routes on people, groups, charges and the main cat
 | Your existing customer groups | All of them | As of December 2026, the official API cannot be added into existing customer groups | All of them |
 | Charges from WhatsApp per message | None | Per delivered message, after 1,000 free service messages a month | None |
 | Who sees which chat | Every device sees every chat | Set in the tool | Set in the tool |
-| The main catch | Five screens at most | Fees, and as of December 2026 no existing customer groups | The phone must stay on |
+| The main catch | Five screens at most | The provider's fees, on top of Meta's | The phone must stay on |
 | Best for | One person or a small team | Software that sends messages for you | A team answering customers |
 
 ## Which fits your team

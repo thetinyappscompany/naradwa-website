@@ -30,7 +30,7 @@ features:
     text: Each reply shows the teammate who sent it. The chat's activity shows who assigned it and who resolved it, and when.
     icon: list-checks
   - title: Voice notes and photos of order lists
-    text: A dealer's voice note or photo arrives as a placeholder in the chat. One click downloads it, and then it plays or opens.
+    text: A dealer's voice note or photo shows in the chat with a download button. One click fetches it, and then it plays or opens.
     icon: microphone
   - title: Money due beside the chat
     text: With ERPNext connected, the dealer's unpaid amount sits beside the chat, and their orders and invoices are one click away.
