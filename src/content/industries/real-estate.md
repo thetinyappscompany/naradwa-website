@@ -2,6 +2,7 @@
 title: WhatsApp inbox for real estate sales teams
 h1: When an agent leaves, the buyer's chat *stays*.
 description: For real estate brokers and builders' sales teams, from the first enquiry to the site visit.
+metaDescription: A shared WhatsApp inbox for real estate brokers and builders' sales teams, to answer buyers together from the first enquiry to the site visit.
 waLabel: Real estate page
 who: real estate teams
 order: 4

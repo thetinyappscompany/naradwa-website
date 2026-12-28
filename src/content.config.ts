@@ -44,12 +44,14 @@ const industries = defineCollection({
       message: 'title plus " | NaradWa" must be at most 60 characters',
     }),
     h1: z.string().min(1),
-    /** The meta description, also printed under the h1: 50 to 160 characters, at most 20 words. */
+    /** The line under the h1, and the meta description unless metaDescription is given: 50 to 160 characters, at most 20 words. */
     description: z
       .string()
       .min(50)
       .max(160)
       .refine((d) => d.split(/\s+/).length <= 20, { message: 'description must be at most 20 words' }),
+    /** Optional: what search results show, where the line under the h1 does not name WhatsApp. */
+    metaDescription: z.string().min(120).max(160).optional(),
     /** The page's short name: it goes into the typed WhatsApp message, e.g. "Distributors page". */
     waLabel: z.string().endsWith(' page'),
     /** The trade as it reads inside a sentence, e.g. "distributors", "CA firms". */

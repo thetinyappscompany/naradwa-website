@@ -4,6 +4,7 @@ Written to product version 0.10.3. The Chapter column names the product-document
 
 | Claim | Chapter |
 |---|---|
+| Meta description: a shared WhatsApp inbox where the team answers customers in one chat. | 01-product-overview, "What NaradWa is" |
 | H1: When an agent leaves, the buyer's chat stays (the chat is on the company number, not the agent's phone). | 08-team-roles-and-access, "People page: adding, changing and removing team members" (Remove from NaradWa: messages, notes and history stay) |
 | Once an admin turns on auto-assign, each new chat goes to an agent in turn, or to the least busy one; Away agents are skipped. | 09-automation-and-bulk, "Auto-assignment" (admins set it up; in turn, least busy; skip people who are Away, on by default) |
 | Switch on the out-of-hours reply, and a lead who writes after closing is told when you open; the chat still waits for a person. | 09-automation-and-bulk, "Auto-replies: out-of-hours, welcome and keyword reply" (admins switch the card on); 04-inbox-and-chats, "Waiting" (automatic messages never end the wait) |

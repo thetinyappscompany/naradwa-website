@@ -45,7 +45,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
 
 <Base
   title={t.title}
-  description={t.description}
+  description={t.metaDescription ?? t.description}
   path={path}
   page={page}
   jsonLd={[

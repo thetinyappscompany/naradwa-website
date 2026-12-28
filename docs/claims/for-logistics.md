@@ -4,6 +4,7 @@ Written to product version 0.10.3. The Chapter column names the product-document
 
 | Claim | Chapter |
 |---|---|
+| Meta description: a shared WhatsApp inbox where the team answers customers in one chat. | 01-product-overview, "What NaradWa is" |
 | H1: Shipper questions, shared by your team (the whole team works the numbers together). | 01-product-overview, "What NaradWa is" |
 | Labels on chats and a filter by them, whichever number the chat came in on. | 04-inbox-and-chats, "Labels on a chat" |
 | An admin can save the filter as a view for the team. | 04-inbox-and-chats, "Saved views" (personal, or shared with the team by an admin) |

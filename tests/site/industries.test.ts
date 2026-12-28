@@ -165,3 +165,16 @@ test('the header menu "Who it\'s for" lists all five trades', () => {
   expect(drop!.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual(TRADES.map((t) => t.path));
   expect(drop!.querySelectorAll('a').map((a) => squash(a.text))).toEqual(TRADES.map((t) => t.label));
 });
+
+// These two lost their search words once: the description must say the trade and "WhatsApp" in plain words.
+test.each([
+  ['logistics', /freight|transporters/i],
+  ['real-estate', /real estate/i],
+])('/for/%s/: the meta description names the trade and WhatsApp, in 120 to 160 characters, with no promise', (id, trade) => {
+  const text = pageAt(`/for/${id}/`).root.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+  expect(text).toMatch(trade);
+  expect(text).toContain('WhatsApp');
+  expect(text).not.toMatch(PROMISE);
+  expect(text.length).toBeGreaterThanOrEqual(120);
+  expect(text.length).toBeLessThanOrEqual(160);
+});
