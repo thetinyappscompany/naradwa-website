@@ -20,6 +20,7 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Pillar 1: a chat is Open, Pending, Snoozed or Resolved; a new customer message opens it again. | 04-inbox-and-chats, "Chat status" |
 | Pillar 1: a snoozed chat comes back by itself. | 04-inbox-and-chats, "Snooze" |
 | Pillar 1: flag the message that still needs an answer. | 04-inbox-and-chats, "Flags" |
+| Pillar 1: admins and managers see how long customers usually wait for a reply, and which hours of the week are slow. | `frontend/src/features/insights/OverviewTab.tsx`, `HeatMap.tsx`; `naradwa/api/insights.py` needs `see_reports` (0.15.0) |
 | Pillar 2: bring in a teammate to see one chat without handing it over. | 04-inbox-and-chats, "Bring in a teammate" |
 | Pillar 2: the activity trail shows who assigned, flagged or resolved a chat, and when. | 04-inbox-and-chats, "Chat activity trail" |
 | Pillar 3: a message becomes a Helpdesk ticket or a CRM lead in one click. | 10-integrations, "Create a Helpdesk ticket from a chat or a message", "Create a Frappe CRM lead from a chat"; 18, "Messages by audience" |

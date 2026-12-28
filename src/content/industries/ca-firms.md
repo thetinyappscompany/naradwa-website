@@ -27,7 +27,7 @@ chat:
     text: Thank you. I will check with you on Monday.
 features:
   - title: Search every message
-    text: Type a word from a client's message, such as a form's name, and NaradWa finds it in every chat you can see. Private notes your team wrote are found too.
+    text: Type a word from a client's message, such as a form's name, and NaradWa finds it in every chat you can see. Private notes your team wrote are found too, and so are files by their name. One more search looks inside a single chat.
     icon: magnifying-glass
   - title: A reminder that repeats
     text: Write a reminder once and set it to repeat, for example on the 1st of every month. Each one goes from your firm's number at its time.

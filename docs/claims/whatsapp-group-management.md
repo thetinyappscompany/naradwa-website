@@ -11,6 +11,8 @@ First written to product version 0.10.3 and checked again against 0.16.0 on 2026
 | The chat shows the number you reply as, and says how many more of yours are in the group ("Sales and 1 more" in the list, "2 numbers" on a phone). (picture too) | `frontend/src/features/inbox/NumberChips.tsx` (0.12.0 words, 0.15.3 look) |
 | "Reply as" chooses which number sends your reply. (picture too: each number with its phone number, a tick on the current one, "Your choice is remembered for this group.") | 06-groups, "Shared groups" ("Reply as"); `frontend/src/features/inbox/ReplyAsMenu.tsx` |
 | Every reply shows the number and the teammate, for example "Sales · Asha". | 06-groups, "Shared groups" (Bubbles) |
+| Tag one member with @, or everyone with @all, from the reply box. | `frontend/src/features/inbox/MentionPicker.tsx`, `naradwa/sender.py` (members 0.12.0, @all 0.15.4) |
+| Answer a group message in that person's own chat. | `frontend/src/features/inbox/MessageMenu.tsx` "Reply privately", `naradwa/api/chats.py` `private_chat` (0.15.5) |
 | Members: add people, remove someone, make or remove an admin. | 06-groups, "Manage group (group admin actions)"; "Add people (one group) and Add to groups (one person, many groups)" |
 | Name and picture: rename, change the description, change or remove the picture. | 06-groups, "Manage group (group admin actions)" |
 | Who can do what: "only admins can send messages" and "only admins can edit group info". | 06-groups, "Manage group (group admin actions)" |

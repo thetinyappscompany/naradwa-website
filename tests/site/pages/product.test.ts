@@ -57,13 +57,19 @@ describe('/product/', () => {
     }
   });
 
-  it('says the team words exactly and nothing about roles', () => {
+  it('says the team words exactly, then the roles and hiding a chat', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const team = page.root.querySelector('[data-section="team"]')!;
     const words = team.structuredText.replace(/\s+/g, ' ').trim().replace(/^Team and access\s*/, '');
-    expect(words).toBe('Sales sees sales. Support sees support. The owner sees everything.');
+    expect(words.startsWith('Sales sees sales. Support sees support. The owner sees everything.')).toBe(true);
+    expect(words).toContain('Admin, Manager, Agent or Moderator, or make your own');
+    expect(words).toMatch(/An admin can erase a hidden chat for good/);
     expect(team.querySelectorAll('img').length).toBe(0);
-    expect(page.text).not.toMatch(/\b(Admin|Agent|Supervisor)\b/);
+    // Supervisor was never a role of the product.
+    expect(page.text).not.toMatch(/\bSupervisor\b/);
+    // The team's reply times are for admins and managers only, and the page says so.
+    const look = page.root.querySelector('[data-section="look-back"]')!.text.replace(/\s+/g, ' ');
+    expect(look).toMatch(/Admins and managers also see how long customers usually wait/);
   });
 });
 

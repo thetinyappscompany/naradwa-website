@@ -32,7 +32,7 @@ features:
     text: Write a private note in the client's chat and @mention a teammate. Only your team sees it, and the teammate gets an alert.
     icon: lock-simple
   - title: A ticket from a message
-    text: If you use Helpdesk, turn a client's message into a ticket with its file attached. Replies to the client still go from the inbox.
+    text: If you use Helpdesk, turn a client's message into a ticket with its file attached. Replies to the client still go from the inbox. In a one-to-one chat, NaradWa can ask the client for a rating from 1 to 5 when the ticket is resolved.
     icon: ticket
 groups: When a new account manager joins, add them to up to 10 client groups in one go, wherever your number is a group admin. NaradWa adds them one group at a time, and the bell tells you how many groups it reached.
 ---

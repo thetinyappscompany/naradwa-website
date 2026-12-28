@@ -27,6 +27,7 @@ Claims made in words on the page:
 | Messages and files are not copied; after the lead is made, CRM changes only when someone on the team changes it, in CRM or on NaradWa's CRM screen. | 10-integrations, "Create a Frappe CRM lead…", How it works 4; `naradwa/integrations/lite_crm.py` (0.14.0): `update_lead`, `update_deal`, `set_next`, `add_note`, `make_deal`, each run by a person |
 | If CRM already has the number, the form says so; an agent with CRM access links the existing lead or deal. | 10-integrations, "Create a Frappe CRM lead…", How it works 3 (an agent without CRM access is only told "Already in CRM") |
 | Nothing is created by itself in CRM. | 10-integrations, "Create a Frappe CRM lead…", Why we built it |
+| One message to the leads in one status, or the deals at one stage, when they are linked to a chat. | `naradwa/broadcasts/sources.py` `CRM_KINDS`, `_from_crm` (only records linked to a contact in NaradWa) |
 | When the lead becomes a deal, the chat shows the deal and its status. | 10-integrations, "Create a Frappe CRM lead…", How it works 6; "Linked records on a chat", How it works 8 |
 | ERPNext on: each chat is matched to its customer record. | 10-integrations, "ERPNext, and WhatsApp Alerts from any Frappe app", What it is 1 and How it works |
 | Heading: what the customer owes sits beside the chat. | 07-contacts-and-people, "Contact panel in the inbox (chat details)", How it works 2: the Outstanding tile (amount, overdue amount) in the details panel beside the chat |

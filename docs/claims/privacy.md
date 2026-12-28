@@ -12,6 +12,7 @@ The page's own unset details (counting tool, web host, grievance officer) are li
 | Chat on WhatsApp opens WhatsApp with a short message naming the page. | Website: `src/lib/wa.ts` |
 | Chats, contacts and team notes are kept in your company's own NaradWa, not on anyone's handset. | 02-how-it-works, "Where data is stored"; answers.md (`data`) |
 | Your company decides who on the team sees what. | 08-team-roles-and-access, "How a person comes to see a chat"; answers.md (`access`) |
+| An admin at your company can hide a chat, which keeps its messages, or erase a hidden chat for good. | `naradwa/hiding.py`, `naradwa/api/hidden.py` at origin/develop (0.11.0) |
 | India's data law: main duties apply from mid-May 2027 (18 months after the Rules were notified in November 2025). | facts-sheet.md §H (wording as the sheet's caveat asks) |
 | We use what you send on WhatsApp to reply, to arrange a demo and to follow up on your enquiry. | lawyer to confirm |
 | How we handle product data for a customer is set out in a separate agreement between that customer and us. | lawyer to confirm (design spec section 6: subscription terms are a separate document, not part of this build) |
