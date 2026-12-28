@@ -5,8 +5,12 @@
 //   npm run budget                build, then measure
 //   node scripts/lighthouse.mjs   measure the build that is there
 //
-// Each page is measured three times and the middle value counts, because one run on a busy computer
-// can be far off. Sizes are what came over the wire: the preview server compresses, as a real host does.
+// Each page is measured three times and the middle value counts. Lighthouse makes a slow phone by
+// slowing this computer down four times, which is right for a computer that scores about 2000 on its
+// speed test (it warns at 1000, "2x weaker"). A computer busy with other work scores less, and then the
+// "phone" is far slower than meant. So a run below STEADY is taken again, up to TRIES runs a page, and
+// every such run is printed. The limits never change. If three steady runs cannot be had, all runs
+// count, and the page can fail for it. Sizes are what came over the wire: the preview server compresses, as a real host does.
 // NW_PORT changes the server's port (4798 by default).
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -17,6 +21,8 @@ import lighthouse from 'lighthouse';
 
 const PAGES = ['/', '/product/', '/how-it-works/', '/guides/whatsapp-business-multiple-users/', '/for/distributors/'];
 const RUNS = 3;
+const TRIES = 10;
+const STEADY = 1500;
 const KB = 1024;
 const LIMITS = [
   { key: 'lcp', name: 'largest paint', max: 2500, show: (v) => `${Math.round(v)} ms` },
@@ -82,6 +88,7 @@ async function measure(path, port) {
     tbt: value('total-blocking-time'),
     script: size(files.filter((f) => f.resourceType === 'Script')),
     total: size(files),
+    speed: lhr.environment.benchmarkIndex,
   };
 }
 
@@ -95,9 +102,16 @@ try {
   const port = await freePort();
   browser = await chromium.launch({ args: [`--remote-debugging-port=${port}`] });
   for (const path of PAGES) {
-    const runs = [];
-    for (let i = 0; i < RUNS; i++) runs.push(await measure(path, port));
+    const all = [];
+    const steady = () => all.filter((r) => r.speed >= STEADY);
+    while (steady().length < RUNS && all.length < TRIES) all.push(await measure(path, port));
+    const enough = steady().length >= RUNS;
+    const runs = enough ? steady() : all;
     console.log(path);
+    for (const r of all.filter((r) => r.speed < STEADY)) {
+      const what = enough ? 'taken again' : 'counted, too few steady runs';
+      console.log(`  slow run (speed ${Math.round(r.speed)}): blocking time ${Math.round(r.tbt)} ms, ${what}`);
+    }
     for (const { key, name, max, only, show } of LIMITS) {
       const v = median(runs.map((r) => r[key]));
       const counts = !only || only === path;
