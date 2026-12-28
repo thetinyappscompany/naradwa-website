@@ -102,6 +102,7 @@ const phone = { text: shown(site.phone, 'phone'), placeholder: isPlaceholder(sit
 <style>
   .demo-form {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* a wide word or button wraps, never pushes the page wider */
     gap: var(--space-6);
     align-items: start;
   }

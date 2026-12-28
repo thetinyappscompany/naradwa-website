@@ -48,9 +48,14 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   }
   li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* a long address wraps, never pushes the page wider */
     gap: var(--space-1);
     padding-block: var(--space-3);
     border-block-end: 1px solid var(--line);
+  }
+  a,
+  .seen {
+    overflow-wrap: anywhere;
   }
   a {
     justify-self: start;

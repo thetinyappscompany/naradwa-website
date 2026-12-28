@@ -99,8 +99,10 @@ const seen = new Date('2026-12-06');
     display: grid;
     gap: var(--space-4);
   }
+  /* Kept whole on one line, and broken only when the line itself is narrower than the word. */
   .nowrap {
-    white-space: nowrap;
+    display: inline-block;
+    max-inline-size: 100%;
   }
   .fact {
     display: grid;
