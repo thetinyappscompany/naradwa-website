@@ -51,7 +51,7 @@ const PAGE = 'Customer groups';
       <Checks
         items={[
           'Each group has one owner, one status and one waiting clock, like any other chat.',
-          'A chip shows the number you reply as, and +1 for your other number in the group.',
+          'The chat shows the number you reply as, and says how many more of yours are in the group.',
           'Reply as lets you choose which number sends, so price questions go from Sales and installation from Support.',
           'Every reply shows the number and the teammate, for example Sales · Asha.',
         ]}
@@ -89,8 +89,8 @@ const PAGE = 'Customer groups';
     <div class="note reveal">
       <Note title="Only the people you trust" icon="lock-simple">
         <p>
-          Managing groups is off for each person until an admin turns it on. Your number must be an admin of the group,
-          and every change shows in the chat with the name of the teammate who made it.
+          Only people whose role allows it can manage groups. The Agent role does not, unless an admin changes that. Your
+          number must be an admin of the group, and every change shows in the chat with the name of the teammate who made it.
         </p>
       </Note>
     </div>

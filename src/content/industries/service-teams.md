@@ -26,7 +26,7 @@ features:
     text: Once an admin switches on the waiting alert, the assigned teammate gets "Neha has waited 10 minutes". At 30 minutes the admins hear too. Both times can be changed.
     icon: hourglass
   - title: Flags on the message that matters
-    text: Flag a client's message in a busy group by hand, or let a word like "urgent" flag it by itself. The Flagged filter lists every one.
+    text: Flag a client's message in a busy group by hand, or let a word like "urgent" flag it by itself. Open Views and pick Flagged to see every one.
     icon: flag
   - title: Private notes inside the group's chat
     text: Write a private note in the client's chat and @mention a teammate. Only your team sees it, and the teammate gets an alert.

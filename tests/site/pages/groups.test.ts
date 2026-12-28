@@ -35,6 +35,13 @@ test('why-not-api carries the sourced sentence and a link to the honest page', (
   expect(s.querySelectorAll('[data-sources] a[href^="https://developers.facebook.com/"]').length).toBeGreaterThan(0);
 });
 
+test('managing groups goes by role, and the other number is told in words', () => {
+  const main = squash(page().root.querySelector('main')!.text);
+  expect(main).not.toContain('off for each person until');
+  expect(main).toContain('Only people whose role allows it can manage groups.');
+  expect(squash(page().root.querySelector('[data-section="one-chat"]')!.text)).not.toContain('+1');
+});
+
 test('nothing suggests a tool makes a number safe', () => {
   const main = squash(page().root.querySelector('main')!.text);
   expect(main).not.toMatch(/safe pace|keep(s)? your number safe/i);
