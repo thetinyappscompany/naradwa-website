@@ -1,15 +1,15 @@
 # Claims: /product/
 
-Every product claim on the Product page, with the chapter of the product document (`docs/product/` in the NaradWa app repository, version 0.10.3) that proves it. None is marked "since 0.10.1" or later. The screenshots come from a local demo with made-up people only (`scripts/shots.mjs`).
+Every product claim on the Product page, with the chapter of the product document (`docs/product/` in the NaradWa app repository, version 0.10.3) that proves it. Checked again against 0.16.0 on 2026-12-28: rows that changed name the product file at origin/develop (0d2782d9) and the release instead. The screenshots come from a local demo with made-up people only: stills of the 0.16.0 recordings made for the intro video, except `chat-note.png` and `numbers.png`, which `scripts/shots.mjs` took earlier and which still match.
 
 The table lists each claim and the chapter that proves it.
 
 | Claim | Chapter |
 |---|---|
-| Main picture's caption: "This is what a sales teammate sees. Aakash's ticket count shows. His deals and the amount he owes read Hidden, because this teammate has no access to them in the CRM or ERPNext." | 10-integrations, contact hub: "Money and 'open in app' links follow the signed-in user's own permission" ("Hidden", "No CRM access", "No ERPNext access"); 07-contacts-and-people, "Who sees money and email on the contact page". The picture is taken signed in as the demo's sales user. |
+| Main picture's caption: "This teammate may see Aakash's deals and what he owes. Someone with no access to them in the CRM or ERPNext reads Hidden in place of the amounts." | 10-integrations, contact hub: "Money and 'open in app' links follow the signed-in user's own permission" ("Hidden", "No CRM access", "No ERPNext access"); 07-contacts-and-people, "Who sees money and email on the contact page". The picture is signed in as a demo teammate who may see the amounts. The tiles still follow the CRM's and ERPNext's own permissions at 0.16.0. |
 | A customer's message lands in the shared inbox, not on one handset | 01-product-overview, "The problems it solves"; 04-inbox-and-chats, "Inbox layout (laptop)" |
 | A chat carries the name of the number it came to (Sales or Support) | 03-numbers-and-connection, "Name, tag and colour"; 04-inbox-and-chats, "Chat list rows" |
-| Past your limit the chat's owner gets a waiting alert; then the row shows the wait, in minutes then hours | 09-automation-and-bulk, "Waiting timers and escalations"; 04-inbox-and-chats, "Chat list rows" line 127 (the waiting pill shows only after a waiting alert: amber after the first, red after the second) |
+| Past your limit the chat's owner gets a waiting alert; then the row shows the wait, 12 minutes then 2 hours | 09-automation-and-bulk, "Waiting timers and escalations"; `frontend/src/features/automation/WaitingPill.tsx` (0.12.6: words, not short forms; the pill shows only after a waiting alert, amber after the first and red after the second, or in grey on every waiting chat while the Waiting filter is on) |
 | A phone alert goes to the people who can see the chat, even when NaradWa is closed | 11-phone-app-and-notifications, "Phone alerts for new messages" |
 | Assigning a chat: nobody replies twice, nobody forgets; everyone sees whose it is | 04-inbox-and-chats, "Assignment"; 18-marketing-and-sales-messages, "Messages by audience" |
 | Being given a chat lets a person see it even without access to the number | 04-inbox-and-chats, "Assignment"; 01-product-overview, "Design principles" 3 |
@@ -25,11 +25,11 @@ The table lists each claim and the chapter that proves it.
 | A resolved chat opens again by itself when the customer writes | 04-inbox-and-chats, "Chat status", auto-reopen |
 | Pending means waiting on something; Snooze puts a chat away until a time | 04-inbox-and-chats, "Chat status" and "Snooze" |
 | A ticket or a lead from a chat with a click; works with CRM, Helpdesk and ERPNext | 10-integrations; 18-marketing-and-sales-messages, "Frappe and ERPNext users" |
-| Home counts your open tasks and your chats: assigned to you, unread, waiting for a reply, not yet assigned; a tile opens that list | 04-inbox-and-chats, "Home screen" |
+| The Today tab in Insights counts your open tasks and your chats: assigned to you, unread, waiting for a reply, not yet assigned; a tile opens the inbox on that list | `frontend/src/features/home/TodayTab.tsx` (0.15.0) |
 | Every chat keeps a trail: who assigned, who resolved, when a waiting alert went out | 04-inbox-and-chats, "Chat activity trail" |
 | Link a number by scanning a QR code with its phone, as for WhatsApp Web | 03-numbers-and-connection, "Link a number by QR code"; 01-product-overview, "What NaradWa is" |
 | Choose how much past history comes in: 7, 30 or 90 days | 03-numbers-and-connection, "Past chats (history) at linking" |
-| See whether each number is connected and how busy it was today | 03-numbers-and-connection, "Number status"; 04-inbox-and-chats, "Home screen" (Numbers) |
+| See whether each number is connected and how busy it was today | 03-numbers-and-connection, "Number status"; `frontend/src/features/home/TodayTab.tsx` (0.15.0), the Numbers list |
 | Decide who on the team may use each number | 03-numbers-and-connection, "Who can use a number" |
 | A group that Sales and Support are both in shows once; reply as either number | 06-groups, "Shared groups: one chat, +N and Reply as" |
 | Manage members and group settings; add one person to many groups; one message to many groups | 06-groups, "Manage group" and "Add people ... Add to groups"; 09-automation-and-bulk, "Group messages" |

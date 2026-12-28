@@ -27,23 +27,25 @@ describe('/product/', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const alts = page.root.querySelectorAll('[data-shot] img').map((i) => i.getAttribute('alt') ?? '');
     const alt = (re: RegExp) => alts.find((a) => re.test(a)) ?? '';
-    // The inbox: whose details show, and what reads Hidden.
-    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Hidden/);
-    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Vikram Rao/);
-    // The group: the menu, and the first member under it.
-    expect(alt(/Monsoon orders/)).toMatch(/Reply as/);
-    expect(alt(/Monsoon orders/)).toMatch(/Meera Iyer/);
-    // The phone: the list ends on Vikram Rao's Support chat.
-    expect(alt(/on a phone/)).toMatch(/Vikram Rao/);
+    // The inbox: whose chat is open, and what his details show.
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Rohan Gupta/);
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Rs 76,500 outstanding/);
+    // The group: the menu, and the member count beside it.
+    expect(alt(/Pune Distributors group, with/)).toMatch(/Reply as/);
+    expect(alt(/Pune Distributors group, with/)).toMatch(/five members/);
+    // The phone: the list ends on Sana Khan's chat, and the bar is today's.
+    expect(alt(/on a phone/)).toMatch(/Sana Khan, with Inbox, Insights, Helpdesk, CRM and More/);
+    // Home became the Today tab of Insights in 0.15.0.
+    expect(alt(/^The Today tab in Insights/)).toMatch(/waiting for reply/);
+    expect(alts.some((a) => /Home/.test(a))).toBe(false);
     // The saved-reply picture is gone.
     expect(alts.some((a) => /saved replies/i.test(a))).toBe(false);
   });
 
-  it('says whose view the main picture is and what it hides', () => {
+  it('says whose view the main picture is and what others read', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const cap = page.root.querySelector('[data-section="intro"] figcaption');
-    expect(cap?.text ?? '').toMatch(/sales teammate/i);
-    expect(cap?.text ?? '').toContain("Aakash's ticket count shows");
+    expect(cap?.text ?? '').toContain("This teammate may see Aakash's deals");
     expect(cap?.text ?? '').toMatch(/Hidden/);
   });
 
@@ -70,6 +72,7 @@ describe('waiting marks follow the product (chapter 04: the pill shows only afte
   it('the product page ties the wait shown on the row to the waiting alert', () => {
     const text = squash(loadPages().find((p) => p.path === '/product/')!.text);
     expect(text).not.toContain('The inbox shows how long Aakash has waited for a reply from a person: 12 min, then 2 h.');
+    expect(text).toContain('Then the row shows the wait: 12 minutes, later 2 hours.');
     expect(text).toMatch(/waiting alert/);
   });
   it('the product claims row says the same', () => {

@@ -2,6 +2,13 @@
 // made-up people only. Run it by hand when the screens change; the PNGs it writes are committed
 // in src/assets/shots/ and the build makes AVIF and WebP copies from them.
 //
+// NOT CURRENT: this script was written for the 0.10.3 screens. Of the pictures now in
+// src/assets/shots/, only chat-note.png and numbers.png came from it. inbox.png, insights.png (it
+// replaced home.png), group-reply-as.png and phone-inbox.png are stills from the 0.16.0 recordings
+// made for the intro video. Before a retake, this script needs new clicks and crops: Home is now the
+// Today tab of Insights, and the inbox's filters, rows and bottom bar have changed. Run as it is, it
+// writes over those pictures and brings home.png back.
+//
 //   node scripts/shots.mjs
 //
 // The demo's address is NW_DEMO_URL (default http://naradwa.localhost:8041). The sign-in comes

@@ -1,6 +1,7 @@
 ---
 // The Product page: one customer chat followed through a team's day, on real screenshots of
-// NaradWa taken from a demo that holds made-up people only (scripts/shots.mjs).
+// NaradWa from a demo that holds made-up people only: stills of 0.16.0 recordings, and two pictures
+// taken earlier by scripts/shots.mjs that still match (chat-note.png, numbers.png).
 // Every product claim here has its row in docs/claims/product.md.
 import Base from '../components/layout/Base.astro';
 import Card from '../components/ui/Card.astro';
@@ -18,7 +19,7 @@ import { breadcrumbJsonLd, softwareJsonLd } from '../lib/seo';
 
 import inbox from '../assets/shots/inbox.png';
 import chatNote from '../assets/shots/chat-note.png';
-import home from '../assets/shots/home.png';
+import insights from '../assets/shots/insights.png';
 import numbers from '../assets/shots/numbers.png';
 import groupReplyAs from '../assets/shots/group-reply-as.png';
 import phoneInbox from '../assets/shots/phone-inbox.png';
@@ -46,8 +47,8 @@ const page = 'Product';
         src={inbox}
         eager
         sizes="(min-width: 1344px) 1280px, calc(100vw - 2 * var(--gutter))"
-        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Kavya Nair down to Vikram Rao, each tagged Sales or Support. In the middle, Aakash Shah's chat, from his request for a rate list to a short delivery and a part payment. On the right, his details: phone, email and company, two open tickets, his deals and the amount he owes both shown as Hidden, and buttons to link a record or create a ticket or a lead."
-        caption="This is what a sales teammate sees. Aakash's ticket count shows. His deals and the amount he owes read Hidden, because this teammate has no access to them in the CRM or ERPNext."
+        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Aakash Shah down to Rohan Gupta, each with a coloured dot for its number: Sales, Support or Accounts. In the middle, Aakash Shah's chat: he wants to repeat an order, and a reply is scheduled for tomorrow at 10:00 AM. On the right, his details: phone, email and company, one open ticket, a deal of Rs 420,000, Rs 76,500 outstanding with Rs 38,500 of it overdue, and buttons to link a record or create a ticket or a lead."
+        caption="This teammate may see Aakash's deals and what he owes. Someone with no access to them in the CRM or ERPNext reads Hidden in place of the amounts."
       />
     </div>
   </Section>
@@ -68,7 +69,7 @@ const page = 'Product';
           },
           {
             title: 'The waiting clock starts',
-            text: "If Aakash waits past your limit, the chat's owner gets a waiting alert. Then the row shows the wait: 12 min, later 2 h.",
+            text: "If Aakash waits past your limit, the chat's owner gets a waiting alert. Then the row shows the wait: 12 minutes, later 2 hours.",
           },
           {
             title: 'The team is told',
@@ -164,17 +165,17 @@ const page = 'Product';
 
   <Section id="look-back">
     <Split flip weight="even">
-      <Eyebrow>Home</Eyebrow>
+      <Eyebrow>Insights</Eyebrow>
       <h2>What is waiting for you, <em>right now</em>.</h2>
       <p class="lede">
-        Home counts your open tasks and your chats: assigned to you, unread, waiting for a reply, not yet assigned.
-        Tap a tile and the inbox opens on that list.
+        The Today tab in Insights counts your open tasks and your chats: assigned to you, unread, waiting for a reply,
+        not yet assigned. Tap a tile and the inbox opens on that list.
       </p>
       <p>And to look back, every chat keeps a trail of who assigned it, who resolved it and when a waiting alert went out.</p>
       <Shot
         slot="visual"
-        src={home}
-        alt="The Home screen: My tasks, then tiles counting chats assigned to me, unread, waiting for reply, mentions, flagged, unassigned and chats with an open ticket."
+        src={insights}
+        alt="The Today tab in Insights. Tiles count chats assigned to me, unread, waiting for reply, mentions, flagged and unassigned, then open tickets, customers waiting, open deals and deals won this month. Below, the four chats that need a reply, each with how long it has waited, and My tasks with two open."
       />
     </Split>
   </Section>
@@ -198,7 +199,7 @@ const page = 'Product';
       <Shot
         slot="visual"
         src={numbers}
-        alt="Home's list of numbers: Sales and Support, each marked Connected, with how many messages each handled today."
+        alt="The list of numbers on the Today tab: Sales and Support, each marked Connected, with how many messages each handled today."
       />
     </Split>
   </Section>
@@ -215,7 +216,7 @@ const page = 'Product';
       <Shot
         slot="visual"
         src={groupReplyAs}
-        alt="The Monsoon orders group, with Sales and Support both in it. The Reply as menu is open above the reply box, offering Sales or Support, and says the choice is remembered for this group. Beside it, the chat's details list both numbers and the first member, Meera Iyer."
+        alt="The Pune Distributors group, with Sales and Support both in it. The Reply as menu is open above the reply box, offering Sales or Support, each with its phone number, and says the choice is remembered for this group. Beside it, the chat's details list both numbers and count five members."
       />
     </Split>
   </Section>
@@ -280,7 +281,7 @@ const page = 'Product';
         src={phoneInbox}
         narrow
         sizes="(min-width: 980px) 352px, min(352px, 100vw)"
-        alt="The NaradWa inbox on a phone: chats from Kavya Nair, Aakash Shah, Shah Traders dealers, Meera Iyer, Arjun Mehta, Rohan Gupta and Vikram Rao, each tagged Sales or Support, with Home, Inbox and Contacts along the bottom."
+        alt="The NaradWa inbox on a phone: chats from Lakshmi Pillai, Ishaan Malhotra, the Pune Distributors group, Aakash Shah, Nisha Agarwal, Vikram Rao, Meera Iyer and Sana Khan, with Inbox, Insights, Helpdesk, CRM and More along the bottom."
       />
     </Split>
   </Section>
