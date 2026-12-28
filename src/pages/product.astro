@@ -47,8 +47,8 @@ const page = 'Product';
         src={inbox}
         eager
         sizes="(min-width: 1344px) 1280px, calc(100vw - 2 * var(--gutter))"
-        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Aakash Shah down to Rohan Gupta, each with a coloured dot for its number: Sales, Support or Accounts. In the middle, Aakash Shah's chat: he wants to repeat an order, and a reply is scheduled for tomorrow at 10:00 AM. On the right, his details: phone, email and company, one open ticket, a deal of Rs 420,000, Rs 76,500 outstanding with Rs 38,500 of it overdue, and buttons to link a record or create a ticket or a lead."
-        caption="This teammate may see Aakash's deals and what he owes. Someone with no access to them in the CRM or ERPNext reads Hidden in place of the amounts."
+        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Aakash Shah down to Arjun Mehta, each with a coloured dot for its number: Sales, Support or Accounts. In the middle, Meera Iyer's chat: an order for 200 cartons is booked, and today's message asks to add 50 more. On the right, Meera's details: phone and company, one open ticket, an open deal of Rs 260,000, Rs 0 outstanding, and buttons to link a record or create a ticket or a lead."
+        caption="Here the teammate can see Meera's deals and unpaid amount. For someone without that access in the CRM or ERPNext, the amounts read Hidden."
       />
     </div>
   </Section>
@@ -166,7 +166,7 @@ const page = 'Product';
   <Section id="look-back">
     <Split flip weight="even">
       <Eyebrow>Insights</Eyebrow>
-      <h2>What is waiting for you, <em>right now</em>.</h2>
+      <h2>See what is waiting, and <em>look back</em>.</h2>
       <p class="lede">
         The Today tab in Insights counts your open tasks and your chats: assigned to you, unread, waiting for a reply,
         not yet assigned. Tap a tile and the inbox opens on that list.
@@ -176,7 +176,7 @@ const page = 'Product';
         One table shows each teammate's open chats, answered requests and usual reply time, and they can export it.
       </p>
       <p>
-        To look back, every chat keeps a trail of who assigned it, who resolved it and when a waiting alert went out.
+        Every chat keeps a trail of who assigned it, who resolved it and when a waiting alert went out.
         Search finds people, messages and files across the chats you can see. One more search looks inside a single chat.
       </p>
       <Shot
@@ -236,7 +236,8 @@ const page = 'Product';
       <Checks
         items={[
           'Give each person a role: Admin, Manager, Agent or Moderator, or make your own.',
-          'Hide a chat nobody needs to see, and it comes back when the customer writes. An admin can erase a hidden chat for good.',
+          'An admin, or a role given that right, can hide a chat nobody needs to see. It comes back when the customer writes.',
+          'Only an admin can erase a hidden chat for good.',
         ]}
       />
     </div>

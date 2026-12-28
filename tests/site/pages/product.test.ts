@@ -27,9 +27,9 @@ describe('/product/', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const alts = page.root.querySelectorAll('[data-shot] img').map((i) => i.getAttribute('alt') ?? '');
     const alt = (re: RegExp) => alts.find((a) => re.test(a)) ?? '';
-    // The inbox: whose chat is open, and what his details show.
-    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Rohan Gupta/);
-    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Rs 76,500 outstanding/);
+    // The inbox: whose chat is open, and what the details beside it show.
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Meera Iyer's chat/);
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/an open deal of Rs 260,000, Rs 0 outstanding/);
     // The group: the menu, and the member count beside it.
     expect(alt(/Pune Distributors group, with/)).toMatch(/Reply as/);
     expect(alt(/Pune Distributors group, with/)).toMatch(/five members/);
@@ -45,8 +45,9 @@ describe('/product/', () => {
   it('says whose view the main picture is and what others read', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const cap = page.root.querySelector('[data-section="intro"] figcaption');
-    expect(cap?.text ?? '').toContain("This teammate may see Aakash's deals");
-    expect(cap?.text ?? '').toMatch(/Hidden/);
+    expect(cap?.text ?? '').toContain(
+      "Here the teammate can see Meera's deals and unpaid amount. For someone without that access in the CRM or ERPNext, the amounts read Hidden.",
+    );
   });
 
   it('names the phone for the voice note, or says nothing of voice notes', () => {
@@ -61,9 +62,12 @@ describe('/product/', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const team = page.root.querySelector('[data-section="team"]')!;
     const words = team.structuredText.replace(/\s+/g, ' ').trim().replace(/^Team and access\s*/, '');
-    expect(words.startsWith('Sales sees sales. Support sees support. The owner sees everything.')).toBe(true);
-    expect(words).toContain('Admin, Manager, Agent or Moderator, or make your own');
-    expect(words).toMatch(/An admin can erase a hidden chat for good/);
+    expect(words).toBe(
+      'Sales sees sales. Support sees support. The owner sees everything. ' +
+        'Give each person a role: Admin, Manager, Agent or Moderator, or make your own. ' +
+        'An admin, or a role given that right, can hide a chat nobody needs to see. It comes back when the customer writes. ' +
+        'Only an admin can erase a hidden chat for good.',
+    );
     expect(team.querySelectorAll('img').length).toBe(0);
     // Supervisor was never a role of the product.
     expect(page.text).not.toMatch(/\bSupervisor\b/);
