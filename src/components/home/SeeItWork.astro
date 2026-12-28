@@ -16,10 +16,19 @@ import SectionHead from '../ui/SectionHead.astro';
   <div class="inbox reveal">
     <LiveInbox />
   </div>
+  <p class="more"><a href="/how-it-works/">How it works, from the first message to getting started</a></p>
 </Section>
 
 <style>
   .inbox {
     max-inline-size: 60rem;
+  }
+  .more {
+    margin-block-start: var(--space-5);
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
   }
 </style>

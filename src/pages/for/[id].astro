@@ -89,7 +89,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
               <Icon name={f.icon} size={22} />
             </span>
             <h3>{f.title}</h3>
-            <p>{f.text}</p>
+            <p>{f.text}{f.link && <Fragment>{' '}<a href={f.link.href}>{f.link.label}</a></Fragment>}</p>
           </li>
         ))
       }

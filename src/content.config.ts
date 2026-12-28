@@ -69,7 +69,18 @@ const industries = defineCollection({
         }),
       )
       .min(2),
-    features: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string() })).min(3).max(4),
+    features: z
+      .array(
+        z.object({
+          title: z.string(),
+          text: z.string(),
+          icon: z.string(),
+          /** Optional: one page to read next, printed after the text. The words say where it goes. */
+          link: z.object({ href: z.string().startsWith('/').endsWith('/'), label: z.string().min(1) }).optional(),
+        }),
+      )
+      .min(3)
+      .max(4),
     /** Only where the research describes a group habit for the trade. */
     groups: z.string().optional(),
   }),

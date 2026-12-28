@@ -35,4 +35,7 @@ features:
   - title: Hand over the chats
     text: Remove a person from NaradWa and their open chats become unassigned, ready for you to give to someone else.
     icon: user-minus
+    link:
+      href: /guides/employee-leaves-whatsapp-chats/
+      label: What happens to customer chats when an employee leaves
 ---
