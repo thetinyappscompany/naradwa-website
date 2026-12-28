@@ -20,6 +20,8 @@ const guides = defineCollection({
     description: z.string().min(50).max(160),
     /** The answer printed under the h1: two sentences at most. */
     answer: z.string().min(1),
+    /** The day the guide was first written; the day of publishing once the site is public. */
+    published: z.coerce.date(),
     lastReviewed: z.coerce.date(),
     /** Order on the guides index, smallest first. */
     order: z.number(),

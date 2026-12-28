@@ -3,6 +3,7 @@ title: Many users on one WhatsApp Business number
 question: How can several people use one WhatsApp Business number?
 description: The four ways a team can share one WhatsApp Business number, what each one allows, and what to watch for. Checked against WhatsApp's own help pages.
 answer: The WhatsApp Business app lets one phone and up to four linked devices use the same number at a time, which suits a small team. A bigger team needs the official API with a software tool on top, or a shared inbox that links the number once and gives each person their own login.
+published: 2026-12-06
 lastReviewed: 2026-12-06
 order: 1
 sources:

@@ -3,6 +3,7 @@ title: More than 4 linked devices on WhatsApp Business
 question: What can you do when you need more than 4 linked devices on WhatsApp Business?
 description: WhatsApp Business allows one phone and up to four linked devices. The honest options when your team needs more, and the catch in each one.
 answer: WhatsApp's help pages allow one phone and up to four linked devices, and show up to 10 devices for Meta Verified or Meta One subscribers, where it is offered. Past that, move to the official API with a software tool, or use a shared inbox that takes one linked-device place and gives each person a login.
+published: 2026-12-06
 lastReviewed: 2026-12-06
 order: 2
 sources:

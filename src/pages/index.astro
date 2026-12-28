@@ -13,7 +13,6 @@ import WhoFor from '../components/home/WhoFor.astro';
 import Worries from '../components/home/Worries.astro';
 import Base from '../components/layout/Base.astro';
 import Closing from '../components/ui/Closing.astro';
-import { breadcrumbJsonLd } from '../lib/seo';
 import { site } from '../site.config';
 
 const page = 'Home';
@@ -26,7 +25,6 @@ const questionsTone = site.show.industries ? 'paper' : 'bone';
   description="NaradWa is a shared WhatsApp inbox for teams. Every customer chat gets an owner, a status and a history, on the number you already use."
   path="/"
   page={page}
-  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }])]}
 >
   <Hero page={page} />
   <Worries />

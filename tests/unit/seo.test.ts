@@ -7,6 +7,7 @@ import {
   ogName,
   orgJsonLd,
   pageTitle,
+  softwareJsonLd,
   websiteJsonLd,
 } from '../../src/lib/seo';
 
@@ -45,9 +46,17 @@ test('orgJsonLd describes the company behind NaradWa', () => {
   const o = orgJsonLd() as Record<string, unknown>;
   expect(o['@context']).toBe('https://schema.org');
   expect(o['@type']).toBe('Organization');
-  expect(o.name).toBe('NaradWa');
+  expect(o.name).toBe('The Tiny Apps Company');
   expect(o.url).toBe('https://naradwa.com/');
-  expect(JSON.stringify(o)).toContain('The Tiny Apps Company');
+  expect(o.brand).toEqual({ '@type': 'Brand', name: 'NaradWa' });
+  expect(o).not.toHaveProperty('parentOrganization');
+});
+test('the company, not the product, publishes the website', () => {
+  const w = websiteJsonLd() as Record<string, unknown>;
+  expect(w.publisher).toMatchObject({ '@type': 'Organization', name: 'The Tiny Apps Company' });
+});
+test('softwareJsonLd claims no phone app: NaradWa runs in the browser', () => {
+  expect((softwareJsonLd() as Record<string, unknown>).operatingSystem).toBe('Web');
 });
 test('websiteJsonLd names the site and its address', () => {
   const w = websiteJsonLd() as Record<string, unknown>;
@@ -73,7 +82,8 @@ test('articleJsonLd describes a guide with its dates, publisher and address', ()
     title: 'One number, many people',
     description: 'How several people can answer one WhatsApp Business number.',
     path: '/guides/x/',
-    lastReviewed: new Date('2026-12-06'),
+    published: new Date('2026-12-06'),
+    lastReviewed: new Date('2026-12-28'),
   }) as Record<string, any>;
   expect(a['@context']).toBe('https://schema.org');
   expect(a['@type']).toBe('Article');
@@ -81,12 +91,14 @@ test('articleJsonLd describes a guide with its dates, publisher and address', ()
   expect(a.description).toContain('WhatsApp Business');
   expect(a.url).toBe('https://naradwa.com/guides/x/');
   expect(a.mainEntityOfPage).toBe('https://naradwa.com/guides/x/');
-  expect(a.dateModified).toBe('2026-12-06');
+  expect(a.datePublished).toBe('2026-12-06');
+  expect(a.dateModified).toBe('2026-12-28');
   expect(a.inLanguage).toBe('en-IN');
   expect(a.publisher).toEqual({ '@type': 'Organization', name: 'The Tiny Apps Company' });
 });
 test('articleJsonLd never prints a placeholder as the author', () => {
-  const a = articleJsonLd({ title: 't', description: 'd', path: '/guides/x/', lastReviewed: new Date('2026-12-06') });
+  const day = new Date('2026-12-06');
+  const a = articleJsonLd({ title: 't', description: 'd', path: '/guides/x/', published: day, lastReviewed: day });
   expect(JSON.stringify(a)).not.toContain('TODO:');
   expect((a as Record<string, any>).author.name).toBeTruthy();
 });

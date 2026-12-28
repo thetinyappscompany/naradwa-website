@@ -53,7 +53,7 @@ test('product and pricing carry SoftwareApplication with no offers and no rating
   for (const path of ['/product/', '/pricing/']) {
     const app = ldOf(pages.find((p) => p.path === path)!).find((o) => o['@type'] === 'SoftwareApplication');
     expect(app, path).toBeTruthy();
-    expect(app).toMatchObject({ applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android, iOS' });
+    expect(app).toMatchObject({ applicationCategory: 'BusinessApplication', operatingSystem: 'Web' });
     expect(app, path).not.toHaveProperty('offers');
     expect(JSON.stringify(app)).not.toMatch(/aggregateRating|"rating|offers/i);
   }

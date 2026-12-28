@@ -1,4 +1,5 @@
 import { site } from '../site.config';
+import { isoDate } from './dates';
 import { isPlaceholder } from './placeholders';
 
 const BRAND = site.name;
@@ -43,14 +44,15 @@ export function ogName(path: string): string {
 }
 
 const HOME = canonical('/');
+/** The company behind the site. NaradWa is its product, never an organisation of its own. */
+const COMPANY = { '@type': 'Organization', name: site.company };
 
 export function orgJsonLd(): object {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: BRAND,
+    ...COMPANY,
     url: HOME,
-    parentOrganization: { '@type': 'Organization', name: site.company },
+    brand: { '@type': 'Brand', name: BRAND },
   };
 }
 
@@ -61,7 +63,7 @@ export function websiteJsonLd(): object {
     name: BRAND,
     url: HOME,
     inLanguage: 'en-IN',
-    publisher: { '@type': 'Organization', name: BRAND, url: HOME },
+    publisher: COMPANY,
   };
 }
 
@@ -73,7 +75,7 @@ export function softwareJsonLd(): object {
     name: BRAND,
     url: HOME,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, Android, iOS',
+    operatingSystem: 'Web',
   };
 }
 
@@ -95,9 +97,14 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]): objec
  * name; while that name is still a placeholder, the company stands as author, so "TODO:" never
  * reaches a search engine.
  */
-export function articleJsonLd(g: { title: string; description: string; path: string; lastReviewed: Date }): object {
+export function articleJsonLd(g: {
+  title: string;
+  description: string;
+  path: string;
+  published: Date;
+  lastReviewed: Date;
+}): object {
   const url = canonical(g.path);
-  const company = { '@type': 'Organization', name: site.company };
   const founder = site.founder.name;
   return {
     '@context': 'https://schema.org',
@@ -107,8 +114,9 @@ export function articleJsonLd(g: { title: string; description: string; path: str
     url,
     mainEntityOfPage: url,
     inLanguage: 'en-IN',
-    dateModified: g.lastReviewed.toISOString().slice(0, 10),
-    author: isPlaceholder(founder) ? company : { '@type': 'Person', name: founder, url: canonical('/about/') },
-    publisher: company,
+    datePublished: isoDate(g.published),
+    dateModified: isoDate(g.lastReviewed),
+    author: isPlaceholder(founder) ? COMPANY : { '@type': 'Person', name: founder, url: canonical('/about/') },
+    publisher: COMPANY,
   };
 }

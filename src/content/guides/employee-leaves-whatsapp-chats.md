@@ -3,6 +3,7 @@ title: What happens to chats when an employee leaves
 question: What happens to customer chats when an employee leaves?
 description: When a salesperson leaves, chats on their phone can leave too. What you can keep in each set-up, and what to do on their last day.
 answer: Chats on an employee's own phone leave with that phone. In NaradWa, chats are kept in your company's own NaradWa, not on anyone's handset, so when someone leaves you remove them from NaradWa and their open chats become unassigned, ready for someone else.
+published: 2026-12-07
 lastReviewed: 2026-12-07
 order: 5
 sources:

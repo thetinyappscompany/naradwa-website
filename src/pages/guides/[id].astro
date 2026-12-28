@@ -37,13 +37,14 @@ const named = !isPlaceholder(founder);
   description={g.description}
   path={path}
   page={page}
+  ogType="article"
   jsonLd={[
     breadcrumbJsonLd([
       { name: 'Home', path: '/' },
       { name: 'Guides', path: '/guides/' },
       { name: g.title, path },
     ]),
-    articleJsonLd({ title: g.title, description: g.description, path, lastReviewed: g.lastReviewed }),
+    articleJsonLd({ title: g.title, description: g.description, path, published: g.published, lastReviewed: g.lastReviewed }),
   ]}
 >
   <Section id="guide">

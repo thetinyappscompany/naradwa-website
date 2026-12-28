@@ -3,6 +3,7 @@ title: Why WhatsApp restricts numbers
 question: Why does WhatsApp restrict numbers, and what can you do about it?
 description: What WhatsApp's own pages say about restricted numbers, and the habits that lower the chance of a restriction, whichever way you connect.
 answer: WhatsApp says its products are not intended for bulk or automated messaging, and it can restrict any number that sends such messages, with any tool. No tool or habit removes that risk, but a dedicated business number, a gentle start on a new number and no bulk sending lower the chance.
+published: 2026-12-07
 lastReviewed: 2026-12-07
 order: 6
 sources:

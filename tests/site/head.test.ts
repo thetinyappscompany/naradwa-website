@@ -24,6 +24,11 @@ test('the home page JSON-LD parses and names the organisation and the website', 
     .map((s) => (JSON.parse(s.text) as { '@type': string })['@type']);
   expect(types).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
 });
+test('the not-found page claims no address of its own', () => {
+  const nf = loadPages().find((p) => p.path === '/404/')!;
+  expect(nf.root.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
+  expect(nf.root.querySelector('link[rel="canonical"]')).toBeNull();
+});
 test('the home page is open to search engines', () => {
   expect(home.root.querySelector('meta[name="robots"]')).toBeNull();
 });

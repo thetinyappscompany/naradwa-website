@@ -3,6 +3,7 @@ title: WhatsApp Business app vs API vs shared inbox
 question: 'WhatsApp Business app, the official API, or a shared inbox: which fits your team?'
 description: How the WhatsApp Business app, the official API and a shared inbox differ on people, customer groups and per-message charges, so you can pick one.
 answer: The WhatsApp Business app fits one person or a small team, on one phone and up to four linked devices. The official API fits software that sends messages, with per-message charges, and as of December 2026 cannot be added into existing customer groups; a shared inbox fits a team answering customers, groups included, on its existing number.
+published: 2026-12-06
 lastReviewed: 2026-12-06
 order: 3
 listed:
