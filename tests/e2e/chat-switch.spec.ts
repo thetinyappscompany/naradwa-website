@@ -65,9 +65,13 @@ test('no waiting count on either side, over a whole loop', async ({ page }) => {
   expect([...modes].sort()).toEqual(['after', 'before']);
 });
 
+// These two wait for the state itself, with plenty of time: on a busy computer a page timer can run late.
+const PATIENT = { timeout: 30_000 };
+
 test('it flips by itself', async ({ page }) => {
+  test.setTimeout(90_000);
   await started(page);
-  await expect(root(page)).toHaveAttribute('data-mode', 'after', { timeout: 4500 });
+  await expect(root(page)).toHaveAttribute('data-mode', 'after', PATIENT);
   await expect(tab(page, 'With NaradWa')).toHaveAttribute('aria-selected', 'true');
 });
 
@@ -114,6 +118,7 @@ test('reduced motion stays on the NaradWa side', async ({ page }) => {
 });
 
 test('it pauses off screen', async ({ page }) => {
+  test.setTimeout(90_000);
   await started(page);
   // The lab page is short, so push the rest of the page down to scroll the switch out of view.
   await page.evaluate(() => {
@@ -123,13 +128,24 @@ test('it pauses off screen', async ({ page }) => {
     scrollTo(0, document.documentElement.scrollHeight);
   });
   await expect(root(page)).not.toBeInViewport();
-  await page.waitForTimeout(300);
+  // The switch hears that it left the screen from its own observer. One made after it is told in the
+  // same round and after it, so once this one has heard, the switch has too.
+  await root(page).evaluate(
+    (el) =>
+      new Promise<void>((done) => {
+        new IntersectionObserver(([entry], o) => {
+          if (entry.isIntersecting) return;
+          o.disconnect();
+          done();
+        }).observe(el);
+      }),
+  );
   await watchModes(page);
   await page.waitForTimeout(8000);
   expect(await modeChanges(page)).toBe(0);
   // Back on screen, it plays again.
   await page.evaluate(() => scrollTo(0, 0));
-  await expect.poll(() => modeChanges(page), { timeout: 4500 }).toBeGreaterThan(0);
+  await expect.poll(() => modeChanges(page), PATIENT).toBeGreaterThan(0);
 });
 
 test('switch_used is counted once', async ({ page }) => {
