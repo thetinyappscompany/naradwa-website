@@ -352,8 +352,11 @@ test('the phone frame shows the product\'s filters and tab bar', async ({ page }
   expect((await mock.locator('.filters .pill').allTextContents()).map((t) => t.trim())).toEqual(['Views', 'Open', 'Assignee', 'Waiting']);
   expect((await mock.locator('.tab').allTextContents()).map((t) => t.trim())).toEqual(['Inbox', 'Insights', 'Contacts', 'Broadcasts', 'More']);
   await expect(mock.locator('.clock')).toHaveText(/^\s*12 minutes\s*$/);
-  // Every filter on show is whole: none is cut by the edge of the phone.
-  expect(await mock.locator('.filters').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  // Every filter on show is whole: none is cut by the edge of the phone, on the narrowest screen too.
+  const whole = () => mock.locator('.filters').evaluate((el) => el.scrollWidth <= el.clientWidth);
+  expect(await whole()).toBe(true);
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await whole()).toBe(true);
 });
 
 test('the open group\'s reply box and menu stay inside its card on a narrow phone', async ({ page }) => {
