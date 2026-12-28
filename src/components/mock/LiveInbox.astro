@@ -838,6 +838,14 @@ const OPEN = 12;
     }
   }
 
+  /* A little larger text on the narrowest phones: more lines wrap, so the picture is taller and the reply
+     box stays inside it. At normal text the inbox is never this narrow. */
+  @container live (max-width: 16.5rem) {
+    .app {
+      block-size: 32rem;
+    }
+  }
+
   /* Very large text on a narrow phone (the inbox narrower than 15 rem, which is 240 px at normal text,
      so never at normal sizes): the inbox keeps the phone layout it has at 17.5 rem and scrolls sideways
      inside .frame-scroll, so every part stays within reach. The script gives the box a tab stop and a
@@ -856,6 +864,7 @@ const OPEN = 12;
       overflow: visible;
     }
     .app {
+      block-size: 29rem;
       border-radius: inherit;
     }
   }

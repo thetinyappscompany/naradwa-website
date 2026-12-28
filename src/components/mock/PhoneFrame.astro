@@ -316,12 +316,12 @@ const hasSlot = Astro.slots.has('default');
     color: var(--forest);
     font-weight: 600;
   }
-  /* Last, so it wins over the rules above. Very large text on a narrow phone (the picture narrower than 15 rem, which is 240 px at normal
-     text, so never at normal sizes): the phone keeps the 18 rem size it has at normal text, so its
+  /* Last, so it wins over the rules above. Larger text on a narrow phone (the picture narrower than 17.5 rem, which is 280 px at normal
+     text, so never at normal sizes; below that the four filters no longer fit): the phone keeps the 18 rem size it has at normal text, so its
      screen holds everything, and it scrolls sideways inside .phone-scroll. The script gives the box a
      tab stop and a name only while it scrolls. The screen's own clips are lifted then (everything fits
      inside them), and the tab bar takes the screen's rounded corners. */
-  @container (max-width: 15rem) {
+  @container (max-width: 17.5rem) {
     .phone-scroll {
       overflow-x: auto;
     }
