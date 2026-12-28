@@ -2,7 +2,7 @@
 
 A draft for legal review. The page makes almost no product claims. Rows marked `lawyer to confirm` are commitments of ours with no other source.
 
-The page's own unset detail (governing law and courts) is listed at the top of `src/pages/terms.astro`; the `Draft for legal review` line shows while it, or a settings value the page prints, is unset.
+The page's own unset detail (governing law and courts) lives in `legal` in `src/site.config.ts`, so `npm run golive` lists it. The `Draft for legal review` box shows until `legalReviewed` there is true, whether or not the blank is filled.
 
 | Claim | Chapter |
 |---|---|

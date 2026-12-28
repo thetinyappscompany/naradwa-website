@@ -1,34 +1,31 @@
 ---
 // Privacy notice: an honest draft for the company's lawyer to finish. Nothing about the company
 // is invented: unset details print as bracketed placeholders (data-placeholder), as in the footer.
-// The data-law dates follow docs/facts-sheet.md section H word for word.
+// The data-law dates follow docs/facts-sheet.md section H word for word. The draft box shows until
+// site.legalReviewed is true: filling in the blanks does not mean a lawyer has read the words.
 import Base from '../components/layout/Base.astro';
 import Closing from '../components/ui/Closing.astro';
 import Note from '../components/ui/Note.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import Prose from '../components/ui/Prose.astro';
 import Section from '../components/ui/Section.astro';
+import { isoDate, longDate } from '../lib/dates';
 import { isPlaceholder, shown } from '../lib/placeholders';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { site } from '../site.config';
 
 const PAGE = 'Privacy';
 const PATH = '/privacy/';
-// Every detail this page still lacks, in one list: the settings it prints, and the page's own
-// notes (written "TODO:" until decided). Each prints as a bracketed note while unset, and the
-// "Draft for legal review" line shows while any of them is unset, so the two cannot drift apart.
-const OWN = {
-  countingTool: 'TODO:counting-tool',
-  webHost: 'TODO:web-host',
-  grievanceOfficer: 'TODO:grievance-officer',
-};
+const WRITTEN = new Date('2026-12-28'); // the day these words last changed
+const LAW_SEEN = new Date('2026-12-06');
 const note = (v: string, what: string) => ({ text: shown(v, what), placeholder: isPlaceholder(v) });
 const address = note(site.address, 'address');
 const email = note(site.email, 'email');
-const countingTool = note(OWN.countingTool, 'counting tool');
-const webHost = note(OWN.webHost, 'web host');
-const grievance = note(OWN.grievanceOfficer, 'grievance officer');
-const draft = [address, email, countingTool, webHost, grievance].some((n) => n.placeholder);
+const countingTool = note(site.legal.countingTool, 'counting tool');
+const webHost = note(site.legal.webHost, 'web host');
+const grievance = note(site.legal.grievanceOfficer, 'grievance officer');
+const blanks = [address, email, countingTool, webHost, grievance].some((n) => n.placeholder);
+const draft = !site.legalReviewed;
 ---
 
 <Base
@@ -45,7 +42,7 @@ const draft = [address, email, countingTool, webHost, grievance].some((n) => n.p
         draft && (
           <Fragment slot="after">
             <Note title="Draft for legal review" tone="saffron" icon="pencil-simple-line">
-              <p>These words are a draft and have not been checked by a lawyer yet. Details in square brackets are still to be added.</p>
+              <p>These words are a draft and have not been checked by a lawyer yet.{blanks && ' Details in square brackets are still to be added.'}</p>
             </Note>
           </Fragment>
         )
@@ -104,7 +101,9 @@ const draft = [address, email, countingTool, webHost, grievance].some((n) => n.p
       <p>
         We are writing this notice with India's data protection law, the DPDP Act and its Rules, in mind. The main
         duties it places on businesses apply from mid-May 2027 (18 months after the Rules were notified in November
-        2025).
+        2025). These dates are as given on
+        <a href="https://corpbridge.in/compliance/dpdp-updates" rel="noopener">CorpBridge's page of DPDP updates</a>, seen on
+        <time datetime={isoDate(LAW_SEEN)}>{longDate(LAW_SEEN)}</time>.
       </p>
       <p>You can ask us what we hold about you, and ask us to correct it or delete it.</p>
 
@@ -117,8 +116,8 @@ const draft = [address, email, countingTool, webHost, grievance].some((n) => n.p
 
       <h2>Changes to this notice</h2>
       <p>
-        When what we collect changes, we will change this notice and its date. This draft was written on
-        <time datetime="2026-12-06">6 December 2026</time>.
+        When what we collect changes, we will change this notice and its date. {draft ? 'This draft was' : 'This notice was'} last
+        changed on <time data-draft-date datetime={isoDate(WRITTEN)}>{longDate(WRITTEN)}</time>.
       </p>
     </Prose>
   </Section>

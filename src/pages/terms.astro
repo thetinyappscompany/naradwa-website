@@ -1,30 +1,28 @@
 ---
 // Terms of use for this website: an honest draft for the company's lawyer to finish. Nothing
 // about the company is invented: unset details print as bracketed placeholders (data-placeholder).
-// Credits the Frappe Framework, as the brief asks.
+// Credits the Frappe Framework, as the brief asks. The draft box shows until site.legalReviewed
+// is true: filling in the blanks does not mean a lawyer has read the words.
 import Base from '../components/layout/Base.astro';
 import Closing from '../components/ui/Closing.astro';
 import Note from '../components/ui/Note.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import Prose from '../components/ui/Prose.astro';
 import Section from '../components/ui/Section.astro';
+import { isoDate, longDate } from '../lib/dates';
 import { isPlaceholder, shown } from '../lib/placeholders';
 import { breadcrumbJsonLd } from '../lib/seo';
 import { site } from '../site.config';
 
 const PAGE = 'Terms';
 const PATH = '/terms/';
-// Every detail this page still lacks, in one list: the settings it prints, and the page's own
-// notes (written "TODO:" until decided). Each prints as a bracketed note while unset, and the
-// "Draft for legal review" line shows while any of them is unset, so the two cannot drift apart.
-const OWN = {
-  governingLaw: 'TODO:governing-law',
-};
+const WRITTEN = new Date('2026-12-06'); // the day these words last changed
 const note = (v: string, what: string) => ({ text: shown(v, what), placeholder: isPlaceholder(v) });
 const address = note(site.address, 'address');
 const email = note(site.email, 'email');
-const law = note(OWN.governingLaw, 'governing law and courts');
-const draft = [address, email, law].some((n) => n.placeholder);
+const law = note(site.legal.governingLaw, 'governing law and courts');
+const blanks = [address, email, law].some((n) => n.placeholder);
+const draft = !site.legalReviewed;
 ---
 
 <Base
@@ -41,7 +39,7 @@ const draft = [address, email, law].some((n) => n.placeholder);
         draft && (
           <Fragment slot="after">
             <Note title="Draft for legal review" tone="saffron" icon="pencil-simple-line">
-              <p>These words are a draft and have not been checked by a lawyer yet. Details in square brackets are still to be added.</p>
+              <p>These words are a draft and have not been checked by a lawyer yet.{blanks && ' Details in square brackets are still to be added.'}</p>
             </Note>
           </Fragment>
         )
@@ -106,8 +104,8 @@ const draft = [address, email, law].some((n) => n.placeholder);
 
       <h2>Changes to these terms</h2>
       <p>
-        When these terms change, we will change them here with a new date. This draft was written on
-        <time datetime="2026-12-06">6 December 2026</time>.
+        When these terms change, we will change them here with a new date. {draft ? 'This draft was' : 'These terms were'} last
+        changed on <time data-draft-date datetime={isoDate(WRITTEN)}>{longDate(WRITTEN)}</time>.
       </p>
     </Prose>
   </Section>

@@ -1,10 +1,8 @@
-// Lists every settings value still starting "TODO:", plus a sales number with no digits.
-// Exit 1 if any, else 0.
+// Lists everything src/lib/golive.ts still finds open in the settings. Exit 1 if any, else 0.
+import { goLiveBlanks } from '../src/lib/golive.ts';
 import { site } from '../src/site.config.ts';
-import { findPlaceholders, isPlaceholderNumber } from '../src/lib/placeholders.ts';
 
-const left = findPlaceholders(site);
-if (isPlaceholderNumber(site.salesWhatsApp) && !left.includes('salesWhatsApp')) left.unshift('salesWhatsApp');
+const left = goLiveBlanks(site);
 if (left.length) {
   console.log(left.join('\n'));
   process.exit(1);

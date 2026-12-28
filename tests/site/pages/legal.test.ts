@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { findPlaceholders } from '../../../src/lib/placeholders';
 import { site } from '../../../src/site.config';
@@ -16,18 +17,15 @@ test('the terms page has its promised shape', () => {
 });
 
 describe.each(['/privacy/', '/terms/'])('%s', (path) => {
-  test('is marked "Draft for legal review" at the top while settings have placeholders', () => {
+  test('is marked "Draft for legal review" exactly while the lawyer has not read it', () => {
     const hero = page(path).root.querySelector('[data-section="hero"]')!;
-    if (hasPlaceholders) expect(hero.text).toContain('Draft for legal review');
-    else expect(hero.text).not.toContain('Draft for legal review');
+    expect(hero.text.includes('Draft for legal review')).toBe(!site.legalReviewed);
   });
 
-  test('carries the draft line whenever the page still has a bracketed note', () => {
-    const p = page(path);
-    const notes = p.root.querySelectorAll('main [data-placeholder]').length;
-    const line = p.root.querySelector('[data-section="hero"]')!.text.includes('Draft for legal review');
-    // Holds both before and after go-live: the line shows exactly while a bracketed note is left.
-    expect(line, `${notes} bracketed notes on the page`).toBe(notes > 0);
+  test('the draft box hangs on legalReviewed alone, so filling the blanks cannot hide it', () => {
+    const src = readFileSync(`src/pages${path.slice(0, -1)}.astro`, 'utf8');
+    expect(src).toContain('const draft = !site.legalReviewed;');
+    expect(src).not.toContain('TODO:'); // every blank lives in site.config.ts, where golive sees it
   });
 
   test('shows unset company details as bracketed placeholders', () => {
@@ -43,6 +41,12 @@ test('privacy covers cookieless counting, the demo form, product data, the web h
   expect(t).toContain("your company's own NaradWa");
   expect(t).toContain('[web host to be added]');
   expect(t).toContain('from mid-May 2027 (18 months after the Rules were notified in November 2025)');
+});
+
+test('privacy links the source of the data-law date, and gives the day its words last changed', () => {
+  const notice = page('/privacy/').root.querySelector('[data-section="notice"]')!;
+  expect(notice.querySelector('a[href="https://corpbridge.in/compliance/dpdp-updates"]')).not.toBeNull();
+  expect(notice.querySelector('time[data-draft-date]')?.getAttribute('datetime')).toBe('2026-12-28');
 });
 
 test('terms credit the Frappe Framework', () => {
