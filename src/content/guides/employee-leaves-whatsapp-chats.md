@@ -4,7 +4,7 @@ question: What happens to customer chats when an employee leaves?
 description: When a salesperson leaves, chats on their phone can leave too. What you can keep in each set-up, and what to do on their last day.
 answer: Chats on an employee's own phone leave with that phone. Chats on a company number stay with the company, if you take the office phone back, log out the person's linked laptop and give their customers to someone else.
 published: 2026-12-07
-lastReviewed: 2026-12-07
+lastReviewed: 2026-12-28
 order: 5
 sources:
   - label: 'WhatsApp Help Center: About linked devices on the WhatsApp Business app'

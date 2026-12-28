@@ -4,7 +4,7 @@ question: How do you manage customer WhatsApp groups as a team?
 description: How a team can answer and look after its customer WhatsApp groups together, so each group has one person answering and a company number inside it.
 answer: Give each customer group one person who answers it, and keep a company number inside every group. On the office phone and its linked devices every device shows every group, so a team that shares many groups can use a shared inbox, where each group is one chat with one owner.
 published: 2026-12-07
-lastReviewed: 2026-12-07
+lastReviewed: 2026-12-28
 order: 4
 sources:
   - label: 'WhatsApp Help Center: About linked devices on the WhatsApp Business app'
