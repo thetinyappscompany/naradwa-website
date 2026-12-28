@@ -3,6 +3,7 @@
 // of your numbers in it (GroupList), the group is run from the inbox, work across many groups,
 // and why the official API route does not carry ordinary groups (facts-sheet.md section F).
 import Base from '../components/layout/Base.astro';
+import PicBox from '../components/home/PicBox.astro';
 import GroupList from '../components/mock/GroupList.astro';
 import Card from '../components/ui/Card.astro';
 import Checks from '../components/ui/Checks.astro';
@@ -59,7 +60,7 @@ const PAGE = 'Customer groups';
         ]}
       />
       <Tray slot="visual">
-        <div class="groups-pic"><GroupList /></div>
+        <div class="groups-pic"><PicBox label="The groups picture, scrolls sideways"><GroupList /></PicBox></div>
       </Tray>
     </Split>
   </Section>
