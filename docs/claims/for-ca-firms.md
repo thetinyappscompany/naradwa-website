@@ -10,6 +10,6 @@ First written to product version 0.10.3 and checked again against 0.16.0 on 2026
 | A reminder set to repeat, e.g. on the 1st of every month; each one goes from the firm's number at its time. | 05-messaging, "Repeating messages" (every 1 to 24 months on a day of the month) |
 | Mark a chat Urgent; with the Priority sort on, Urgent chats come first in your list, under pinned chats; it stays Urgent until someone changes it. | 04-inbox-and-chats, "Priority" |
 | Each client group is one chat in the inbox with an owner and a status. | 06-groups, "Group chats in the inbox" |
-| Someone allowed to send bulk messages can post one notice to up to 25 groups at a time, one group after another, with a record of which groups got it. | 09-automation-and-bulk, "Group messages (one message to many groups)" (who: "May send bulk messages"; at most 25 groups per run; one group at a time per number; a record of which groups got it) |
+| Someone whose role allows it can post one notice to up to 25 groups at a time, one group after another, with a record of which groups got it. | 09-automation-and-bulk, "Group messages (one message to many groups)" (who: "May send bulk messages"; at most 25 groups per run; one group at a time per number; a record of which groups got it) |
 | (chat, line under the heading) Snooze until Monday; the chat comes back by itself. | 04-inbox-and-chats, "Snooze" ("Next Monday, 9:00 AM"; a job sets it back to Open) |
 | (chat) The reply shows the teammate's name. | 05-messaging, "The conversation view and message bubbles" |

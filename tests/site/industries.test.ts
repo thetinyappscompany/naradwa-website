@@ -166,6 +166,13 @@ test('the header menu "Who it\'s for" lists all five trades', () => {
   expect(drop!.querySelectorAll('a').map((a) => squash(a.text))).toEqual(TRADES.map((t) => t.label));
 });
 
+test('no trade page calls anything NaradWa does "bulk"', () => {
+  for (const id of ids) {
+    const main = squash(pageAt(`/for/${id}/`).root.querySelector('main')!.text).replace(answer('restricted').a, '');
+    expect(main, id).not.toMatch(/\bbulk\b/i);
+  }
+});
+
 // These two lost their search words once: the description must say the trade and "WhatsApp" in plain words.
 test.each([
   ['logistics', /freight|transporters/i],

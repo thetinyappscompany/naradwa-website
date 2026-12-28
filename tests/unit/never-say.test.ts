@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { answer } from '../../src/data/answers';
 import { findBanned } from '../../src/lib/never-say';
 
 const G1 = '/guides/whatsapp-business-multiple-users/';
@@ -41,9 +42,18 @@ test('safe claims are banned everywhere', () => {
     expect(rules(t, G6)).toEqual(['safe-claims']);
   }
 });
-test('bulk is allowed on the home page, the honest page, industries, guide 3 and guide 6', () => {
+test('bulk is allowed on the honest page, guide 3 and guide 6', () => {
   expect(rules('bulk sending', '/pricing/')).toEqual(['bulk']);
-  for (const p of ['/', HC, '/for/travel/', G3, G6]) expect(findBanned('bulk sending', p)).toEqual([]);
+  for (const p of [HC, G3, G6]) expect(findBanned('bulk sending', p)).toEqual([]);
+});
+test('on the home page and the industry pages bulk passes only inside the approved answer', () => {
+  const approved = answer('restricted').a;
+  for (const p of ['/', '/for/ca-firms/']) {
+    expect(findBanned(`Can my number get banned? ${approved} More.`, p)).toEqual([]);
+    expect(rules('Someone allowed to send bulk messages can post one notice', p)).toEqual(['bulk']);
+    expect(rules(`${approved} We send bulk messages.`, p)).toEqual(['bulk']);
+  }
+  expect(rules(approved, '/pricing/')).toEqual(['bulk']);
 });
 test('blast and mass messaging are banned everywhere', () => {
   expect(rules('blast your list', '/')).toEqual(['blast']);

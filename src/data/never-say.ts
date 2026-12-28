@@ -1,6 +1,8 @@
 // Words and claims the site must never make. Read by src/lib/never-say.ts.
 // Paths are full page paths. A path ending in `*` matches by prefix.
 
+import { answer } from './answers';
+
 export interface Strip {
   /** Text removed before the pattern is tested. */
   re: RegExp;
@@ -31,6 +33,9 @@ const GR = '/whatsapp-group-management/';
 const officialPages = ['/', HC, GR, '/for/*', G1, G2, G3, G4, G6];
 const legalPages = ['/terms/', '/privacy/'];
 
+/** A shared answer's exact words, so a word may be allowed inside that answer and nowhere else. */
+const answerText = (id: string) => new RegExp(answer(id).a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+
 export const neverSay: Rule[] = [
   {
     name: 'official',
@@ -48,7 +53,17 @@ export const neverSay: Rule[] = [
     name: 'safe-claims',
     patterns: [{ re: /\bno[- ]ban\b|\bban[- ]proof|\banti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
   },
-  { name: 'bulk', patterns: [{ re: /\bbulk\b/i, allow: ['/', HC, '/for/*', G3, G6] }] },
+  {
+    name: 'bulk',
+    patterns: [
+      {
+        re: /\bbulk\b/i,
+        allow: [HC, G3, G6],
+        // Home and the trade pages may print it only in the approved answer on banned numbers.
+        strip: [{ re: answerText('restricted'), paths: ['/', '/for/*'] }],
+      },
+    ],
+  },
   { name: 'blast', patterns: [{ re: /\bblast|mass messag/i }] },
   {
     name: 'not-built',

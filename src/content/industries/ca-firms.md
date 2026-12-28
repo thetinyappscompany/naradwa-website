@@ -35,5 +35,5 @@ features:
   - title: Urgent clients first
     text: Mark a client's chat Urgent. With the Priority sort on, Urgent chats come first in your list, under any pinned chats. It stays Urgent until someone changes it.
     icon: arrow-fat-up
-groups: If you keep a group per client, each group is one chat in the inbox with an owner and a status. Someone allowed to send bulk messages can post one notice to up to 25 client groups at a time, one group after another, with a record of which groups got it.
+groups: If you keep a group per client, each group is one chat in the inbox with an owner and a status. Someone whose role allows it can post one notice to up to 25 client groups at a time, one group after another, with a record of which groups got it.
 ---
