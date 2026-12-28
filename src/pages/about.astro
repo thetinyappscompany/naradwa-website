@@ -1,26 +1,20 @@
 ---
 // About: why NaradWa exists, who makes it, and where the name comes from. Claims: docs/claims/about.md.
-// Nothing here is invented about the founder, the team or the company. The founder's own note
-// prints only once site.founder.note is set; until then the story reads complete without it.
+// Nothing here is invented about the founder, the team or the company. The founder block is the
+// one Home shows: until site.founder is filled in, each missing part shows a bracketed note.
 // The name story speaks of Narad the messenger only, never of what "Wa" stands for.
 import Base from '../components/layout/Base.astro';
 import Card from '../components/ui/Card.astro';
 import Closing from '../components/ui/Closing.astro';
+import Founder from '../components/ui/Founder.astro';
 import Grid from '../components/ui/Grid.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
-import { isPlaceholder, shown } from '../lib/placeholders';
 import { breadcrumbJsonLd } from '../lib/seo';
-import { site } from '../site.config';
 
 const page = 'About';
 const path = '/about/';
-
-const f = site.founder;
-const hasNote = !isPlaceholder(f.note);
-const name = { text: shown(f.name, 'name'), placeholder: isPlaceholder(f.name) };
-const hasPhoto = !isPlaceholder(f.photo);
 ---
 
 <Base
@@ -40,37 +34,26 @@ const hasPhoto = !isPlaceholder(f.photo);
       <p slot="after" class="lede">Our own company runs on NaradWa every day.</p>
     </PageHero>
 
-    {
-      hasNote && (
-        <figure class="note reveal" data-founder-note>
-          <blockquote>
-            <p>{f.note}</p>
-          </blockquote>
-          <figcaption>
-            {hasPhoto && <img src={f.photo} alt={name.placeholder ? 'The founder' : name.text} width="56" height="56" />}
-            <span>
-              <span data-placeholder={name.placeholder ? '' : undefined}>{name.text}</span>, {f.role}, {site.company}
-            </span>
-          </figcaption>
-        </figure>
-      )
-    }
+    <div class="founder-row"><Founder /></div>
   </Section>
 
   <Section id="company" tone="paper">
     <SectionHead
       label="The company"
-      lede="NaradWa is made by The Tiny Apps Company. These are the rules behind every screen we add."
+      lede="NaradWa is made by The Tiny Apps Company. We had the office-phone problem ourselves."
     >
       What we hold to when we <em>build it</em>.
     </SectionHead>
+    <p class="body rules reveal">
+      Our own team was the first to use NaradWa. These are the rules behind every screen we add.
+    </p>
     <div class="reveal">
       <Grid cols={2}>
         <Card tone="bone">
           <h3>Careful from the first day</h3>
           <p>
-            A new install sends nothing automatic at night, and every automatic message is paced and limited. An admin
-            loosens only what they need.
+            Nothing automatic goes out at night, except a quick reply to someone who has just written. Every automatic
+            message is paced and limited. An admin loosens only what they need.
           </p>
         </Card>
         <Card tone="bone">
@@ -107,34 +90,14 @@ const hasPhoto = !isPlaceholder(f.photo);
 </Base>
 
 <style>
-  .note {
-    display: grid;
-    gap: var(--space-4);
-    max-inline-size: var(--measure);
+  .founder-row {
     margin-block-start: var(--space-8);
-  }
-  .note blockquote p {
-    font-family: var(--font-serif);
-    font-size: var(--text-lg);
-    line-height: 1.4;
-    color: var(--ink);
-  }
-  .note figcaption {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--ink-2);
-  }
-  .note img {
-    border-radius: 50%;
-    object-fit: cover;
-  }
-  [data-placeholder] {
-    color: var(--muted);
   }
   .body {
     margin-block-start: 0;
     color: var(--ink-2);
+  }
+  .rules {
+    margin-block-end: var(--space-6);
   }
 </style>

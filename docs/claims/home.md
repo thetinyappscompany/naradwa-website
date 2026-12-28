@@ -29,6 +29,7 @@ Every product claim on the home page, in the page's own words and in its mock-up
 | Pocket: add NaradWa to the home screen on Android or iPhone from the browser. | 11-phone-app-and-notifications, "Install NaradWa on a phone" |
 | Pocket: an alert for each new message in the chats you can see; tapping it opens the chat. | 11, "Phone alerts for new messages" |
 | Pocket: an alert when a chat is given to you or someone mentions you. | 11, "Phone alerts about you, and about what NaradWa noticed" |
+| We run on it: the trust lines (`TrustLines`) print nothing until the founder confirms them in `site.show.trust`. | No claim today |
 | We run on it: Our own company runs on NaradWa every day. | Founder's statement (wave-2 notes, Task 15); not a product feature |
 | Who it's for (`site.show.industries` is on): five trade cards to /for/<trade>/, each line that trade page's own description (who the page is for). The lines make no product claim, so nothing here repeats another section. | No product claim; each trade page's claims are in `for-<trade>.md` |
 

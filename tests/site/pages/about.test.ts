@@ -25,10 +25,27 @@ test('/about/ never says what "Wa" stands for', () => {
   expect(page().text).not.toMatch(/\bWa\b/);
 });
 
-test('/about/ prints no founder note while it is a placeholder', () => {
-  if (!isPlaceholder(site.founder.note)) return;
-  expect(page().root.querySelectorAll('[data-founder-note]')).toHaveLength(0);
-  expect(page().root.querySelector('main')!.text).not.toMatch(/\[[^\]]*to be added\]/);
+const mainText = () => page().root.querySelector('main')!.text.replace(/\s+/g, ' ');
+
+test('/about/ shows the same founder block as Home, with the same honest placeholders', () => {
+  const words = (path: string) => {
+    const blocks = loadPages().find((p) => p.path === path)!.root.querySelectorAll('[data-founder]');
+    expect(blocks, path).toHaveLength(1);
+    return blocks[0].structuredText.replace(/\s+/g, ' ').trim();
+  };
+  expect(words('/about/')).toBe(words('/'));
+  if (isPlaceholder(site.founder.note)) expect(words('/about/')).toContain("[founder's note to be added]");
+});
+
+test('/about/ says who the company is, and that it runs on NaradWa only once', () => {
+  expect(mainText()).toContain('NaradWa is made by The Tiny Apps Company.');
+  expect(mainText()).toContain('Our own team was the first to use NaradWa.');
+  expect(mainText().match(/runs on NaradWa every day/g)).toHaveLength(1);
+});
+
+test('/about/ agrees with the honest page on night sending, and says nothing of installing', () => {
+  expect(mainText()).toContain('except a quick reply to someone who has just written');
+  expect(mainText()).not.toMatch(/install/i);
 });
 
 test('/about/ says plainly the connection is unofficial and links to the honest page (R32)', () => {
