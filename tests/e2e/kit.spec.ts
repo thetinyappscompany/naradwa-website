@@ -315,9 +315,10 @@ test('the closing card and long headlines fit a 320 px screen at 200% text', asy
 test('a grid of cards fits a 320 px screen at 200% text: no card is wider than its column', async ({ page }) => {
   await bigText(page, KIT);
   // A long word in a card, as a trade card's line has ("manufacturers,").
-  await page.evaluate(() => {
-    const p = document.querySelector('[data-grid] [data-card] p');
-    if (p) p.textContent = 'For distributors, wholesalers and manufacturers who sell to dealers and retailers.';
+  const line = page.locator('[data-grid] [data-card] p');
+  expect(await line.count(), 'a card in the grid with a line of text').toBeGreaterThan(0);
+  await line.first().evaluate((p) => {
+    p.textContent = 'For distributors, wholesalers and manufacturers who sell to dealers and retailers.';
   });
   await page.waitForTimeout(100);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

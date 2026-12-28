@@ -1,7 +1,7 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
-/** The narrowest phone with the reader's text at twice its size. */
-export async function bigText(page: Page, path: string) {
+/** The narrowest phone with the reader's text at twice its size, or at another percentage of it. */
+export async function bigText(page: Page, path: string, percent = 200) {
   await page.setViewportSize({ width: 320, height: 640 });
   // Reduced motion: every part is drawn at once in its finished state (no reveal still waiting to
   // fade in), so every part is checked.
@@ -9,11 +9,15 @@ export async function bigText(page: Page, path: string) {
   // The text size goes into the page's own HTML, so it holds with scripts off too.
   await page.route(`**${path}`, async (route) => {
     const res = await route.fetch();
-    const body = (await res.text()).replace('</head>', '<style>html{font-size:200%}</style></head>');
+    const body = (await res.text()).replace('</head>', `<style>html{font-size:${percent}%}</style></head>`);
     await route.fulfill({ response: res, body });
   });
   await page.goto(path);
   await page.waitForLoadState('load');
+  // If the size never reached the page (a changed head, a route that did not match), every check after
+  // this would pass at normal text and prove nothing.
+  const root = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  expect(root, `root text size on ${path}, px`).toBeCloseTo((16 * percent) / 100, 1);
   await page.waitForTimeout(400);
 }
 
@@ -28,6 +32,8 @@ export async function bigText(page: Page, path: string) {
 export function pastTheEdge(page: Page, scope = 'main') {
   return page.evaluate((scope) => {
     const bad: string[] = [];
+    // Not innerWidth: with a phone's viewport that grows to whatever a too-wide page needs.
+    const screen = document.documentElement.clientWidth;
     const name = (el: Element) => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`;
     const drawn = (el: Element) => {
       for (let a: Element | null = el; a; a = a.parentElement) if (getComputedStyle(a).opacity === '0') return false;
@@ -36,7 +42,7 @@ export function pastTheEdge(page: Page, scope = 'main') {
     for (const el of document.querySelectorAll(`${scope} *`)) {
       if (el.parentElement?.closest('svg')) continue;
       const r = el.getBoundingClientRect();
-      if (r.width === 0 || (r.right <= innerWidth + 1 && r.left >= -1)) continue;
+      if (r.width === 0 || (r.right <= screen + 1 && r.left >= -1)) continue;
       if (!drawn(el)) continue;
       let a = el.parentElement;
       while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement;
@@ -58,20 +64,19 @@ export function pastTheEdge(page: Page, scope = 'main') {
   }, scope);
 }
 
-/** Boxes under `scope` that clip part of what they hold, other than one-line text cut with "...". */
-export function cutBoxes(page: Page, scope = 'main', skip?: string) {
-  return page.evaluate(([scope, skip]) => {
+/** Boxes under `scope` that clip part of what they hold. Text cut with "..." may be cut sideways, never below. */
+export function cutBoxes(page: Page, scope = 'main') {
+  return page.evaluate((scope) => {
     const bad: string[] = [];
     for (const el of document.querySelectorAll<HTMLElement>(`${scope} *`)) {
-      if (skip && el.closest(skip)) continue;
       const s = getComputedStyle(el);
-      // Skipped: boxes not drawn, one-line text cut with "...", and screen-reader-only text (1 px boxes).
-      if (s.display === 'none' || s.textOverflow === 'ellipsis' || el.clientWidth <= 1) continue;
-      const clipX = s.overflowX === 'hidden' || s.overflowX === 'clip';
+      // Skipped: boxes not drawn, and screen-reader-only text (1 px boxes).
+      if (s.display === 'none' || el.clientWidth <= 1) continue;
+      const clipX = (s.overflowX === 'hidden' || s.overflowX === 'clip') && s.textOverflow !== 'ellipsis';
       const clipY = s.overflowY === 'hidden' || s.overflowY === 'clip';
       if (clipX && el.scrollWidth > el.clientWidth + 1) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts sideways`);
       if (clipY && el.scrollHeight > el.clientHeight + 1) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts below`);
     }
     return bad;
-  }, [scope, skip] as const);
+  }, scope);
 }
