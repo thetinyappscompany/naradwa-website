@@ -9,6 +9,7 @@ import { Resvg } from '@resvg/resvg-js';
 const W = 1200;
 const H = 630;
 const PAD = 80;
+// The same values as --bone, --forest, --ink-2 and --saf in src/styles/tokens.css, which satori cannot read.
 const BONE = '#eef0e7';
 const FOREST = '#023a24';
 const INK_2 = '#36514a';

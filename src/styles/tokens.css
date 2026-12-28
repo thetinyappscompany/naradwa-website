@@ -1,5 +1,6 @@
 /* Design tokens: the one source for colour, type, space, shape and motion.
-   Colours are spec section 7 (sample C). --font-serif (Zodiak) and --font-sans (Switzer)
+   Colours are spec section 7 (sample C), except forest, which is the founder's logo green, and
+   muted, which is darkened to be readable. src/lib/og.ts repeats four of them. --font-serif (Zodiak) and --font-sans (Switzer)
    are written by Astro's <Font> component from astro.config.mjs, so they are not set here. */
 :root {
   /* Colour. One accent (saffron); no other hues. */
