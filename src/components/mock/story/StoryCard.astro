@@ -97,6 +97,12 @@ const resolved = staged || step === 5;
     padding: var(--space-3) var(--space-4);
     border-block-end: 1px solid var(--line);
   }
+  /* A 390 px phone holds the name and the pill side by side with a closer gap. */
+  @media (max-width: 399.98px) {
+    .head {
+      gap: var(--space-2);
+    }
+  }
   .who {
     min-inline-size: 0;
   }
