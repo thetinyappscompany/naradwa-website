@@ -332,3 +332,30 @@ test('a grid of cards fits a 320 px screen at 200% text: no card is wider than i
     expect(c.card).toBeLessThanOrEqual(c.cell + 1);
   }
 });
+
+test('a long word in a headline breaks inside a grid or a flex cell, and never pushes the page wide', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  for (const display of ['grid', 'flex']) {
+    for (const level of ['h1', 'h2', 'h3']) {
+      const r = await page.evaluate(
+        ([display, level]) => {
+          const box = document.createElement('div');
+          box.style.display = display;
+          const cell = document.createElement('div');
+          const h = document.createElement(level);
+          h.textContent = 'Wholesaler-and-manufacturerrepresentativesassociation';
+          cell.append(h);
+          box.append(cell);
+          document.querySelector('main .wrap')!.append(box);
+          const out = { head: h.getBoundingClientRect().width, box: box.getBoundingClientRect().width, page: document.documentElement.scrollWidth };
+          box.remove();
+          return out;
+        },
+        [display, level],
+      );
+      expect(r.head, `${level} in ${display}`).toBeLessThanOrEqual(r.box + 1);
+      expect(r.page, `page with ${level} in ${display}`).toBeLessThanOrEqual(320);
+    }
+  }
+});
