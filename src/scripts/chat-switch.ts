@@ -66,6 +66,7 @@ function start(root: HTMLElement) {
       show(t.dataset.set as Mode);
     });
     t.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return; // the browser's own shortcuts, such as Alt+Left for Back
       const here = tabs.indexOf(t);
       const to = KEYS[e.key]?.(here, tabs.length);
       if (to === undefined) return;

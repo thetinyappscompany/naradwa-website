@@ -104,6 +104,23 @@ test('arrow keys move the selection', async ({ page }) => {
   await expect(root(page)).toHaveAttribute('data-mode', 'before');
 });
 
+test('keys pressed with Alt, Ctrl or Meta are left to the browser and not counted as use', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(URL);
+  await expect(root(page)).toHaveAttribute('data-hint', ''); // the script has started
+  const after = await tab(page, 'With NaradWa').evaluate((el) => {
+    let used = 0;
+    addEventListener('nw:track', () => used++);
+    const taken = (['altKey', 'ctrlKey', 'metaKey'] as const).flatMap((mod) =>
+      ['ArrowLeft', 'ArrowRight', 'Home', 'End']
+        .filter((key) => !el.dispatchEvent(new KeyboardEvent('keydown', { key, [mod]: true, bubbles: true, cancelable: true })))
+        .map((key) => `${mod} ${key}`),
+    );
+    return { taken, used, mode: el.closest('[data-mock="switch"]')!.getAttribute('data-mode') };
+  });
+  expect(after).toEqual({ taken: [], used: 0, mode: 'after' });
+});
+
 test('reduced motion stays on the NaradWa side', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(URL);
