@@ -135,7 +135,8 @@ describe('home words', () => {
     expect(claims).not.toMatch(/NOT PROVEN/);
     expect(claims).not.toMatch(/writing a note|Imran was mentioned|0 waiting|Waiting 0|2 open orders|due on the last invoice/);
     expect(claims).toMatch(/only after a waiting alert/);
-    expect(claims).toMatch(/"You:"/);
+    expect(claims).toMatch(/our own words come after the ticks/);
+    expect(claims).not.toMatch(/"You:"/);
     expect(claims).toMatch(/leaves the Open list/);
     expect(claims).toMatch(/Gets access to this chat/);
     expect(claims).toMatch(/unpaid · 2 invoices this year/);

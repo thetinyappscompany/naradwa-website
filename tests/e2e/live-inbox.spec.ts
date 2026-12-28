@@ -193,7 +193,7 @@ test('no wait pill, no waiting count and no team words, over a whole loop', asyn
       };
     });
     states.add(seen.state);
-    expect(seen.text, 'no minutes pill').not.toMatch(/\d+ min\b/);
+    expect(seen.text, 'no minutes pill').not.toMatch(/\d+ min(ute)?s?\b/);
     expect(seen.text, 'no waiting count').not.toMatch(/Waiting\s*\d|\d+\s*waiting/i);
     expect(seen.pop, 'no team words beside a name').not.toMatch(/Sales|Dispatch|Accounts/);
     samples++;
@@ -204,15 +204,15 @@ test('no wait pill, no waiting count and no team words, over a whole loop', asyn
 });
 
 // The count and the list agree in every state: 12 open chats, 13 while Meera Textiles' chat is in
-// the list. After the reply the row's preview starts with who sent it: "You:", since the picture is
-// Ananya's own screen (chapter 04, Line 2: 'When the latest message is ours it starts with who sent it').
-test('the open count matches the list, and the row shows "You:" after the reply, over a whole loop', async ({ page }) => {
+// the list. After the reply the row's preview shows the ticks and then our own words, with no "You:",
+// since the picture is Ananya's own screen (ChatRowItem.tsx, 0.15.3).
+test('the open count matches the list, and the row shows the ticks and our words after the reply, over a whole loop', async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto(URL);
   await expect(inbox(page)).toHaveAttribute('data-state', 'idle', { timeout: 10_000 });
   const end = Date.now() + 21_000;
   const states = new Set<string>();
-  let sawYou = false;
+  let sawOurs = false;
   while (Date.now() < end) {
     const seen = await page.evaluate(() => {
       const root = document.querySelector<HTMLElement>('[data-mock="inbox"]')!;
@@ -228,12 +228,29 @@ test('the open count matches the list, and the row shows "You:" after the reply,
     states.add(seen.state);
     expect(seen.count, `state ${seen.state}`).toBe(seen.inList ? '13' : '12');
     expect(seen.inList, `state ${seen.state}`).toBe(['arrived', 'assigned', 'noted', 'answered'].includes(seen.state));
-    if (seen.state === 'answered' && seen.subOn) sawYou = true;
+    if (seen.state === 'answered' && seen.subOn) sawOurs = true;
     await page.waitForTimeout(200);
   }
   expect([...states]).toEqual(expect.arrayContaining(['idle', 'arrived', 'answered', 'resolved']));
-  expect(sawYou, 'the preview switched to the reply while the chat was answered').toBe(true);
-  await expect(inbox(page).locator('[data-sub] > :last-child')).toHaveText(/^You: Yes, dispatched at 11 am today/);
+  expect(sawOurs, 'the preview switched to the reply while the chat was answered').toBe(true);
+  const ours = inbox(page).locator('[data-sub] > :last-child');
+  await expect(ours).toHaveText(/^\s*Yes, dispatched at 11 am today/);
+  await expect(ours.locator('.ticks svg')).toHaveCount(1);
+});
+
+// The product's reply box (Composer.tsx): no Reply and Private note tabs; the lock button turns the box
+// into a private note, and the box says so. On a phone the words are shorter.
+test('the lock button turns the reply box into a private note, in the product\'s words', async ({ page }) => {
+  await page.goto(URL);
+  const typed = inbox(page).locator('[data-typed]');
+  await expect(typed).toHaveAttribute('data-ph', 'Type a message, / for saved replies');
+  await expect(typed).toHaveAttribute('data-ph-short', 'Message');
+  await expect(inbox(page).locator('[data-composer]')).not.toHaveClass(/is-note/);
+  await expect(inbox(page)).toHaveAttribute('data-state', 'noted', { timeout: 20_000 });
+  await expect(inbox(page).locator('[data-composer]')).toHaveClass(/is-note/);
+  await expect(typed).toHaveAttribute('data-ph', 'Write a private note. Only your team sees it.');
+  await expect(typed).toHaveAttribute('data-ph-short', 'Private note');
+  await expect(inbox(page).locator('[data-composer] [data-lock]')).toHaveCount(1);
 });
 
 test('the finished chat fits inside the inbox, nothing clipped', async ({ page }) => {

@@ -3,7 +3,8 @@
 // a private note, an answer, and is resolved. Rebuilt from design sample A (#app). Every word, pill and
 // count is the product's (product document, chapter 04): the status pill "Open" with the number of open
 // chats, the only count the inbox shows; a row shows the time of its latest message (no waiting pill,
-// because no waiting alert goes in this story) and, once we have replied, a preview that starts "You:";
+// because no waiting alert goes in this story) and, once we have replied, our own words after the ticks;
+// the lock button in the reply box turns it into a private note (ChatRowItem.tsx and Composer.tsx, 0.15.3);
 // the assignee menu has Assign to me, the Team list (a green dot for people who are Online; the viewer
 // is not in it) and Unassign. The picture is Ananya's own screen. Resolved takes the chat off the Open
 // list, so the finished picture shows the list without it and the count at 12 again.
@@ -58,7 +59,7 @@ const OPEN = 12;
           <ul class="chats is-left" data-chat-list>
             <li class="chat sel" data-new-chat>
               <span class="av" data-tone="saf">MT</span>
-              <span class="chat-text"><span class="chat-name">Meera Textiles</span><span class="chat-sub sub-swap is-on" data-sub><span>Is the 20 pc order dispatched?</span><span>You: Yes, dispatched at 11 am today. Sending the LR copy now.</span></span></span>
+              <span class="chat-text"><span class="chat-name">Meera Textiles</span><span class="chat-sub sub-swap is-on" data-sub><span>Is the 20 pc order dispatched?</span><span><i class="ticks"><Icon name="checks" size={14} /></i>Yes, dispatched at 11 am today. Sending the LR copy now.</span></span></span>
               <span class="swap meta is-on" data-meta>
                 <span class="layer">10:42 AM</span>
                 <span class="layer">10:44 AM</span>
@@ -108,13 +109,14 @@ const OPEN = 12;
           </div>
 
           <div class="composer" data-composer>
-            <div class="tabs">
-              <span class="tab on" data-tab-reply>Reply</span>
-              <span class="tab" data-tab-note><Icon name="lock-simple" size={12} />Private note</span>
-            </div>
             <div class="field">
-              <span class="typed" data-typed data-ph="Type a message"></span>
-              <span class="send"><Icon name="paper-plane-tilt" size={14} /></span>
+              <span class="typed" data-typed data-ph="Type a message, / for saved replies" data-ph-short="Message"></span>
+              <div class="tools">
+                <span class="tool" data-lock><Icon name="lock-simple" size={16} /></span>
+                <span class="tool"><Icon name="paperclip" size={16} /></span>
+                <span class="tool"><Icon name="smiley" size={16} /></span>
+                <span class="send"><Icon name="arrow-up" size={14} /></span>
+              </div>
             </div>
           </div>
 
@@ -393,6 +395,13 @@ const OPEN = 12;
   .sub-swap.is-on > span:last-child {
     opacity: 1;
   }
+  /* The ticks before our own last message: read, as the message itself shows. */
+  .ticks {
+    display: inline-block;
+    margin-inline-end: var(--space-1);
+    vertical-align: -0.2em;
+    color: var(--forest);
+  }
   .meta {
     justify-items: end;
   }
@@ -556,45 +565,40 @@ const OPEN = 12;
     padding: var(--space-2) var(--space-3) var(--space-3);
     border-block-start: 1px solid var(--line);
   }
-  .tabs {
-    display: flex;
-    gap: var(--space-1);
-    margin-block-end: var(--space-2);
-  }
-  .tab {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    block-size: 1.625rem;
-    padding-inline: var(--space-3);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .tab.on {
-    background: var(--tint);
-    color: var(--ink);
-  }
-  .composer.is-note .tab.on {
-    background: var(--note);
-    box-shadow: inset 0 0 0 1px var(--note-edge);
-  }
+  /* The product's reply box: the words on top, the tools under them. The lock button turns the box
+     into a private note, and the box turns yellow. */
   .field {
+    display: grid;
+    align-content: space-between;
+    block-size: 4.625rem;
+    padding: var(--space-2);
+    border-radius: var(--space-4);
+    background: var(--bone);
+  }
+  .tools {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    block-size: 2.5rem;
-    padding-inline: var(--space-4) var(--space-1);
+    gap: var(--space-1);
+  }
+  .tool {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
     border-radius: var(--radius-pill);
-    background: var(--bone);
+    color: var(--ink-2);
+  }
+  .composer.is-note [data-lock] {
+    background: var(--note-edge);
+    color: var(--ink);
   }
   .composer.is-note .field {
     background: var(--note);
     box-shadow: inset 0 0 0 1px var(--note-edge);
   }
   .typed {
-    flex: 1;
     min-inline-size: 0;
+    padding-inline: var(--space-2);
     white-space: nowrap;
     overflow: hidden;
   }
@@ -623,6 +627,7 @@ const OPEN = 12;
     inline-size: 2rem;
     block-size: 2rem;
     flex: none;
+    margin-inline-start: auto;
     border-radius: var(--radius-pill);
     background: var(--forest);
     color: var(--on-forest);
@@ -808,6 +813,10 @@ const OPEN = 12;
     }
     .body {
       padding: var(--space-3);
+    }
+    /* On a phone the product's box uses shorter words. */
+    .typed:empty::before {
+      content: attr(data-ph-short);
     }
     .msg {
       max-inline-size: 90%;

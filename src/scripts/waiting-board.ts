@@ -1,6 +1,6 @@
 // The waiting board, time-lapsed (WaitingBoard.astro; sample A, #board; ruling R31): every step adds
-// one minute to every row's wait (kept in data-m). A row shows the hourglass pill, written "N min" as
-// the product writes it, only once it reaches the limit of the first waiting alert (10 min, about 6 s
+// one minute to every row's wait (kept in data-m). A row shows the hourglass pill, written "N minutes" as
+// the product writes it, only once it reaches the limit of the first waiting alert (10 minutes, about 6 s
 // into the loop, as the sample's 5:00 was about 7 s in); before that it shows only the time of its last
 // message, which never moves. Two steps after the alert the board starts again, before a second row
 // could reach the limit.
@@ -10,7 +10,7 @@ const STEP_MS = 2000;
 const RESTART_AFTER = 2; // steps past the limit
 
 /** The pill's words, only once the first alert has gone; a merely waiting row shows none. */
-const pill = (m: number, limit: number) => (m >= limit ? `${m} min` : '');
+const pill = (m: number, limit: number) => (m >= limit ? `${m} minutes` : '');
 
 function play(board: HTMLElement) {
   const limit = Number(board.dataset.limit);

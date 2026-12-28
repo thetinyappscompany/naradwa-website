@@ -4,11 +4,11 @@ import { bigText, cutBoxes, pastTheEdge } from './reach';
 
 // The six supporting mock-ups, each on its own lab page (Task 10).
 
-// The waiting board (task M2). The product shows the hourglass pill "N min" on a row only after a
+// The waiting board (task M2). The product shows the hourglass pill "N minutes" on a row only after a
 // waiting alert has gone for that wait (chapter 04, chat row: "A chat that is merely waiting shows no
 // pill"); a row that is only waiting shows the time of its last message in that place.
 const minutes = (t: string) => {
-  const m = /^(\d+) min$/.exec(t.trim());
+  const m = /^(\d+) minutes$/.exec(t.trim());
   expect(m, `"${t}" is written as whole minutes`).not.toBeNull();
   return Number(m![1]);
 };
@@ -58,18 +58,18 @@ test('waiting board: only the row whose alert has gone shows the pill, and the b
   expect(restarted, 'the board started again').toBe(true);
 });
 
-test('waiting board: no "min" on a row that is only waiting, over a whole loop', async ({ page }) => {
+test('waiting board: no minutes on a row that is only waiting, over a whole loop', async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto('/lab/waiting-board/');
   await page.locator('[data-mock="waiting-board"]').scrollIntoViewIfNeeded();
-  // One loop is six steps of 2 s (the alerting row from 7 min to 12 min, then the restart); sample
+  // One loop is six steps of 2 s (the alerting row from 7 to 12 minutes, then the restart); sample
   // every 200 ms for that and one second more.
   const end = Date.now() + 13_000;
   let samples = 0;
   while (Date.now() < end) {
     const rows = await boardRows(page);
-    for (const r of rows.filter((r) => !r.late)) expect(r.text, 'a merely waiting row shows no minutes').not.toMatch(/\bmin\b/);
-    expect(rows.filter((r) => /\bmin\b/.test(r.text)).length).toBeLessThanOrEqual(1);
+    for (const r of rows.filter((r) => !r.late)) expect(r.text, 'a merely waiting row shows no minutes').not.toMatch(/\bmin(ute)?s?\b/);
+    expect(rows.filter((r) => /\bmin(ute)?s?\b/.test(r.text)).length).toBeLessThanOrEqual(1);
     samples++;
     await page.waitForTimeout(200);
   }
@@ -97,7 +97,7 @@ test.describe('scripts off', () => {
   test('waiting board: the finished picture shows the pill only on the alerted row', async ({ page }) => {
     await page.goto('/lab/waiting-board/');
     const rows = await boardRows(page);
-    expect(rows.map((r) => r.pill)).toEqual(['', '', '10 min']);
+    expect(rows.map((r) => r.pill)).toEqual(['', '', '10 minutes']);
     expect(rows.map((r) => r.time)).toEqual(['11:48 AM', '11:45 AM', '11:42 AM']);
     expect(rows.map((r) => r.late)).toEqual([false, false, true]);
     expect(rows[2].alert).toBe('Ananya alerted');
@@ -105,8 +105,8 @@ test.describe('scripts off', () => {
     expect(sr).not.toMatch(/Kavya Reddy 4 minutes/);
   });
 
-  // The product's row has no owner's name, and its number chip reads the number's own name.
-  test('waiting board rows carry no owner name, and the number chips read Support and Sales', async ({ page }) => {
+  // The product's row has no owner's name, and its number is the number's own name in plain words.
+  test('waiting board rows carry no owner name, and the numbers read Support and Sales', async ({ page }) => {
     for (const width of [360, 1280]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('/lab/waiting-board/');
@@ -338,8 +338,34 @@ test('the group list shows three groups, one shared by two numbers with a Reply 
   await expect(mock.locator('[data-group]')).toHaveCount(3);
   await expect(mock.locator('[data-group][data-shared]')).toHaveCount(1);
   await expect(mock.locator('[data-shared]')).toContainText('Reply as');
+  // The row counts the other number in words, and the menu shows each number's phone number (0.15.3).
+  await expect(mock.locator('[data-shared]')).toContainText('and 1 more');
+  await expect(mock.locator('[data-shared]')).toContainText('+91 10000 99902');
+  await expect(mock).not.toContainText('you reply as this');
   // A picture of the chooser, not a control: nothing in it takes focus.
   expect(await mock.locator('button, a, input, select, [tabindex]').count()).toBe(0);
+});
+
+test('the phone frame shows the product\'s filters and tab bar', async ({ page }) => {
+  await page.goto('/lab/phone-frame/');
+  const mock = page.locator('[data-mock="phone-frame"]');
+  expect((await mock.locator('.filters .pill').allTextContents()).map((t) => t.trim())).toEqual(['Views', 'Open', 'Assignee', 'Waiting']);
+  expect((await mock.locator('.tab').allTextContents()).map((t) => t.trim())).toEqual(['Inbox', 'Insights', 'Contacts', 'Broadcasts', 'More']);
+  await expect(mock.locator('.clock')).toHaveText(/^\s*12 minutes\s*$/);
+  // Every filter on show is whole: none is cut by the edge of the phone.
+  expect(await mock.locator('.filters').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+test('the open group\'s reply box and menu stay inside its card on a narrow phone', async ({ page }) => {
+  await page.goto('/lab/group-list/');
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    const past = await page.locator('[data-mock="group-list"] [data-shared]').evaluate((card) => {
+      const edge = card.getBoundingClientRect().right;
+      return [...card.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > edge + 0.5).map((el) => String(el.getAttribute('class')));
+    });
+    expect(past, `at ${width} px`).toEqual([]);
+  }
 });
 
 test('no mock-up pushes the page sideways', async ({ page }) => {

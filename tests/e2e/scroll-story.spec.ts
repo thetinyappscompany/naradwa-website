@@ -94,7 +94,7 @@ test('the waiting pill shows whole minutes, never a seconds clock', async ({ pag
   expect(await pills.count()).toBeGreaterThan(0);
   const texts = (await pills.allTextContents()).map((t) => t.trim());
   for (const t of texts) {
-    expect(t).toMatch(/^Waiting\s*\d+ min$/);
+    expect(t).toMatch(/^Waiting\s*\d+ minutes?$/);
     expect(t).not.toMatch(/\d:\d\d/);
   }
 });

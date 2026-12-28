@@ -5,7 +5,7 @@
 // screen and the tab is visible. Leaving either aborts it; coming back starts it again from the
 // beginning. The four messages are the page's own nodes, moved out and back in, never copied, so
 // there can never be more than four. As in the product, the row shows no waiting pill (no waiting alert
-// goes in this story), its preview starts "You:" once Ananya (the viewer) has replied, and the only
+// goes in this story), its preview shows ticks and our own words once Ananya (the viewer) has replied, and the only
 // count is the status pill's number of open chats. Resolved takes the chat off the Open list: the row
 // fades and the rows under it slide up, and the count goes back to 12. The list and the count change
 // together, so they agree in every state.
@@ -15,8 +15,9 @@ type State = 'idle' | 'arrived' | 'assigned' | 'noted' | 'answered' | 'resolved'
 const STEPS: State[] = ['arrived', 'assigned', 'noted', 'answered', 'resolved'];
 const NOTE = '@Rohit is this dispatched?';
 const REPLY = 'Yes, dispatched at 11 am today. Sending the LR copy now.';
-const PH_REPLY = 'Type a message';
-const PH_NOTE = 'Write a note only your team can see';
+// The reply box's own words (Composer.tsx): long on a laptop, short on a phone.
+const PH_REPLY = ['Type a message, / for saved replies', 'Message'];
+const PH_NOTE = ['Write a private note. Only your team sees it.', 'Private note'];
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -50,12 +51,10 @@ function setup(root: HTMLElement) {
   const body = $('[data-body]');
   const composer = $('[data-composer]');
   const typed = $('[data-typed]');
-  const tabReply = $('[data-tab-reply]');
-  const tabNote = $('[data-tab-note]');
   const pop = $('[data-pop]');
   const pick = $('[data-pick]');
   if (!app || !list || !row || !meta || !sub || !count || !owner || !status || !body || !composer || !typed) return;
-  if (!tabReply || !tabNote || !pop || !pick) return;
+  if (!pop || !pick) return;
   const msgs = [...body.querySelectorAll<HTMLElement>('.msg')];
   if (msgs.length !== 4) return;
   root.dataset.inboxReady = '1';
@@ -76,11 +75,10 @@ function setup(root: HTMLElement) {
     void app!.offsetWidth;
     app!.classList.remove('is-snap');
   }
-  function tab(note: boolean) {
+  /** The lock button: on, the box is a private note; off, it is a reply. */
+  function lock(note: boolean) {
     composer!.classList.toggle('is-note', note);
-    tabReply!.classList.toggle('on', !note);
-    tabNote!.classList.toggle('on', note);
-    typed!.dataset.ph = note ? PH_NOTE : PH_REPLY;
+    [typed!.dataset.ph, typed!.dataset.phShort] = note ? PH_NOTE : PH_REPLY;
   }
   function add(m: HTMLElement) {
     m.classList.add('is-new');
@@ -109,7 +107,7 @@ function setup(root: HTMLElement) {
       mOut.classList.remove('is-read');
       typed!.textContent = '';
       composer!.classList.remove('is-typing');
-      tab(false);
+      lock(false);
       owner!.classList.remove('is-on', 'is-new');
       status!.classList.remove('is-on');
       pop!.classList.remove('is-open');
@@ -139,7 +137,7 @@ function setup(root: HTMLElement) {
       mOut.classList.add('is-read');
       typed!.textContent = '';
       composer!.classList.remove('is-typing');
-      tab(false);
+      lock(false);
       pop!.classList.remove('is-open');
       pick!.classList.remove('is-pick');
       owner!.classList.remove('is-new');
@@ -180,14 +178,14 @@ function setup(root: HTMLElement) {
     owner!.classList.add('is-on', 'is-new');
     setState('assigned');
     await sleep(900, signal);
-    tab(true);
+    lock(true);
     setState('noted');
     await type(NOTE, signal);
     add(mNote);
     await sleep(1500, signal);
     add(mThem);
     await sleep(1300, signal);
-    tab(false);
+    lock(false);
     setState('answered');
     await type(REPLY, signal);
     add(mOut);

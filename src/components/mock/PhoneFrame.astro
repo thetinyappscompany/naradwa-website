@@ -2,9 +2,11 @@
 // A phone outline around a picture of a phone screen. `label` is read out in place of the picture;
 // everything inside the frame is hidden from screen readers. Pass a screenshot (or any picture) in the
 // default slot; with nothing in the slot the frame shows a small, still view of the NaradWa inbox on
-// a phone: an alert at the top, three chats (one unread, one waiting) and the product's tab bar.
-// Waits are whole minutes with the hourglass, and the alert uses the product's notification words
-// (ruling R31). The only script gives the scroll box below a tab stop and a name while it scrolls.
+// a phone: an alert at the top, three chats (one unread, one waiting, one answered, with the ticks
+// before our own message) and the product's tab bar. The filter row is the product's (0.12.6): Views,
+// then the main filters. The last one, Mentions, sits past the edge of a real phone, so it is not drawn.
+// Waits are whole minutes with the hourglass, in words ("12 minutes"), and the alert uses the product's
+// notification words (ruling R31). The only script gives the scroll box below a tab stop and a name while it scrolls.
 import Icon from '../ui/Icon.astro';
 
 interface Props {
@@ -12,7 +14,7 @@ interface Props {
 }
 
 const {
-  label = 'Picture: the NaradWa inbox on a phone. An alert at the top says Greenleaf Agro has waited 10 minutes. Below it, three chats: Meera Textiles with 2 unread messages, Greenleaf Agro waiting for 12 minutes, and Kavya Reddy, answered. At the foot, the tabs Home, Inbox, Contacts, Broadcasts and Settings, with Inbox open.',
+  label = 'Picture: the NaradWa inbox on a phone. An alert at the top says Greenleaf Agro has waited 10 minutes. Below it, three chats: Meera Textiles with 2 unread messages, Greenleaf Agro waiting for 12 minutes, and Kavya Reddy, answered. At the foot, the tabs Inbox, Insights, Contacts, Broadcasts and More, with Inbox open.',
 } = Astro.props;
 
 const hasSlot = Astro.slots.has('default');
@@ -44,9 +46,9 @@ const hasSlot = Astro.slots.has('default');
             </div>
             <b class="title">Inbox</b>
             <div class="filters">
+              <span class="pill">Views</span>
               <span class="pill on">Open</span>
-              <span class="pill">Mine</span>
-              <span class="pill">Unread</span>
+              <span class="pill">Assignee</span>
               <span class="pill">Waiting</span>
             </div>
             <ul class="chats">
@@ -63,25 +65,22 @@ const hasSlot = Astro.slots.has('default');
                 <span class="last">Machine stopped again since morning</span>
                 <span class="time">10:35</span>
                 <span class="clock">
-                  <Icon name="hourglass-medium" size={12} />12 min
+                  <Icon name="hourglass-medium" size={12} />12 minutes
                 </span>
               </li>
               <li class="chat">
                 <span class="av av-forest">KR</span>
                 <b class="name">Kavya Reddy</b>
-                <span class="last">Thank you, received the bill.</span>
+                <span class="last"><span class="ticks"><Icon name="checks" size={14} /></span>Here is your bill. Thank you.</span>
                 <span class="time">10:05</span>
-                <span class="done">
-                  <Icon name="checks" size={14} />
-                </span>
               </li>
             </ul>
             <div class="tabs">
-              <span class="tab"><Icon name="house" size={18} />Home</span>
-              <span class="tab on"><Icon name="tray" size={18} />Inbox</span>
-              <span class="tab"><Icon name="address-book" size={18} />Contacts</span>
+              <span class="tab on"><Icon name="chats-circle" size={18} />Inbox</span>
+              <span class="tab"><Icon name="chart-line" size={18} />Insights</span>
+              <span class="tab"><Icon name="users-three" size={18} />Contacts</span>
               <span class="tab"><Icon name="megaphone" size={18} />Broadcasts</span>
-              <span class="tab"><Icon name="gear" size={18} />Settings</span>
+              <span class="tab"><Icon name="dots-three" size={18} />More</span>
             </div>
           </div>
         )
@@ -175,7 +174,7 @@ const hasSlot = Astro.slots.has('default');
     display: inline-flex;
     align-items: center;
     block-size: var(--space-5);
-    padding-inline: var(--space-2);
+    padding-inline: calc(var(--space-2) - 1px); /* so all four filters fit whole */
     border-radius: var(--radius-pill);
     box-shadow: inset 0 0 0 1px var(--line-2);
     color: var(--ink-2);
@@ -259,8 +258,7 @@ const hasSlot = Astro.slots.has('default');
     font-variant-numeric: tabular-nums;
   }
   .unread,
-  .clock,
-  .done {
+  .clock {
     grid-area: meta;
     justify-self: end;
   }
@@ -286,7 +284,11 @@ const hasSlot = Astro.slots.has('default');
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .done {
+  /* The ticks before our own last message. */
+  .ticks {
+    display: inline-block;
+    margin-inline-end: var(--space-1);
+    vertical-align: -0.2em;
     color: var(--forest);
   }
   /* The product's tab bar on a phone, at the foot of the screen. */
