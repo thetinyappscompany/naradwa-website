@@ -64,18 +64,45 @@ export function pastTheEdge(page: Page, scope = 'main') {
   }, scope);
 }
 
-/** Boxes under `scope` that clip part of what they hold. Text cut with "..." may be cut sideways, never below. */
+/**
+ * Boxes under `scope` that clip part of what they hold. Text cut with "..." may be cut sideways, never
+ * below. As in pastTheEdge, a part not drawn at this moment (opacity 0) is not counted: a box is let off
+ * only when everything that reaches past it, its text included, is such a part.
+ */
 export function cutBoxes(page: Page, scope = 'main') {
   return page.evaluate((scope) => {
     const bad: string[] = [];
+    const drawn = (el: Element | null) => {
+      for (let a = el; a; a = a.parentElement) if (getComputedStyle(a).opacity === '0') return false;
+      return true;
+    };
+    const onlyHiddenParts = (box: HTMLElement, side: 'right' | 'bottom') => {
+      const edge = box.getBoundingClientRect()[side] - parseFloat(getComputedStyle(box)[side === 'right' ? 'borderRightWidth' : 'borderBottomWidth']);
+      const past: (Element | null)[] = [];
+      const walk = document.createTreeWalker(box, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        // What a box in between clips by itself (screen-reader-only text, a line cut with "...") never gets here.
+        let held = false;
+        for (let a = n.parentElement; a && a !== box; a = a.parentElement) {
+          const s = getComputedStyle(a);
+          if ((side === 'right' ? s.overflowX : s.overflowY) !== 'visible') held = true;
+        }
+        if (held) continue;
+        const range = document.createRange();
+        range.selectNode(n);
+        const r = n instanceof Element ? n.getBoundingClientRect() : range.getBoundingClientRect();
+        if (r.width > 0 && r[side] > edge + 1) past.push(n instanceof Element ? n : n.parentElement);
+      }
+      return past.length > 0 && past.every((el) => !drawn(el));
+    };
     for (const el of document.querySelectorAll<HTMLElement>(`${scope} *`)) {
       const s = getComputedStyle(el);
       // Skipped: boxes not drawn, and screen-reader-only text (1 px boxes).
       if (s.display === 'none' || el.clientWidth <= 1) continue;
       const clipX = (s.overflowX === 'hidden' || s.overflowX === 'clip') && s.textOverflow !== 'ellipsis';
       const clipY = s.overflowY === 'hidden' || s.overflowY === 'clip';
-      if (clipX && el.scrollWidth > el.clientWidth + 1) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts sideways`);
-      if (clipY && el.scrollHeight > el.clientHeight + 1) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts below`);
+      if (clipX && el.scrollWidth > el.clientWidth + 1 && !onlyHiddenParts(el, 'right')) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts sideways`);
+      if (clipY && el.scrollHeight > el.clientHeight + 1 && !onlyHiddenParts(el, 'bottom')) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts below`);
     }
     return bad;
   }, scope);
