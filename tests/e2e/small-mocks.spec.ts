@@ -429,3 +429,32 @@ test('phone frame: at normal text sizes the picture never scrolls and takes no t
     expect(extra, `at ${width} px`).toBe(0);
   }
 });
+
+test('a picture box takes a tab stop and a name only when it can really scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/lab/phone-frame/');
+  const box = page.locator('.phone-scroll').first();
+  await expect(box).toHaveAttribute('data-scroll-box', '');
+  const setInside = (width: string, overflow: string) =>
+    box.evaluate(
+      async (el, [width, overflow]) => {
+        el.style.overflowX = overflow;
+        (el.firstElementChild as HTMLElement).style.inlineSize = width;
+        // Two frames: the size watcher has run by then.
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      },
+      [width, overflow],
+    );
+  // Too wide, but the box does not scroll: there is nothing for a keyboard to do here.
+  await setInside('60rem', 'visible');
+  expect(await box.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  for (const a of ['tabindex', 'role', 'aria-label', 'data-scrolls']) await expect(box).not.toHaveAttribute(a);
+  // Now it scrolls.
+  await setInside('61rem', 'auto');
+  await expect(box).toHaveAttribute('tabindex', '0');
+  await expect(box).toHaveAttribute('role', 'group');
+  await expect(box).toHaveAttribute('aria-label', /scrolls sideways/);
+  // And it fits again.
+  await setInside('10rem', 'auto');
+  for (const a of ['tabindex', 'role', 'aria-label', 'data-scrolls']) await expect(box).not.toHaveAttribute(a);
+});
