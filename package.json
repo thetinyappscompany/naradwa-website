@@ -14,6 +14,7 @@
     "test:unit": "vitest run tests/unit",
     "test:site": "vitest run tests/site --passWithNoTests",
     "test:e2e": "playwright test",
+    "budget": "npm run build && node scripts/lighthouse.mjs",
     "verify": "npm run build && npm run test:unit && npm run test:site && npm run build:lab && npm run test:e2e"
   },
   "dependencies": {
