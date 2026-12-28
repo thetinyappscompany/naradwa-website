@@ -29,7 +29,7 @@ describe('/product/', () => {
     const alt = (re: RegExp) => alts.find((a) => re.test(a)) ?? '';
     // The inbox: whose chat is open, and what the details beside it show.
     expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/Meera Iyer's chat/);
-    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/an open deal of Rs 260,000, Rs 0 outstanding/);
+    expect(alt(/^The NaradWa inbox on a laptop/)).toMatch(/an open deal of Rs 2,60,000, Rs 0 outstanding/);
     // The group: the menu, and the member count beside it.
     expect(alt(/Pune Distributors group, with/)).toMatch(/Reply as/);
     expect(alt(/Pune Distributors group, with/)).toMatch(/five members/);
@@ -75,6 +75,17 @@ describe('/product/', () => {
     const look = page.root.querySelector('[data-section="look-back"]')!.text.replace(/\s+/g, ' ');
     expect(look).toMatch(/Admins and managers also see how long customers usually wait/);
   });
+});
+
+it('no headline suggests a pace makes sending safe, and each alert is told once', () => {
+  const page = loadPages().find((p) => p.path === '/product/')!;
+  const main = page.root.querySelector('main')!.text.replace(/\s+/g, ' ');
+  expect(main).not.toMatch(/safe pace/i);
+  expect(page.root.querySelector('[data-section="routine"] h2')!.text).toMatch(/paced/);
+  expect(main).not.toContain('Phone alerts for new messages');
+  expect(main).toContain('by default stays quiet at night');
+  expect(main).toContain('It is not for cold lists.');
+  expect(main).not.toMatch(/nobody (replies twice|forgets)/);
 });
 
 describe('waiting marks follow the product (chapter 04: the pill shows only after a waiting alert)', () => {

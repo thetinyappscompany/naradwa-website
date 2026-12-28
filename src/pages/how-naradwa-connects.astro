@@ -28,7 +28,7 @@ const qa = (...ids: string[]) => ids.map((id) => answer(id));
 const safeguards = [
   {
     title: 'Paced',
-    text: 'Automatic messages wait their turn in one queue, with a gap between each message from the same number.',
+    text: 'Automatic messages wait their turn in one queue, with a gap between each message from the same number. So does one message you send to many customers or groups.',
   },
   {
     title: 'Limited per day',
@@ -63,7 +63,7 @@ const habits = [
   },
   {
     title: 'Write to people who know you',
-    text: 'No cold sending. Do not send bulk messages to people who have never chatted with you or asked to hear from you.',
+    text: 'Send nothing to a cold list of numbers.',
   },
 ];
 
@@ -169,8 +169,9 @@ const simSources = [
     <div class="pair reveal">
       <div class="words">
         <p>
-          NaradWa is built for conversations with customers. WhatsApp's help page says bans may come from
-          machine-learning classifiers, and that receiving many messages at once will not result in an account ban.
+          NaradWa is for conversations with people who wrote to you or asked to hear from you. It is not for cold bulk
+          messaging. WhatsApp's help page says bans may come from machine-learning classifiers, and that receiving many
+          messages at once will not result in an account ban.
         </p>
         <p>
           NaradWa is an unofficial connection, and its own linking screen says so. The same screen warns that bulk

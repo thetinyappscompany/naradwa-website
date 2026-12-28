@@ -4,6 +4,9 @@ import { loadPages } from '../dist';
 import { expectPage } from '../expect-page';
 
 const PATH = '/how-naradwa-connects/';
+// One line on bulk sending, the same everywhere on the site (final review, I3).
+const PURPOSE =
+  'NaradWa is for conversations with people who wrote to you or asked to hear from you. It is not for cold bulk messaging.';
 const page = () => loadPages().find((p) => p.path === PATH)!;
 
 test('the honest page has its promised shape', () => {
@@ -72,7 +75,9 @@ test('keeps to the approved wording about the risk (R32, R33)', () => {
   const text = page().text;
   expect(text).not.toContain('violates our Terms of Service');
   expect(text).not.toContain('rules that apply to you');
-  expect(text).toContain('NaradWa is built for conversations with customers');
+  expect(text).toContain(PURPOSE);
+  // Nothing suggests that bulk sending to people who asked is fine by WhatsApp.
+  expect(text).not.toContain('Do not send bulk messages to people who');
   expect(text).toContain('Our products are not intended for bulk or automated messaging');
 });
 

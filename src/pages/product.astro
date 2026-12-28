@@ -47,7 +47,7 @@ const page = 'Product';
         src={inbox}
         eager
         sizes="(min-width: 1344px) 1280px, calc(100vw - 2 * var(--gutter))"
-        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Aakash Shah down to Arjun Mehta, each with a coloured dot for its number: Sales, Support or Accounts. In the middle, Meera Iyer's chat: an order for 200 cartons is booked, and today's message asks to add 50 more. On the right, Meera's details: phone and company, one open ticket, an open deal of Rs 260,000, Rs 0 outstanding, and buttons to link a record or create a ticket or a lead."
+        alt="The NaradWa inbox on a laptop. On the left, the list of chats from Aakash Shah down to Arjun Mehta, each with a coloured dot for its number: Sales, Support or Accounts. In the middle, Meera Iyer's chat: an order for 200 cartons is booked, and today's message asks to add 50 more. On the right, Meera's details: phone and company, one open ticket, an open deal of Rs 2,60,000, Rs 0 outstanding, and buttons to link a record or create a ticket or a lead."
         caption="Here the signed-in teammate can see Meera's deals and unpaid amount. For someone without that access in the CRM or ERPNext, the amounts read Hidden."
       />
     </div>
@@ -81,7 +81,7 @@ const page = 'Product';
   </Section>
 
   <Section id="owner">
-    <SectionHead label="It gets an owner" lede="Assign the chat, so nobody replies twice and nobody forgets.">
+    <SectionHead label="It gets an owner" lede="Assign the chat, so the team knows who will reply.">
       One name on <em>every chat</em>.
     </SectionHead>
     <div class="reveal">
@@ -113,7 +113,7 @@ const page = 'Product';
         items={[
           'A private note never goes to WhatsApp, so the customer never sees it.',
           'Type @ in a note and pick a teammate. They get an alert and find the note in the chat.',
-          'A note is not a reply, so the chat still shows the customer as waiting.',
+          'A note is not a reply, so the customer still counts as waiting.',
         ]}
       />
       <Shot
@@ -136,7 +136,7 @@ const page = 'Product';
         items={[
           'The words drop into the box, and you can change them before you press Send.',
           'A saved reply can carry a file, such as your price list.',
-          'Writing late at night? Use Send later and it goes at 10 tomorrow.',
+          'Writing late in the evening? Use Send later and pick Tomorrow morning. It goes at 10.',
         ]}
       />
     </div>
@@ -157,7 +157,7 @@ const page = 'Product';
         ]}
       />
       <p class="aside">
-        Need a ticket or a lead from this chat? Make one with a click. See
+        Need a ticket or a lead? Make it from the chat. See
         <a href="/integrations/">how NaradWa works with your CRM, Helpdesk and ERPNext</a>.
       </p>
     </div>
@@ -248,7 +248,7 @@ const page = 'Product';
       label="Routine messages"
       lede="Rules handle the routine and people handle the rest. One switch pauses every automatic message."
     >
-      Routine messages, sent <em>at a safe pace</em>.
+      Routine messages go out <em>paced</em>.
     </SectionHead>
     <div class="reveal">
       <Grid cols={2}>
@@ -269,8 +269,8 @@ const page = 'Product';
         <Card>
           <h3>Updates to your customers</h3>
           <p>
-            One message to many customers, each with their own first name. NaradWa spaces them out, keeps to a daily
-            limit and stays quiet at night.
+            One message to many customers you choose, each with their own first name. NaradWa spaces them out, keeps to
+            a daily limit and by default stays quiet at night. It is not for cold lists.
           </p>
         </Card>
         <Card>
@@ -288,7 +288,7 @@ const page = 'Product';
       <p class="lede">Add NaradWa to the home screen of an Android phone or an iPhone, straight from the browser.</p>
       <Checks
         items={[
-          'Phone alerts for new messages, and when a chat is given to you.',
+          'Get an alert when a chat is given to you.',
           'Start a reply on the laptop and finish it on your phone.',
           'On an Android phone, record a voice note and send it from the app.',
         ]}

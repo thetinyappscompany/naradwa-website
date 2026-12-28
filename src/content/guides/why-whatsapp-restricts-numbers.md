@@ -2,7 +2,7 @@
 title: Why WhatsApp restricts numbers
 question: Why does WhatsApp restrict numbers, and what can you do about it?
 description: What WhatsApp's own pages say about restricted numbers, and the habits that lower the chance of a restriction, whichever way you connect.
-answer: WhatsApp says its products are not intended for bulk or automated messaging, and it can restrict any number that sends such messages, with any tool. No tool or habit removes that risk, but a dedicated business number, a gentle start on a new number and no bulk sending lower the chance.
+answer: WhatsApp says its products are not intended for bulk or automated messaging, and it can restrict any number that sends such messages, with any tool. No tool or habit removes that risk, but a dedicated business number, a gentle start on a new number and no cold sending lower the chance.
 published: 2026-12-07
 lastReviewed: 2026-12-07
 order: 6
@@ -37,10 +37,10 @@ These habits lower the chance of a restriction. None of them makes a number safe
 |---|---|
 | Keep one number for business | Link a dedicated business number. |
 | Start a new number gently | On a new number, chat normally with customers for the first week or two. |
-| No bulk sending | Send no bulk messages from your number. Keep it for conversations with customers. |
+| Write to people who know you | Message only people who wrote to you or asked to hear from you. Send nothing to a cold list of numbers. |
 
 ## Where NaradWa fits
 
 NaradWa links your number the way WhatsApp Web does. It is not the official WhatsApp Business API. It is an unofficial connection, and its own linking screen says so.
 
-NaradWa is built for conversations with customers. Its automatic messages are paced, limited per day and quiet at night, and one switch pauses them all. If WhatsApp says a number is restricted, NaradWa flags it, stops its automatic messages and warns your team. None of these measures makes a number safe. The page on [how NaradWa connects](/how-naradwa-connects/) describes each of them in full.
+NaradWa is for conversations, not for cold bulk messaging. Its automatic messages are paced, limited per day and quiet at night, and one switch pauses them all. If WhatsApp says a number is restricted, NaradWa flags it, stops its automatic messages and warns your team. None of these measures makes a number safe. The page on [how NaradWa connects](/how-naradwa-connects/) describes each of them in full.
