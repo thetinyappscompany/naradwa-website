@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { loadPages } from '../dist';
 import { expectPage } from '../expect-page';
@@ -43,4 +44,11 @@ test('each fact once: keeping the number, and a laptop or phone per person', () 
   expect(main).not.toContain('You keep your number');
   expect(main.match(/laptop/gi) ?? []).toHaveLength(1);
   expect(main).not.toMatch(/keep your number safe/i);
+});
+
+test('the claims rows follow the corrected story pictures', () => {
+  const claims = readFileSync('docs/claims/how-it-works.md', 'utf8');
+  expect(claims).not.toContain('2 open orders');
+  expect(claims).not.toContain('you can see nobody is waiting');
+  expect(claims).toMatch(/No one is waiting for a reply\./);
 });

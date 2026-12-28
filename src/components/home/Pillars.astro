@@ -1,0 +1,86 @@
+---
+// Home, section "pillars": chapter 18's three pillars, each a heading beside one small mock-up.
+// Alternating splits, never three equal cards. The words name what the worries above did not:
+// statuses, snooze and flags; bringing in a teammate and the trail; tickets, leads and records.
+import PresenceCard from '../mock/PresenceCard.astro';
+import RecordFlow from '../mock/RecordFlow.astro';
+import WaitingBoard from '../mock/WaitingBoard.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import PicBox from './PicBox.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import Split from '../ui/Split.astro';
+---
+
+<Section id="pillars">
+  <SectionHead label="What you get">
+    Three things the office phone <em>never</em> did
+  </SectionHead>
+
+  <div class="pillars">
+    <Split>
+      <Eyebrow>01</Eyebrow>
+      <h3>Nothing gets missed</h3>
+      <p>
+        Every chat is Open, Pending, Snoozed or Resolved, and a new message from the customer opens it again. Snooze a
+        chat until Monday and it comes back by itself. Flag the message that still needs an answer.
+      </p>
+      <div slot="visual" class="reveal">
+        <PicBox label="The waiting picture, scrolls sideways"><WaitingBoard /></PicBox>
+      </div>
+    </Split>
+
+    <Split flip>
+      <Eyebrow>02</Eyebrow>
+      <h3>The team works as one</h3>
+      <p>
+        Bring in a teammate to see one chat without handing it over. The activity trail shows who assigned, flagged or
+        resolved it, and when.
+      </p>
+      <div slot="visual" class="reveal">
+        <PresenceCard />
+      </div>
+    </Split>
+
+    <Split>
+      <Eyebrow>03</Eyebrow>
+      <h3>WhatsApp joins the business</h3>
+      <p>
+        Turn a message into a Helpdesk ticket or a CRM lead in one click. With ERPNext connected, the customer's orders
+        and money due sit beside the chat, and your records can send WhatsApp alerts such as "invoice due".
+      </p>
+      <p class="more">
+        <a href="/integrations/">What NaradWa connects with</a>
+        <a href="/product/">The full product tour</a>
+      </p>
+      <div slot="visual" class="reveal">
+        <PicBox label="The records picture, scrolls sideways"><RecordFlow /></PicBox>
+      </div>
+    </Split>
+  </div>
+</Section>
+
+<style>
+  .pillars {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .pillars p {
+    max-inline-size: 34em;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  @media (min-width: 980px) {
+    .pillars {
+      gap: var(--space-9);
+    }
+  }
+</style>

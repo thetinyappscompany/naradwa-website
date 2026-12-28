@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import { bigText, pastTheEdge } from './reach';
 
 // The page kit's showcase: every shared page part once, on a lab-only page.
 const KIT = '/lab/kit/all/';
@@ -308,5 +309,25 @@ test('the closing card and long headlines fit a 320 px screen at 200% text', asy
   const closing = page.locator('[data-section="closing"]');
   for (const name of ['Chat on WhatsApp', 'Book a demo']) {
     await expect(closing.getByRole('link', { name })).toBeVisible();
+  }
+});
+
+test('a grid of cards fits a 320 px screen at 200% text: no card is wider than its column', async ({ page }) => {
+  await bigText(page, KIT);
+  // A long word in a card, as a trade card's line has ("manufacturers,").
+  await page.evaluate(() => {
+    const p = document.querySelector('[data-grid] [data-card] p');
+    if (p) p.textContent = 'For distributors, wholesalers and manufacturers who sell to dealers and retailers.';
+  });
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await pastTheEdge(page, '[data-grid]')).toEqual([]);
+  const cells = await page.locator('[data-grid] > *').evaluateAll((els) =>
+    els.map((e) => ({ cell: e.getBoundingClientRect().width, grid: e.parentElement!.getBoundingClientRect().width, card: (e.querySelector('[data-card]') ?? e).getBoundingClientRect().width })),
+  );
+  expect(cells.length).toBeGreaterThan(0);
+  for (const c of cells) {
+    expect(c.cell).toBeLessThanOrEqual(c.grid + 1);
+    expect(c.card).toBeLessThanOrEqual(c.cell + 1);
   }
 });

@@ -1,0 +1,45 @@
+---
+// The box a home mock-up sits in, for a picture that can be wider than the screen (GroupList's open
+// "Reply as" menu at very large text on a narrow phone). At normal sizes it is a plain block: it clips
+// nothing, passes no text rule into the picture and takes no tab stop. When the reader's text is so
+// large that the box is narrower than 15 rem, CSS alone lets its inside scroll sideways, so every part
+// of the picture can be reached with scripts off too; the script adds a tab stop and a name only
+// while it truly scrolls (src/scripts/scroll-box.ts).
+interface Props {
+  class?: string;
+  /** What the box holds, read out only while it scrolls. */
+  label?: string;
+}
+
+const { class: extra, label = 'Picture, scrolls sideways' } = Astro.props;
+---
+
+<div class:list={['pic-box', extra]} data-pic-box>
+  <div class="pic-in" data-pic-in data-label={label}><slot /></div>
+</div>
+
+<script>
+  import { watchScrollBoxes } from '../../scripts/scroll-box';
+  watchScrollBoxes(document.querySelectorAll<HTMLElement>('[data-pic-in]'));
+</script>
+
+<style>
+  .pic-box {
+    container-type: inline-size;
+    min-inline-size: 0;
+  }
+  /* 15 rem is 240 px at normal text, narrower than any phone's column, so this only ever applies when
+     the text is very large for the screen. The script's data-scrolls covers anything in between. */
+  @container (max-width: 15rem) {
+    .pic-in {
+      overflow-x: auto;
+    }
+  }
+  .pic-in[data-scrolls] {
+    overflow-x: auto;
+  }
+  .pic-in:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+</style>

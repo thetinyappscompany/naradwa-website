@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { bigText, cutBoxes, pastTheEdge } from './reach';
 
 // The before/after switch (ChatSwitch) on its lab page.
 const URL = '/lab/chat-switch/';
@@ -189,5 +190,33 @@ test('axe finds no serious or critical issue, on either side', async ({ page }) 
     const { violations } = await new AxeBuilder({ page }).analyze();
     const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`), name).toEqual([]);
+  }
+});
+
+// Very large text on the narrowest phone: nothing of the picture is cut off out of reach, on either side.
+test.describe('at 320 px with 200% text', () => {
+  test.use({ reducedMotion: 'reduce' });
+  for (const mode of ['after', 'before'] as const) {
+    test(`the ${mode} side is all reachable, and the page does not scroll sideways`, async ({ page }) => {
+      await bigText(page, URL);
+      await root(page).evaluate((el, m) => el.setAttribute('data-mode', m), mode);
+      await page.waitForTimeout(100);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await pastTheEdge(page)).toEqual([]);
+      expect(await cutBoxes(page)).toEqual([]);
+    });
+  }
+});
+
+test('at normal text sizes the picture never scrolls and takes no extra tab stop', async ({ page }) => {
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(URL);
+    const extra = await root(page).evaluate((el) =>
+      [el, ...el.querySelectorAll('*')]
+        .filter((e) => e.scrollWidth > e.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX))
+        .length + el.querySelectorAll('[tabindex="0"]:not([role="tab"])').length,
+    );
+    expect(extra, `at ${width} px`).toBe(0);
   }
 });

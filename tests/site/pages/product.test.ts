@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadPages } from '../dist';
 import { expectPage } from '../expect-page';
@@ -61,5 +62,23 @@ describe('/product/', () => {
     expect(words).toBe('Sales sees sales. Support sees support. The owner sees everything.');
     expect(team.querySelectorAll('img').length).toBe(0);
     expect(page.text).not.toMatch(/\b(Admin|Agent|Supervisor)\b/);
+  });
+});
+
+describe('waiting marks follow the product (chapter 04: the pill shows only after a waiting alert)', () => {
+  const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+  it('the product page ties the wait shown on the row to the waiting alert', () => {
+    const text = squash(loadPages().find((p) => p.path === '/product/')!.text);
+    expect(text).not.toContain('The inbox shows how long Aakash has waited for a reply from a person: 12 min, then 2 h.');
+    expect(text).toMatch(/waiting alert/);
+  });
+  it('the product claims row says the same', () => {
+    const claims = readFileSync('docs/claims/product.md', 'utf8');
+    expect(claims).not.toContain('The inbox shows how long the customer has waited for a person\'s reply, in minutes then hours |');
+    expect(claims).toMatch(/only after a waiting alert/);
+  });
+  it('the kit lab page shows no wait on a chat without an alert', () => {
+    const src = readFileSync('src/pages/lab/kit/[view].astro', 'utf8');
+    expect(src).not.toContain('<td>11 min</td>');
   });
 });

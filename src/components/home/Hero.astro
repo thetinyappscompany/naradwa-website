@@ -1,0 +1,43 @@
+---
+// Home, section "hero": the kit's PageHero with the before/after switch beside the words.
+// On a phone the switch stacks under the buttons, so the buttons stay in the first screen.
+import ChatSwitch from '../mock/ChatSwitch.astro';
+import Icon from '../ui/Icon.astro';
+import PageHero from '../ui/PageHero.astro';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+---
+
+<Section id="hero">
+  <PageHero
+    page={page}
+    label="Shared WhatsApp inbox for teams"
+    lede="On one office phone, nobody knows. NaradWa gives every chat an owner, a status and a history."
+  >
+    <Fragment slot="title">Who replied to <em>this</em> customer?</Fragment>
+    <ChatSwitch />
+    <p slot="after" class="lede reassure">
+      <Icon name="qr-code" size={20} />
+      <span>Keep your number and your groups. Link by scanning a QR code.</span>
+    </p>
+  </PageHero>
+</Section>
+
+<style>
+  /* The lede's own type; only the QR mark is added in front of it. */
+  .reassure {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .reassure :global(.icon) {
+    flex: none;
+    margin-block-start: 0.2em;
+    color: var(--forest);
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+// Home, section "who-for": five trade cards linking to the industry pages (TRADES in nav.ts). Each
+// card's line is that trade page's own description (src/content/industries/<id>.md): who the page is
+// for, so the section repeats no fact another home section states. Renders nothing while
+// site.show.industries is off. `show` exists only so the lab page can draw the section switched on
+// without touching site.config.ts.
+import { getCollection } from 'astro:content';
+import { TRADES } from '../../data/nav';
+import { site } from '../../site.config';
+import Card from '../ui/Card.astro';
+import Grid from '../ui/Grid.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  show?: boolean;
+}
+
+const { show = site.show.industries } = Astro.props;
+
+const pages = await getCollection('industries');
+const lines: Record<string, string> = Object.fromEntries(pages.map((e) => [`/for/${e.id}/`, e.data.description]));
+---
+
+{
+  show && (
+    <Section id="who-for">
+      <SectionHead label="Who it's for">
+        Teams that sell and serve on <em>WhatsApp</em>
+      </SectionHead>
+      <div class="reveal">
+        <Grid as="ul">
+          {TRADES.map((t) => (
+            <Card as="li" href={t.path}>
+              <h3>{t.label}</h3>
+              <p>{lines[t.path]}</p>
+            </Card>
+          ))}
+        </Grid>
+      </div>
+    </Section>
+  )
+}

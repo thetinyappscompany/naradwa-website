@@ -16,6 +16,9 @@ const { cols = 3, as: Tag = 'div' } = Astro.props;
 <style>
   .grid {
     display: grid;
+    /* One column on a phone that a cell can never be wider than (an auto column grows to the
+       longest word, which at very large text is wider than the screen). */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
     padding: 0;
     list-style: none;

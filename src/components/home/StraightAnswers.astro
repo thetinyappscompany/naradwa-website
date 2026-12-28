@@ -1,0 +1,72 @@
+---
+// Home, section "straight-answers": the three questions about how NaradWa reaches WhatsApp,
+// word for word from src/data/answers.ts, then the way to the full honest page.
+// Wide screens: the heading on the left, the answers on the right.
+import { answer } from '../../data/answers';
+import Icon from '../ui/Icon.astro';
+import QA from '../ui/QA.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+const items = ['official', 'restricted', 'phone-on'].map(answer);
+---
+
+<Section id="straight-answers">
+  <div class="cols">
+    <div class="head">
+      <SectionHead label="Straight answers" lede="How NaradWa links to WhatsApp, and what that means for your number.">
+        The three things buyers <em>check</em> first
+      </SectionHead>
+      <a class="go" href="/how-naradwa-connects/">
+        How NaradWa connects, in full
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+    <div class="reveal">
+      <QA items={items} />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cols {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .head {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+  }
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 44px;
+    font-weight: 600;
+  }
+  .go :global(.icon) {
+    transition: transform var(--dur) var(--ease);
+  }
+  @media (hover: hover) {
+    .go:hover :global(.icon) {
+      transform: translateX(var(--space-1));
+    }
+  }
+  @media (min-width: 980px) {
+    .cols {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--space-8);
+    }
+    .head {
+      align-self: start;
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + var(--space-6));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .go :global(.icon) {
+      transition: none;
+    }
+  }
+</style>

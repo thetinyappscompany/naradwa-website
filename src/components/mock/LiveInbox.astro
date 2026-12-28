@@ -44,6 +44,7 @@ const OPEN = 12;
     dispatched at 11 am today. Sending the LR copy now." The customer reads it, and the chat is resolved, which takes it off the list of open chats.
   </p>
 
+  <div class="frame-scroll" data-label="The inbox picture, scrolls sideways">
   <div class="frame" aria-hidden="true">
     <Tray>
       <div class="app" data-app>
@@ -145,6 +146,7 @@ const OPEN = 12;
       </div>
     </Tray>
   </div>
+  </div>
 
   {
     captions && (
@@ -164,6 +166,8 @@ const OPEN = 12;
 
 <script>
   import '../../scripts/live-inbox';
+  import { watchScrollBoxes } from '../../scripts/scroll-box';
+  watchScrollBoxes(document.querySelectorAll<HTMLElement>('.frame-scroll'));
 </script>
 
 <style>
@@ -823,6 +827,32 @@ const OPEN = 12;
     .steps li::after {
       display: none;
     }
+  }
+
+  /* Very large text on a narrow phone (the inbox narrower than 15 rem, which is 240 px at normal text,
+     so never at normal sizes): the inbox keeps the phone layout it has at 17.5 rem and scrolls sideways
+     inside .frame-scroll, so every part stays within reach. The script gives the box a tab stop and a
+     name only while it scrolls; the picture inside stays hidden from screen readers. */
+  @container live (max-width: 15rem) {
+    .frame-scroll {
+      overflow-x: auto;
+    }
+    .frame {
+      min-inline-size: 17.5rem;
+    }
+    /* The scroll box does the holding now: the frame and the message area need no clip of their own
+       (everything fits inside them at this layout), and the app takes the frame's rounded corners. */
+    .frame :global(.tray-in),
+    .body {
+      overflow: visible;
+    }
+    .app {
+      border-radius: inherit;
+    }
+  }
+  .frame-scroll:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {

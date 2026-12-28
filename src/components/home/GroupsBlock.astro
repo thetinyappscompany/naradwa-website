@@ -1,0 +1,42 @@
+---
+// Home, section "groups": customer groups get their own headline space. The heading and the line
+// under it are chapter 18's line, split in two (controller's ruling); the checks name other things
+// groups do, and the picture shows one group shared by two of our numbers with "Reply as".
+import GroupList from '../mock/GroupList.astro';
+import Checks from '../ui/Checks.astro';
+import Section from '../ui/Section.astro';
+import SectionHead from '../ui/SectionHead.astro';
+import Split from '../ui/Split.astro';
+import PicBox from './PicBox.astro';
+---
+
+<Section id="groups" tone="paper">
+  <SectionHead
+    label="Customer groups"
+    lede="Even when several of your numbers are in the same group. Each group is a chat in the shared inbox."
+  >
+    All your customer groups, <em>organised</em>.
+  </SectionHead>
+  <Split weight="text">
+    <Checks
+      items={[
+        'Every message shows which person in the group sent it.',
+        'Add one dealer to many groups in one step.',
+        'Post the same notice to many groups in one run, each sent from a number that is in it.',
+      ]}
+    />
+    <p class="more"><a href="/whatsapp-group-management/">How NaradWa handles customer groups</a></p>
+    <div slot="visual" class="reveal">
+      <PicBox label="The groups picture, scrolls sideways"><GroupList /></PicBox>
+    </div>
+  </Split>
+</Section>
+
+<style>
+  /* A tap target of at least 44 px for the link. */
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+</style>
