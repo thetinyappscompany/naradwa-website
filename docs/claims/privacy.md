@@ -1,6 +1,6 @@
 # Claims: Privacy notice (`/privacy/`)
 
-A draft for legal review. Product claims are written to version 0.10.3. Claims about this website point to the website's own code. Rows marked `lawyer to confirm` are commitments of ours with no other source: the lawyer confirms or changes each before go-live.
+A draft for legal review. Product claims are written to version 0.10.3, except a row that names a later release: that row was checked against the product code at 0.16.0 on 2026-12-28. Claims about this website point to the website's own code. Rows marked `lawyer to confirm` are commitments of ours with no other source: the lawyer confirms or changes each before go-live.
 
 The page's own unset details (counting tool, web host, grievance officer) are listed once at the top of `src/pages/privacy.astro`; the `Draft for legal review` line shows while any of them, or a settings value the page prints, is unset. `npm run golive` lists only settings, so these three must be checked by hand.
 
