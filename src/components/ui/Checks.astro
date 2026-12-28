@@ -1,6 +1,6 @@
 ---
 // A short list of plain facts, a check before each. Forest checks on light surfaces,
-// saffron checks on forest.
+// saffron checks on forest. role="list": see Steps.astro.
 import Icon from './Icon.astro';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul class="checks" data-checks>
+<ul class="checks" role="list" data-checks>
   {
     items.map((line) => (
       <li>

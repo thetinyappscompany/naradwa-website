@@ -1,6 +1,6 @@
 ---
 // Where a page's facts come from: a heading, then each source with its site and the day we
-// last read it. Links open in the same tab and carry rel="noopener".
+// last read it. Links open in the same tab and carry rel="noopener". role="list": see Steps.astro.
 import { isoDate, longDate } from '../../lib/dates';
 
 interface Props {
@@ -16,7 +16,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 <div class="sources">
   <Heading class="sources-title">{title}</Heading>
-  <ul data-sources>
+  <ul role="list" data-sources>
     {
       items.map((s) => (
         <li>

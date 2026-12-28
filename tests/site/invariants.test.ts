@@ -84,6 +84,10 @@ describe.each(pages)('$path', (p) => {
     expect(missing.map((img) => img.getAttribute('src'))).toEqual([]);
   });
 
+  test('the footer adds no headings to the page outline', () => {
+    expect(p.root.querySelectorAll('footer.site-footer :is(h1, h2, h3, h4)').map((h) => squash(h.text))).toEqual([]);
+  });
+
   test('sets og:image', () => {
     expect(p.root.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBeTruthy();
   });

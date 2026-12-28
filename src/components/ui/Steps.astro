@@ -1,6 +1,7 @@
 ---
 // Numbered steps with large Zodiak numerals. A real ordered list: the drawn numeral is hidden
-// from screen readers, which announce the list's own order.
+// from screen readers, which announce the list's own order. role="list" keeps it a list in
+// Safari, which drops the meaning of a list drawn without markers.
 // Phone: numeral beside the words. 640 px: two across. 980 px: up to four across.
 interface Props {
   items: { title: string; text?: string }[];
@@ -10,7 +11,7 @@ const { items } = Astro.props;
 const across = Math.min(Math.max(items.length, 2), 4);
 ---
 
-<ol class:list={['steps', `across-${across}`]} data-steps>
+<ol class:list={['steps', `across-${across}`]} role="list" data-steps>
   {
     items.map((s, i) => (
       <li class="step">

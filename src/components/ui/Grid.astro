@@ -1,6 +1,6 @@
 ---
 // Lays cards out: one column on a phone, two from 640 px, `cols` from 980 px.
-// Items in a row share a height. as="ul" with <Card as="li"> makes a real list.
+// Items in a row share a height. as="ul" with <Card as="li"> makes a real list (role="list": see Steps.astro).
 interface Props {
   cols?: 2 | 3;
   as?: 'div' | 'ul';
@@ -9,7 +9,7 @@ interface Props {
 const { cols = 3, as: Tag = 'div' } = Astro.props;
 ---
 
-<Tag class:list={['grid', `cols-${cols}`]} data-grid>
+<Tag class:list={['grid', `cols-${cols}`]} role={Tag === 'ul' ? 'list' : undefined} data-grid>
   <slot />
 </Tag>
 

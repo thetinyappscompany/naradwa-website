@@ -36,7 +36,7 @@ const email = detail(site.email, 'email');
         {
           columns.map((col) => (
             <div class="col">
-              <h2>{col.title}</h2>
+              <p class="col-title">{col.title}</p>
               <ul>
                 {col.items.map((item) => (
                   <li>
@@ -50,7 +50,7 @@ const email = detail(site.email, 'email');
       </nav>
 
       <div class="col contact">
-        <h2>Contact</h2>
+        <p class="col-title">Contact</p>
         <address>
           <p class="company">{site.company}</p>
           <p data-placeholder={address.placeholder ? '' : undefined}>{address.text}</p>
@@ -133,7 +133,8 @@ const email = detail(site.email, 'email');
     grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
     gap: var(--space-7) var(--space-6);
   }
-  .col h2 {
+  /* Not headings: they would end every page's outline with five lines that are not about the page. */
+  .col-title {
     margin-block-end: var(--space-3);
     font-family: var(--font-sans);
     font-size: var(--text-xs);
