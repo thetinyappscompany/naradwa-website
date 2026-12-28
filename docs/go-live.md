@@ -37,7 +37,10 @@ The website is built. It is **not public yet**. This page lists what is left bef
 - [ ] **Lawyer:** note two new sentences on the Privacy page: one on hiding and erasing chats, one on half-written replies. *Why: they describe how customer data is kept.*
 - [ ] **Founder and lawyer:** name a grievance officer (the person who takes data complaints) for the Privacy page. *Why: it is still a blank in square brackets.*
 - [ ] **Lawyer:** say which law and courts apply, for the Terms page. *Why: it is still a blank.*
-- [ ] **Developer:** after the lawyer finishes, fill the blanks and update the "draft" dates. The "Draft for legal review" box goes away when the blanks on that page are filled, so fill them only after the lawyer agrees. *Why: the box is the only warning that the words are not checked.*
+- [ ] **Founder and lawyer:** confirm the one line the site now uses on bulk sending: "NaradWa is for conversations with people who wrote to you or asked to hear from you. It is not for cold bulk messaging." NaradWa can send one message to many chosen customers, or to up to 25 groups, and it does not check who is on the list. *Why: the words must match what you sell and what the lawyer accepts.*
+- [ ] **Lawyer:** note that the Privacy page names a news page, CorpBridge, as the source of the data law dates. *Why: it is not the government's own page, which we could not open.*
+- [ ] **Developer:** after the lawyer has read both pages, change `legalReviewed` to `true` in `src/site.config.ts`. Only this switch takes the "Draft for legal review" box away. Filling the blanks does not. *Why: the box is the only warning that the words are not checked.*
+- [ ] **Developer:** if the lawyer changes any words, change the date on that page too. The Privacy page now says 28 December 2026 and the Terms page 6 December 2026. *Why: the date must be the day the words last changed.*
 
 ### The product must match the website
 
@@ -72,19 +75,21 @@ supportHours
 founder.name
 founder.photo
 founder.note
+legal.countingTool
+legal.webHost
+legal.grievanceOfficer
+legal.governingLaw
+analytics: none
+legalReviewed: false
 ```
 
-It ends with a "not ready" result while anything is listed.
+It ends with a "not ready" result while anything is listed. The four `legal` lines are the blanks on the Privacy and Terms pages. `analytics: none` means no counting tool is connected. `legalReviewed: false` means the lawyer has not finished.
 
-It does **not** see blanks typed inside pages. These four are also open:
+It cannot see everything. It does not know if an outside fact has changed (section 4) or if you have approved the words.
 
-- counting tool (Privacy page)
-- web host (Privacy page)
-- grievance officer (Privacy page)
-- governing law and courts (Terms page)
-
-- [ ] **Developer:** fill all of the above, then run `npm run golive` again. It should say "Ready to go live". Then check the four page blanks by eye. *Why: a blank in square brackets must never go public.*
-- [ ] **Developer:** run `npm run verify` (all tests) and `npm run budget` (speed test) on the final version. Both passed on 28 December, before this list was added. *Why: every late change can break something.*
+- [ ] **Developer:** fill all of the above, then run `npm run golive` again. It should say "Ready to go live". *Why: a blank in square brackets must never go public.*
+- [ ] **Developer:** run `npm run verify` (all tests) and `npm run budget` (speed test) on the final version. *Why: every late change can break something.*
+- [ ] **Developer:** set the `published` date of each guide to the real day of publishing. The guides now carry the days they were written, 6 and 7 December. *Why: Google reads this date.*
 
 ## 4. Outside facts to check again on the day of publishing
 
@@ -97,7 +102,7 @@ These are facts about other companies and about law. They were read on 6 Decembe
 - [ ] **Developer:** Meta's charges on the official route (the WhatsApp Business Platform). Meta announced a new rupee price list from 1 January 2027. *Why: it may change what we can say.*
 - [ ] **Developer:** "WhatsApp charges no per-message fee on this route." This rests on how linking works, not on an outside quote. *Why: it is a money claim.*
 - [ ] **Developer:** the official route's group limit (groups it creates itself, up to 8 people) and that ordinary groups stay in the phone app. *Why: it is our main point on groups.*
-- [ ] **Developer:** the SIM-binding news (see section 2). *Why: reports disagreed.*
+- [ ] **Developer:** the SIM-binding news (see section 2). The note on the honest page still carries its own date, 6 December 2026, because nobody has checked the news again. Check it, then change the note and its date. *Why: reports disagreed, and the rule's date is close.*
 - [ ] **Developer:** India's data protection date (mid-May 2027). Read the official page yourself; we could not open it. *Why: the Privacy page states it.*
 - [ ] **Developer:** WhatsApp's brand rules, and that every source link still opens. *Why: a dead link looks careless.*
 
@@ -121,6 +126,7 @@ We recommend **Cloudflare Pages**. When the plan was written on 6 December, it w
 - [ ] **Developer:** check the plan and its terms again on the day, set up hosting, and point naradwa.com at it. *Why: terms change.*
 - [ ] **Developer:** publish the normal build (the `dist` folder), never the test build (`dist-lab`). *Why: the test build has our trial pages.*
 - [ ] **Developer:** name the web host on the Privacy page, and say what it records about visitors. *Why: visitors have a right to know.*
+- [ ] **Developer:** set up the host's own files for security headers and for how long browsers keep pictures and fonts. They depend on the host, so they are not made yet. *Why: safer and faster repeat visits.*
 - [ ] **Developer:** after it is live, send the list of pages to Google and Bing. *Why: so people can find the site.*
 - [ ] **Developer:** keep the website's code private. The font licence does not allow sharing the font files, for example in a public code library. Make it public only if the licence allows it. *Why: to stay within the licence.*
 - [ ] **Founder:** note that the code history carries lines naming AI models as co-authors. Decide before anyone outside sees the history. *Why: it would be visible to them.*
@@ -141,6 +147,7 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 - [ ] **Founder:** money is written "Rs", never with the rupee sign, because the body font does not have that sign.
 - [ ] **Founder:** if someone makes text very large on a small phone, a few drawings scroll sideways inside their own box. Nothing is hidden.
 - [ ] **Founder:** product pictures are frames from the 0.16.0 intro video (two older ones remain), not all taken by the screenshot script.
+- [ ] **Founder:** at double text size on a small phone, the two buttons fixed at the bottom grow tall and cover over a quarter of the screen. They still work and nothing is cut off. Keep, or ask us to stack or shrink them.
 
 ### What the site says
 
@@ -149,7 +156,13 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 - [ ] **Founder:** the answer on who sees what says "Sales sees sales. Support sees support. The owner sees everything.", not the longer wording from the product document.
 - [ ] **Founder and lawyer:** the honest page does **not** print WhatsApp's own line that linking to unofficial versions breaks its terms. It says plainly that NaradWa is an unofficial connection and that WhatsApp can restrict numbers. Please decide if this is enough.
 - [ ] **Founder:** no page says any habit makes a number safe. So the guide title is now "Why does WhatsApp restrict numbers, and what can you do about it?", and the habits are said to lower the risk.
-- [ ] **Founder:** check the honest page's third habit. It can be read as saying bulk sending to people who asked to hear from you is fine. WhatsApp's own line makes no such exception.
+- [ ] **Founder:** the honest page's third habit now says "Send nothing to a cold list of numbers." It no longer suggests that bulk sending is fine for people who asked. WhatsApp's own line makes no such exception.
+- [ ] **Founder:** some facts stand twice on a page on purpose. An approved answer is kept whole where its question is asked, even if a line on the same page says part of it.
+- [ ] **Founder:** Home and the customer groups page both say that one notice can go to many groups in one run. We kept both, because each page must make sense alone.
+- [ ] **Founder:** the About page now says "We had the office-phone problem ourselves" and "Our own team was the first to use NaradWa." Confirm both are true.
+- [ ] **Founder:** the About page says WhatsApp can restrict any number that sends automated messages. The full answer on other pages says "bulk or automated". Tell us if you want the full words there too.
+- [ ] **Founder:** the answer on a long break in service now promises only that messages come in after a **short** outage. After a long one, an admin may have to press "Try again".
+- [ ] **Founder:** if you confirm where customer data is kept, Home will show that line near an answer that also speaks of data. Ask us to check the two together before it is switched on.
 
 ### Headings that differ from the plan
 
