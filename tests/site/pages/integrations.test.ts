@@ -38,6 +38,15 @@ test('/integrations/ says each fact once', () => {
   expect(count(page().text, /agent's name|lead's owner/)).toBeLessThanOrEqual(1);
 });
 
+test('/integrations/ says what 0.14.0 does: work inside NaradWa, messages to the customer, same site only', () => {
+  const text = page().text.replace(/\s+/g, ' ');
+  expect(text).not.toContain('writes nothing more into CRM');
+  expect(text).not.toContain('or opening one, needs a login there');
+  expect(text).toContain('open and update tickets, leads and deals inside NaradWa');
+  expect(count(text, /rating from 1 to 5/)).toBe(1);
+  expect(text).toMatch(/same site as NaradWa/);
+});
+
 test('/integrations/ says quiet hours are a default and linking needs CRM access', () => {
   expect(page().text).toMatch(/by default/);
   expect(page().text).toMatch(/with CRM access links/);

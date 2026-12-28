@@ -59,7 +59,7 @@ const path = '/integrations/';
   <Section id="helpdesk" tone="paper">
     <SectionHead
       label="Frappe Helpdesk"
-      lede="Your front-line team raises tickets from WhatsApp. The specialists work them in Helpdesk."
+      lede="Your front-line team raises tickets from WhatsApp. The specialists work them in Helpdesk or in NaradWa, on the same ticket."
     >
       A chat, a message or an emoji becomes a <em>ticket</em>.
     </SectionHead>
@@ -77,7 +77,8 @@ const path = '/integrations/';
       <Checks
         items={[
           'Each message in a ticket carries its number, like #1042.',
-          'When Helpdesk closes the ticket, the chat gets a line that only your team sees.',
+          'When the ticket is closed, the chat gets a line that only your team sees.',
+          'In a one-to-one chat the customer can get WhatsApp messages too: the ticket number, a line when it is resolved, and a question asking for a rating from 1 to 5. An admin can change the words or switch each one off.',
           'Replies to the customer go from NaradWa, on WhatsApp. Helpdesk emails them nothing about these tickets unless an admin turns that on.',
         ]}
       />
@@ -94,7 +95,7 @@ const path = '/integrations/';
   <Section id="crm">
     <SectionHead
       label="Frappe CRM"
-      lede="An agent taps Create lead in the chat. Sales finds the lead in CRM under that agent's name."
+      lede="An agent taps Create lead in the chat. Sales finds it under that agent's name, in CRM or in NaradWa."
     >
       A new enquiry becomes a <em>lead</em>.
     </SectionHead>
@@ -110,7 +111,8 @@ const path = '/integrations/';
         <Card>
           <h3>What stays in NaradWa</h3>
           <p>
-            The messages and files stay in the chat. Once the lead is made, NaradWa writes nothing more into CRM.
+            The messages and files stay in the chat. After the lead is made, CRM changes only when someone on your team
+            changes it, in CRM or on NaradWa's CRM screen.
           </p>
         </Card>
       </Grid>
@@ -120,7 +122,7 @@ const path = '/integrations/';
         items={[
           'If CRM already has this number, the form says so. An agent with CRM access links the lead or deal that is there instead.',
           'Nothing is created by itself, so CRM does not fill up with every unknown number.',
-          'When the lead becomes a deal in CRM, the chat shows the deal and its status.',
+          'When the lead becomes a deal, the chat shows the deal and its status.',
         ]}
       />
     </div>
@@ -169,7 +171,8 @@ const path = '/integrations/';
           'Every switch is off until an admin turns it on.',
           'Turn one off and its buttons hide. The links are kept for when you turn it back on.',
           'Anyone who can see a chat can raise a ticket or a lead from it, with no login to Helpdesk or CRM.',
-          "Searching those apps' records, or opening one, needs a login there.",
+          'People whose role allows it open and update tickets, leads and deals inside NaradWa. Opening an ERPNext record still needs an ERPNext login.',
+          'The connections work when those apps run on the same site as NaradWa. If your ERPNext runs somewhere else, talk to us first.',
         ]}
       />
       <p class="more">For the inbox itself, read <a href="/product/">what NaradWa does for your team</a>.</p>

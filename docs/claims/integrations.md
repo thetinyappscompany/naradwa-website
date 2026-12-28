@@ -1,6 +1,6 @@
 # Claims: Integrations (`/integrations/`)
 
-Written to product version 0.10.3. Chapter names a file in `docs/product/` of the NaradWa app repository and its section. Nothing on the page is marked "since 0.10.1" or later in the product document.
+First written to product version 0.10.3 and checked again against 0.16.0 on 2026-12-28. Rows that changed name the product file at origin/develop (0d2782d9) and the release that proves them; the other rows still name the 0.10.3 chapter. Chapter names a file in `docs/product/` of the NaradWa app repository and its section. Nothing on the page is marked "since 0.10.1" or later in the product document.
 
 Claims made in words on the page:
 
@@ -16,13 +16,15 @@ Claims made in words on the page:
 | The ticket holds the message, its photo or document, and a link back to the chat. | 10-integrations, "Create a Helpdesk ticket…", What it is; How it works 3 |
 | A later message goes into the same ticket with Add to ticket (straight away with one open ticket; the agent picks with several). | 10-integrations, "Add a message to an open ticket" |
 | Each message in a ticket carries its number (#1042). | 10-integrations, "Ticket marks, and 'ticket closed' notes" |
-| When Helpdesk closes the ticket, the chat gets a team-only line. | 10-integrations, "Ticket marks…", How it works 3 and 4 |
+| When the ticket is closed, the chat gets a team-only line. | 10-integrations, "Ticket marks…", How it works 3 and 4 |
+| In a one-to-one chat the customer can get WhatsApp messages: the ticket number, a line when it is resolved, and a question for a rating from 1 to 5; an admin can change the words or switch each one off. | `naradwa/integrations/ticket_messages.py` (0.14.0): three messages, one-to-one chats only, never a hidden chat. On by default on a new site, off where Helpdesk was already on (`naradwa/patches/v14/ticket_messages.py`), so the page says "can". |
 | Replies to the customer go from NaradWa. | 10-integrations, "Create a Helpdesk ticket…", How it works 6 |
 | Helpdesk emails the customer nothing about these tickets unless an admin turns that on. | 10-integrations, "Customer emails from Helpdesk" |
 | Reacting with the ticket emoji, in NaradWa or on the linked phone, puts the message into a ticket; an admin turns it on; the customer sees the reaction. | 10-integrations, "Ticket by emoji" (Status: behind a setting, off by default; Lesser-known details) |
-| Create lead in the chat; the lead is under the agent's name. | 10-integrations, "Create a Frappe CRM lead from a chat", How it works 4 |
+| The specialists work a ticket in Helpdesk or in NaradWa, on the same ticket. | `naradwa/integrations/lite_helpdesk.py` (0.14.0) |
+| Create lead in the chat; the lead is under the agent's name, in CRM or in NaradWa. | 10-integrations, "Create a Frappe CRM lead from a chat", How it works 4; `naradwa/integrations/lite_crm.py` (0.14.0) |
 | What goes into CRM: name and mobile number, company and note if added. | 10-integrations, "Create a Frappe CRM lead…", How it works 2 and 4 |
-| Messages and files are not copied; NaradWa writes nothing more into CRM after the lead is made. | 10-integrations, "Create a Frappe CRM lead…", How it works 4 and 6 |
+| Messages and files are not copied; after the lead is made, CRM changes only when someone on the team changes it, in CRM or on NaradWa's CRM screen. | 10-integrations, "Create a Frappe CRM lead…", How it works 4; `naradwa/integrations/lite_crm.py` (0.14.0): `update_lead`, `update_deal`, `set_next`, `add_note`, `make_deal`, each run by a person |
 | If CRM already has the number, the form says so; an agent with CRM access links the existing lead or deal. | 10-integrations, "Create a Frappe CRM lead…", How it works 3 (an agent without CRM access is only told "Already in CRM") |
 | Nothing is created by itself in CRM. | 10-integrations, "Create a Frappe CRM lead…", Why we built it |
 | When the lead becomes a deal, the chat shows the deal and its status. | 10-integrations, "Create a Frappe CRM lead…", How it works 6; "Linked records on a chat", How it works 8 |
@@ -39,7 +41,8 @@ Claims made in words on the page:
 | Each app has its own switch, so you connect only the apps you use; every switch is off until an admin turns it on. | 10-integrations, "Connections (the on/off switches)", What it is; Why we built it; How it works 1 |
 | Turning one off hides its buttons; links are kept. | 10-integrations, "Connections…", How it works 3 |
 | Anyone who can see a chat can raise a ticket or a lead, with no login to Helpdesk or CRM. | 10-integrations, "The rule: create yes, browse no" |
-| Searching or opening those apps' records needs a login there. | 10-integrations, "The rule: create yes, browse no" |
+| People whose role allows it open and update tickets, leads and deals inside NaradWa; opening an ERPNext record still needs an ERPNext login. | `naradwa/integrations/__init__.py` `require_lite` and the heading of `lite_helpdesk.py` (0.14.0); `naradwa/rights.py` rights `use_helpdesk` and `use_crm`. ERPNext: 10-integrations, "The rule: create yes, browse no" |
+| The connections work when those apps run on the same site as NaradWa; if your ERPNext runs somewhere else, talk to us first. | `naradwa/integrations/__init__.py` `is_installed` ("isn't installed on this site"). No link to an app elsewhere is promised. |
 
 The `RecordFlow` mock-up's own claims are its builder's (it shows a message becoming a ticket beside the customer record; 10-integrations, "Create a Helpdesk ticket…"; 07-contacts-and-people, "Contact page").
 
