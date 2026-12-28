@@ -46,7 +46,7 @@ describe('/product/', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const cap = page.root.querySelector('[data-section="intro"] figcaption');
     expect(cap?.text ?? '').toContain(
-      "Here the teammate can see Meera's deals and unpaid amount. For someone without that access in the CRM or ERPNext, the amounts read Hidden.",
+      "Here the signed-in teammate can see Meera's deals and unpaid amount. For someone without that access in the CRM or ERPNext, the amounts read Hidden.",
     );
   });
 

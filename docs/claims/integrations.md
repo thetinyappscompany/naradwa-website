@@ -42,8 +42,8 @@ Claims made in words on the page:
 | Each app has its own switch, so you connect only the apps you use; every switch is off until an admin turns it on. | 10-integrations, "Connections (the on/off switches)", What it is; Why we built it; How it works 1 |
 | Turning one off hides its buttons; links are kept. | 10-integrations, "Connections…", How it works 3 |
 | Anyone who can see a chat can raise a ticket or a lead, with no login to Helpdesk or CRM. | 10-integrations, "The rule: create yes, browse no" |
-| Each person's role decides whether they may open tickets, leads and deals; opening an ERPNext record still needs an ERPNext login. | `naradwa/integrations/__init__.py` `require_lite` and the heading of `lite_helpdesk.py` (0.14.0); `naradwa/rights.py` rights `use_helpdesk` and `use_crm`. ERPNext: 10-integrations, "The rule: create yes, browse no" |
-| Helpdesk, CRM and ERPNext connect when they run together with NaradWa, on the same set-up; talk to us first if any of them runs somewhere else. | `naradwa/integrations/__init__.py` `is_installed` ("isn't installed on this site"). No link to an app elsewhere is promised. |
+| Each person's role decides who may look inside tickets, leads and deals; opening an ERPNext record still needs an ERPNext login. | `naradwa/integrations/__init__.py` `require_lite` and the heading of `lite_helpdesk.py` (0.14.0); `naradwa/rights.py` rights `use_helpdesk` and `use_crm`. ERPNext: 10-integrations, "The rule: create yes, browse no" |
+| Helpdesk, CRM and ERPNext connect when those apps run on the same set-up as NaradWa; talk to us first if any of them runs somewhere else. | `naradwa/integrations/__init__.py` `is_installed` ("isn't installed on this site"). No link to an app elsewhere is promised. |
 
 The `RecordFlow` mock-up's own claims are its builder's (it shows a message becoming a ticket beside the customer record; 10-integrations, "Create a Helpdesk ticket…"; 07-contacts-and-people, "Contact page").
 

@@ -47,7 +47,7 @@ export const ANSWERS: Answer[] = [
   {
     id: 'needs-erp',
     q: 'Do we need ERPNext, a CRM or a helpdesk?',
-    a: 'No. NaradWa works alone. Helpdesk, CRM and ERPNext connect when they run together with NaradWa, on the same set-up, so talk to us first if any of them runs somewhere else.',
+    a: 'No. NaradWa works alone. Helpdesk, CRM and ERPNext connect when those apps run on the same set-up as NaradWa, so talk to us first if any of them runs somewhere else.',
     chapter: CH18,
   },
   {

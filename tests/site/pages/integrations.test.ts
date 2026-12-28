@@ -47,9 +47,9 @@ test('/integrations/ says what 0.14.0 does: roles, messages to the customer, sam
   expect(count(text, /in CRM or in NaradWa/)).toBe(1);
   expect(text).toContain('CRM changes only when someone on your team changes it.');
   expect(text).not.toMatch(/NaradWa's CRM screen|inside NaradWa/);
-  expect(text).toContain("Each person's role decides whether they may open tickets, leads and deals. Opening an ERPNext record still needs an ERPNext login.");
+  expect(text).toContain("Each person's role decides who may look inside tickets, leads and deals. Opening an ERPNext record still needs an ERPNext login.");
   expect(count(text, /rating from 1 to 5/)).toBe(1);
-  expect(text).toContain('Helpdesk, CRM and ERPNext connect when they run together with NaradWa, on the same set-up, so talk to us first if any of them runs somewhere else.');
+  expect(text).toContain('Helpdesk, CRM and ERPNext connect when those apps run on the same set-up as NaradWa, so talk to us first if any of them runs somewhere else.');
   expect(text).not.toMatch(/same site as/);
 });
 
