@@ -3,7 +3,7 @@ import { findPlaceholders, isPlaceholderNumber } from './placeholders.ts';
 
 interface Settings {
   salesWhatsApp: string;
-  analytics: { provider: string };
+  analytics: { provider: string; clarityId?: string };
   legalReviewed: boolean;
 }
 

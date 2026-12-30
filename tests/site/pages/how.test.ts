@@ -50,5 +50,5 @@ test('the claims rows follow the corrected story pictures', () => {
   const claims = readFileSync('docs/claims/how-it-works.md', 'utf8');
   expect(claims).not.toContain('2 open orders');
   expect(claims).not.toContain('you can see nobody is waiting');
-  expect(claims).toMatch(/No one is waiting for a reply\./);
+  expect(claims).not.toContain('beside the customer\'s tickets');
 });

@@ -15,11 +15,12 @@ The website is built. It is **not public yet**. This page lists what is left bef
 - [ ] **Founder:** tap "Chat on WhatsApp" and "Book a demo" once on your phone, and see that both reach the right number. The India code 91 was added by us. *Why: a wrong digit loses every enquiry.*
 - [ ] **Founder:** decide who answers that number, and in which hours. *Why: a visitor who gets no reply does not come back.*
 - [ ] **Founder:** say whether the sales number is linked to NaradWa. The site says nothing about this until you confirm. *Why: if it is linked, the chat itself can be the demo.*
-- [ ] **Founder:** give a company email address. *Why: it is missing on the Contact, Privacy and Terms pages.*
-- [ ] **Founder:** give a company phone number. *Why: some buyers prefer to call.*
-- [ ] **Founder:** give the company's full legal name, address and GSTIN. The site now says "The Tiny Apps Company"; check that this is right. *Why: buyers and the lawyer look for these.*
-- [ ] **Founder:** give your support hours. *Why: the settings are still empty.*
-- [ ] **Founder:** say which of these are true: GST invoice, support hours, where customer data is kept, made in India. Each line stays hidden until you confirm it. *Why: the site must not claim what is not true.*
+- [x] **Founder:** give a company email address: connect@naradwa.com. It is in the site.
+- [ ] **Founder:** make sure the mailbox connect@naradwa.com exists and someone reads it. *Why: a message to a mailbox that does not exist is lost.*
+- [x] **Founder:** give a company phone number. It is the sales number.
+- [ ] **Founder:** give the company's full legal name and office address. The site now says "The Tiny Apps Company"; check that this is right. There is no GST number, so the site shows none. *Why: buyers and the lawyer look for these.*
+- [x] **Founder:** give your support hours: Monday to Friday, 11 am to 6 pm.
+- [ ] **Founder:** say which of these are true: where customer data is kept, made in India. Each line stays hidden until you confirm it. *Why: the site must not claim what is not true.*
 
 ### Your story
 
@@ -30,17 +31,17 @@ The website is built. It is **not public yet**. This page lists what is left bef
 
 - [x] **Founder:** buy the domain naradwa.com. It is bought. It does not point at the website yet.
 - [x] **Founder:** allow us to download the two fonts (letter styles). Done on 6 December.
-- [ ] **Founder:** open a hosting account (the company that keeps the website online). See section 6. *Why: the site cannot go public without it.*
+- [ ] **Founder:** open a Vercel account on a paid plan. See section 6. *Why: the site cannot go public without it.*
 - [ ] **Founder:** give access to Google Search Console and Bing Webmaster Tools (free tools from Google and Microsoft to get the site found). *Why: the developer sends them the list of pages.*
 - [ ] **Founder:** if the company already pays for a keyword tool (shows what people search for), share it. If not, skip this. *Why: it only helps to improve page titles.*
 - [ ] **Lawyer:** read the Privacy page, the Terms page and the "How NaradWa connects" page. We call the last one the honest page: it says NaradWa is not the official WhatsApp route and that WhatsApp can restrict a number. *Why: these carry the legal risk.*
 - [ ] **Lawyer:** note two new sentences on the Privacy page: one on hiding and erasing chats, one on half-written replies. *Why: they describe how customer data is kept.*
-- [ ] **Founder and lawyer:** name a grievance officer (the person who takes data complaints) for the Privacy page. *Why: it is still a blank in square brackets.*
-- [ ] **Lawyer:** say which law and courts apply, for the Terms page. *Why: it is still a blank.*
+- [ ] **Lawyer:** the Privacy page names no person for data complaints; it gives the company email. Say if the law needs a name. *Why: the founder has nobody specific for this.*
+- [ ] **Lawyer:** confirm the line on law and courts: the laws of India, courts in Surat. *Why: the city is the founder's choice; a lawyer should agree.*
 - [ ] **Founder and lawyer:** confirm the one line the site now uses on bulk sending: "NaradWa is for conversations with people who wrote to you or asked to hear from you. It is not for cold bulk messaging." NaradWa can send one message to many chosen customers, or to up to 25 groups, and it does not check who is on the list. *Why: the words must match what you sell and what the lawyer accepts.*
 - [ ] **Lawyer:** note that the Privacy page names a news page, CorpBridge, as the source of the data law dates. *Why: it is not the government's own page, which we could not open.*
 - [ ] **Developer:** after the lawyer has read both pages, change `legalReviewed` to `true` in `src/site.config.ts`. Only this switch takes the "Draft for legal review" box away. Filling the blanks does not. *Why: the box is the only warning that the words are not checked.*
-- [ ] **Developer:** if the lawyer changes any words, change the date on that page too. The Privacy page now says 28 December 2026 and the Terms page 6 December 2026. *Why: the date must be the day the words last changed.*
+- [ ] **Developer:** if the lawyer changes any words, change the date on that page too. Both pages now say 30 December 2026. *Why: the date must be the day the words last changed.*
 
 ### The product must match the website
 
@@ -64,26 +65,18 @@ The website is built. It is **not public yet**. This page lists what is left bef
 
 ## 3. What the automatic go-live check says today
 
-The developer ran `npm run golive` on 28 December. It lists settings that are still blank. It said:
+The developer ran `npm run golive` on 30 December. It lists settings that are still blank. It said:
 
 ```
-email
-phone
 address
-gstin
-supportHours
 founder.name
 founder.photo
 founder.note
-legal.countingTool
-legal.webHost
-legal.grievanceOfficer
-legal.governingLaw
-analytics: none
+analytics.clarityId
 legalReviewed: false
 ```
 
-It ends with a "not ready" result while anything is listed. The four `legal` lines are the blanks on the Privacy and Terms pages. `analytics: none` means no counting tool is connected. `legalReviewed: false` means the lawyer has not finished.
+It ends with a "not ready" result while anything is listed. `analytics.clarityId` is the Microsoft Clarity project ID. `legalReviewed: false` means the lawyer has not finished.
 
 It cannot see everything. It does not know if an outside fact has changed (section 4) or if you have approved the words.
 
@@ -106,26 +99,25 @@ These are facts about other companies and about law. They were read on 6 Decembe
 - [ ] **Developer:** India's data protection date (mid-May 2027). Read the official page yourself; we could not open it. *Why: the Privacy page states it.*
 - [ ] **Developer:** WhatsApp's brand rules, and that every source link still opens. *Why: a dead link looks careless.*
 
-## 5. Counting visitors (your approval needed)
+## 5. Counting visitors: Microsoft Clarity
 
-We suggest a **cookieless counting tool with custom events**. That means it counts button taps without saving anything on the visitor's phone, so no cookie pop-up is needed.
+You chose Microsoft Clarity on 30 December. It is built in but **switched off until we have your project ID**. It runs only on naradwa.com, never on a preview.
 
-It will count: WhatsApp button taps, demo requests, use of the before-and-after switch, and how many read most of a guide. It never gets anything a visitor types.
+It shows recordings of visits, where people tap and how far they scroll. We run it **without cookies**, so no cookie pop-up is needed. The price of that: it cannot tell if two visits are by the same person, and each page counts as its own visit. What people type in the demo form is hidden from it.
 
-No tool is chosen or connected yet, so **nothing is counted today**.
-
-- [ ] **Developer:** propose one tool. Price to be checked on the day. *Why: you should see the cost before agreeing.*
-- [ ] **Founder:** approve the tool and its cost.
-- [ ] **Developer:** connect it, name it on the Privacy page and check that the counts arrive. *Why: without counting we cannot tell which pages bring enquiries.*
+- [ ] **Founder:** open a free project for naradwa.com at clarity.microsoft.com and send us the project ID (a short code, not a password). *Why: nothing is counted without it.*
+- [ ] **Founder:** in that project, open Settings, then Setup, and turn cookies **off**. *Why: the site already refuses cookies; this makes sure of it, and the Privacy page promises it.*
+- [ ] **Lawyer:** agree that recording visits without asking first is fine for visitors in India, and say what to do for visitors from Europe. *Why: Microsoft asks for consent for visitors from there, and shows less without it.*
+- [ ] **Developer:** put the ID in `src/site.config.ts`, then on the live site check that visits arrive and that no cookie is set.
 
 ## 6. Where the website will be hosted
 
-We recommend **Cloudflare Pages**. When the plan was written on 6 December, it was free and allowed business sites. The second choice is Vercel, whose free plan is for personal use only, so we would have to pay.
+You chose **Vercel** on 30 December. When we checked on 6 December, its free plan was for personal use only, so a business site needs a paid plan.
 
-- [ ] **Founder:** agree to the hosting choice.
+- [x] **Founder:** agree to the hosting choice.
 - [ ] **Developer:** check the plan and its terms again on the day, set up hosting, and point naradwa.com at it. *Why: terms change.*
 - [ ] **Developer:** publish the normal build (the `dist` folder), never the test build (`dist-lab`). *Why: the test build has our trial pages.*
-- [ ] **Developer:** name the web host on the Privacy page, and say what it records about visitors. *Why: visitors have a right to know.*
+- [x] **Developer:** name the web host (Vercel) on the Privacy page, and say what it receives about visitors.
 - [ ] **Developer:** set up the host's own files for security headers and for how long browsers keep pictures and fonts. They depend on the host, so they are not made yet. *Why: safer and faster repeat visits.*
 - [ ] **Developer:** after it is live, send the list of pages to Google and Bing. *Why: so people can find the site.*
 - [ ] **Developer:** keep the website's code private. The letter styles in use today are free to share, but the older history still holds the earlier ones, whose licence does not allow sharing. *Why: to stay within that licence.*

@@ -1,6 +1,6 @@
 # Claims: shared answers (`src/data/answers.ts`)
 
-These answers are printed word for word on several pages (home, `/how-naradwa-connects/`, the industry pages), so their claims are listed once, here. A page that prints them points to this file instead of repeating the rows.
+These answers are printed word for word on several pages (`/how-naradwa-connects/` and `/how-it-works/`), so their claims are listed once, here. A page that prints them points to this file instead of repeating the rows.
 
 Source of every answer: chapter 18, "Honest answers to hard questions". The Chapter column names the file and section that proves the claim. A row that rests on an outside fact names the section of `docs/facts-sheet.md` instead.
 

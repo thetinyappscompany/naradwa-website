@@ -84,6 +84,7 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer />}
     <MobileBar page={page} />
     <script>
+      import '../../scripts/clarity.ts';
       import '../../scripts/track-clicks.ts';
     </script>
   </body>

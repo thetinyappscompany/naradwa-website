@@ -2,12 +2,17 @@
 
 A draft for legal review. Product claims are written to version 0.10.3, except a row that names a later release: that row was checked against the product code at 0.16.0 on 2026-12-28. Claims about this website point to the website's own code. Rows marked `lawyer to confirm` are commitments of ours with no other source: the lawyer confirms or changes each before go-live.
 
-The page's own unset details (counting tool, web host, grievance officer) live in `legal` in `src/site.config.ts`, so `npm run golive` lists them. The `Draft for legal review` box shows until `legalReviewed` there is true, whether or not the blanks are filled.
+The page's own unset details (counting tool, web host) live in `legal` in `src/site.config.ts`, so `npm run golive` lists them. The `Draft for legal review` box shows until `legalReviewed` there is true, whether or not the blanks are filled.
 
 | Claim | Chapter |
 |---|---|
-| The website sets no cookies; the counting tool must set none. | Website: `src/lib/track.ts`, `src/site.config.ts` (`analytics.provider: 'none'`); design spec section 11 ("The tool sets no cookies") |
-| Counts hold only the action, the page and the place; never a link address or anything typed. | Website: `src/lib/track.ts` (events `cta_whatsapp`, `cta_demo`, `demo_sent`, `switch_used`, `guide_read_75`) |
+| The website sets no cookies; Clarity is told to use none, and does not join visits together. | Website: `src/scripts/clarity.ts` (`consentv2`, both denied). Microsoft, "Cookie Consent API - ConsentV2" (learn.microsoft.com, seen 2026-12-30): with consent denied, no first-party or third-party cookies, and a unique ID per page view. |
+| What Clarity records: pages, taps, scrolling, mouse movement, device and browser; it can be played back. | Microsoft, "Clarity data" and "FAQ" (learn.microsoft.com, seen 2026-12-30) |
+| What you type in the demo form is hidden from Clarity. | Microsoft, "Masking" (seen 2026-12-30): input fields are masked in every mode. Website: `data-clarity-mask` on the form in `DemoForm.astro`. |
+| Our own counts pass on the action's name only. | Website: `src/lib/track.ts`, `src/scripts/clarity.ts`; `tests/unit/clarity.test.ts` |
+| Recordings are kept 30 days, some up to 9 months. | Microsoft, "FAQ" (seen 2026-12-30): favourites and a random sample are kept up to 9 months |
+| The web host, Vercel, receives the IP address and a rough location worked out from it. | Vercel, "Privacy Notice" (vercel.com, seen 2026-12-30), "Website Information" |
+| Write to the company email with a complaint about your data. | Founder, 2026-12-30: no specific person. lawyer to confirm |
 | The demo form asks for name, company, team size and a good time, stores nothing, and opens WhatsApp with the details typed in. | Website: `src/lib/demo.ts`, `src/lib/wa.ts`; design spec section 11 |
 | Chat on WhatsApp opens WhatsApp with a short message naming the page. | Website: `src/lib/wa.ts` |
 | Chats, contacts and team notes are kept in your company's own NaradWa, not on anyone's handset. | 02-how-it-works, "Where data is stored"; answers.md (`data`) |

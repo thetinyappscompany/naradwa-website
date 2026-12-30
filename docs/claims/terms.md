@@ -6,6 +6,7 @@ The page's own unset detail (governing law and courts) lives in `legal` in `src/
 
 | Claim | Chapter |
 |---|---|
+| The laws of India apply, and the courts in Surat decide any dispute. | Founder, 2026-12-30 (the city). lawyer to confirm |
 | NaradWa is built with the Frappe Framework. | 02-how-it-works, "The parts" ("NaradWa is one Frappe app") |
 | Pictures of the product use made-up names and numbers. | 18-marketing-and-sales-messages, "What we must never say" (screenshots: made-up demo data only) |
 | Facts on the website are checked and dated, with sources linked. | Website: `Sources` and `Reviewed` on pages that state outside facts; `docs/facts-sheet.md` |

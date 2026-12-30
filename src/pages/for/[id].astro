@@ -104,7 +104,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
             Your customer groups
           </SectionHead>
           <div>
-            <p class="statement">{t.groups}</p>
+            <p class="lede">{t.groups}</p>
             <p class="groups-link">
               <a href="/whatsapp-group-management/">See how NaradWa runs customer groups</a>
             </p>
@@ -192,7 +192,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
     max-inline-size: 32em;
   }
 
-  /* The heading on the left, the statement beside it on wide screens. */
+  /* The heading on the left, the text beside it on wide screens. */
   .groups > :global(*) {
     min-inline-size: 0;
   }
@@ -203,14 +203,6 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
       gap: var(--space-8);
       align-items: start;
     }
-  }
-  .statement {
-    font-family: var(--font-head);
-    font-size: var(--text-h3);
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--ink);
-    overflow-wrap: anywhere;
   }
   .groups-link,
   .answers-link {

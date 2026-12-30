@@ -16,15 +16,14 @@ import { site } from '../site.config';
 
 const PAGE = 'Privacy';
 const PATH = '/privacy/';
-const WRITTEN = new Date('2026-12-28'); // the day these words last changed
+const WRITTEN = new Date('2026-12-30'); // the day these words last changed
 const LAW_SEEN = new Date('2026-12-06');
 const note = (v: string, what: string) => ({ text: shown(v, what), placeholder: isPlaceholder(v) });
 const address = note(site.address, 'address');
 const email = note(site.email, 'email');
 const countingTool = note(site.legal.countingTool, 'counting tool');
 const webHost = note(site.legal.webHost, 'web host');
-const grievance = note(site.legal.grievanceOfficer, 'grievance officer');
-const blanks = [address, email, countingTool, webHost, grievance].some((n) => n.placeholder);
+const blanks = [address, email, countingTool, webHost].some((n) => n.placeholder);
 const draft = !site.legalReviewed;
 ---
 
@@ -61,13 +60,19 @@ const draft = !site.legalReviewed;
       <h2>What this website collects</h2>
       <p>This website sets no cookies. It has no login and no account to sign up for.</p>
       <p>
-        We count a few actions to learn which pages help people: taps on the Chat on WhatsApp and Book a demo buttons,
-        sending the demo form, use of the before and after switch, and reading most of a guide. Each count holds only
-        the action, the page and the place on the page. It never holds a link address or anything you type.
+        We use <span data-placeholder={countingTool.placeholder ? '' : undefined}>{countingTool.text}</span> to learn which
+        pages help people. It records how a visit goes: the pages opened, taps, scrolling and mouse movement, and technical
+        details such as the kind of device and browser. We can play this back as a recording of the page.
       </p>
       <p>
-        The tool that does this counting is chosen when the site goes live, and it must set no cookies:
-        <span data-placeholder={countingTool.placeholder ? '' : undefined}>{countingTool.text}</span>.
+        We run it without cookies, so it does not join your visits together. What you type in the demo form is hidden from
+        it. It also counts a few actions by name: taps on the Chat on WhatsApp and Book a demo buttons, sending the demo
+        form, and reading most of a guide.
+      </p>
+      <p>
+        Microsoft receives this data and handles it under the
+        <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft Privacy Statement</a>. It keeps
+        recordings for 30 days, and some for up to 9 months.
       </p>
 
       <h2>The demo form and WhatsApp</h2>
@@ -82,8 +87,9 @@ const draft = !site.legalReviewed;
       <h2>Who serves this website</h2>
       <p>
         The website is served by
-        <span data-placeholder={webHost.placeholder ? '' : undefined}>{webHost.text}</span>. What that service keeps
-        about visits will be described here once it is chosen.
+        <span data-placeholder={webHost.placeholder ? '' : undefined}>{webHost.text}</span>. Like any web host,
+        it receives technical details of each visit, such as the internet address (IP address) it came from and a rough
+        location worked out from it.
       </p>
 
       <h2>Data inside NaradWa, in short</h2>
@@ -111,7 +117,7 @@ const draft = !site.legalReviewed;
       <p>
         Email:
         {email.placeholder ? <span data-placeholder>{email.text}</span> : <a href={`mailto:${site.email}`}>{email.text}</a>}.
-        Grievance officer: <span data-placeholder={grievance.placeholder ? '' : undefined}>{grievance.text}</span>.
+        Write to the same address with a complaint about your data.
       </p>
 
       <h2>Changes to this notice</h2>

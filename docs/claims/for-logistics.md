@@ -1,6 +1,6 @@
 # Claims: Logistics (`/for/logistics/`)
 
-Written to product version 0.10.3. The Chapter column names the product-document file and section that proves the claim. The pain lines are the trade's own words from the customer research (`docs/marketing/research/2026-12-06-ideal-customer-and-search.md` in the app repository, section 1.2) and are not product claims. The three answers (`official`, `restricted`, `data`) are printed through `QA` word for word; their claims live in `answers.md`. Rows marked "chat" are what the example chat shows.
+Written to product version 0.10.3. The Chapter column names the product-document file and section that proves the claim. The pain lines are the trade's own words from the customer research (`docs/marketing/research/2026-12-06-ideal-customer-and-search.md` in the app repository, section 1.2) and are not product claims. The line on how NaradWa connects is claimed in `how-naradwa-connects.md`. Rows marked "chat" are what the example chat shows.
 
 | Claim | Chapter |
 |---|---|

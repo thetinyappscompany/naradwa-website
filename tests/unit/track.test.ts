@@ -36,5 +36,5 @@ test('the counting hook receives the same name and props once it is wired', () =
 });
 
 test('with no counting tool wired, track still runs quietly', () => {
-  expect(() => track('switch_used', { page: 'Home' })).not.toThrow();
+  expect(() => track('demo_sent', { page: 'Home' })).not.toThrow();
 });
