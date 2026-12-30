@@ -67,7 +67,8 @@ export function pastTheEdge(page: Page, scope = 'main') {
 /**
  * Boxes under `scope` that clip part of what they hold. Text cut with "..." may be cut sideways, never
  * below. As in pastTheEdge, a part not drawn at this moment (opacity 0) is not counted: a box is let off
- * only when everything that reaches past it, its text included, is such a part.
+ * only when everything that reaches past it, its text included, is such a part. A box marked data-crop
+ * may cut its pictures on purpose (the big product picture on Home), but only if it holds no words.
  */
 export function cutBoxes(page: Page, scope = 'main') {
   return page.evaluate((scope) => {
@@ -99,6 +100,7 @@ export function cutBoxes(page: Page, scope = 'main') {
       const s = getComputedStyle(el);
       // Skipped: boxes not drawn, and screen-reader-only text (1 px boxes).
       if (s.display === 'none' || el.clientWidth <= 1) continue;
+      if (el.hasAttribute('data-crop') && !el.innerText.trim() && el.querySelector('img')) continue;
       const clipX = (s.overflowX === 'hidden' || s.overflowX === 'clip') && s.textOverflow !== 'ellipsis';
       const clipY = s.overflowY === 'hidden' || s.overflowY === 'clip';
       if (clipX && el.scrollWidth > el.clientWidth + 1 && !onlyHiddenParts(el, 'right')) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} cuts sideways`);

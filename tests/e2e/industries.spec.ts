@@ -36,7 +36,7 @@ for (const width of [980, 1024]) {
       const brand = header.querySelector('.brand')!;
       const nav = header.querySelector('nav[aria-label="Main"]')!;
       const actions = header.querySelector('.actions')!;
-      const items = [...nav.querySelectorAll(':scope > ul > li > a, summary')];
+      const items = [...nav.querySelectorAll(':scope > ul > li > a')];
       const buttons = [...actions.querySelectorAll('a')];
       // The number of lines a label's own text takes: distinct tops of its text's line boxes.
       const lines = (el: Element) => {
@@ -63,13 +63,13 @@ for (const width of [980, 1024]) {
         scroll: document.documentElement.scrollWidth - innerWidth,
       };
     });
-    expect(r.labels.map((l) => l.text)).toContain("Who it's for");
+    expect(r.labels.map((l) => l.text)).toEqual(['Problems we solve', 'How it works', 'Pricing']);
     for (const l of r.labels) expect(l.lines, `"${l.text}" wraps`).toBe(1);
     expect(new Set(r.tops).size, 'menu items on one row').toBe(1);
     expect(r.brandRight).toBeLessThanOrEqual(r.navLeft);
     expect(r.navRight).toBeLessThanOrEqual(r.actionsLeft);
     expect(r.actionsRight).toBeLessThanOrEqual(width);
-    expect(r.buttons).toHaveLength(2);
+    expect(r.buttons).toHaveLength(1);
     for (const b of r.buttons) expect(b.lines, `"${b.text}" wraps`).toBe(1);
     expect(r.scroll).toBeLessThanOrEqual(0);
   });

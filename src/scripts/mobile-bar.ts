@@ -20,7 +20,9 @@ if (bar && 'IntersectionObserver' in window) {
   document.addEventListener('nw:menu', update);
 
   if (pair) {
-    new IntersectionObserver(([entry]) => {
+    new IntersectionObserver((entries) => {
+      // After a quick jump several changes arrive together; the last one is where the page is now.
+      const entry = entries[entries.length - 1];
       // Gone only once it has passed above the top, not while it is still below the fold.
       pairGone = !entry.isIntersecting && entry.boundingClientRect.bottom < (entry.rootBounds?.top ?? 0);
       update();

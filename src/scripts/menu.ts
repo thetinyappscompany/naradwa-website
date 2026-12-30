@@ -1,6 +1,6 @@
-// The header's behaviour: its edge once the page scrolls, and the phone menu sheet. While the sheet is open, Tab stays inside the menu (the button and the
-// sheet), the page behind is inert and does not scroll, and Escape closes it, returning focus
-// to the button.
+// The header's behaviour: its edge once the page scrolls, and the phone menu
+// sheet. While the sheet is open, Tab stays inside the menu (the button and the sheet), the page
+// behind is inert and does not scroll, and Escape closes it, returning focus to the button.
 const root = document.documentElement;
 const header = document.querySelector<HTMLElement>('[data-header]');
 const mark = document.querySelector<HTMLElement>('[data-header-sentinel]');
@@ -9,7 +9,7 @@ const sheet = document.querySelector<HTMLElement>('[data-menu-sheet]');
 
 // ---------- The header's edge ----------
 if (header && mark && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => header.toggleAttribute('data-scrolled', !entry.isIntersecting)).observe(mark);
+  new IntersectionObserver((entries) => header.toggleAttribute('data-scrolled', !entries[entries.length - 1].isIntersecting)).observe(mark);
 }
 
 // ---------- The phone menu ----------
