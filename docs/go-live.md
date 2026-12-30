@@ -128,7 +128,7 @@ We recommend **Cloudflare Pages**. When the plan was written on 6 December, it w
 - [ ] **Developer:** name the web host on the Privacy page, and say what it records about visitors. *Why: visitors have a right to know.*
 - [ ] **Developer:** set up the host's own files for security headers and for how long browsers keep pictures and fonts. They depend on the host, so they are not made yet. *Why: safer and faster repeat visits.*
 - [ ] **Developer:** after it is live, send the list of pages to Google and Bing. *Why: so people can find the site.*
-- [ ] **Developer:** keep the website's code private. The font licence does not allow sharing the font files, for example in a public code library. Make it public only if the licence allows it. *Why: to stay within the licence.*
+- [ ] **Developer:** keep the website's code private. The letter styles in use today are free to share, but the older history still holds the earlier ones, whose licence does not allow sharing. *Why: to stay within that licence.*
 - [ ] **Founder:** note that the code history carries lines naming AI models as co-authors. Decide before anyone outside sees the history. *Why: it would be visible to them.*
 
 ## 7. One speed test on a real phone
@@ -143,8 +143,8 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 
 - [ ] **Founder:** your own logo and a darker green replaced the designed logo and colour.
 - [ ] **Founder:** the softer grey-green text is a little darker than designed, so it is easier to read.
-- [ ] **Founder:** the font files are used whole, not trimmed down, because the licence does not allow trimming.
-- [ ] **Founder:** money is written "Rs", never with the rupee sign, because the body font does not have that sign.
+- [ ] **Founder:** the whole look changed on 30 December, to the home and problems pages you approved: white and bright, green buttons, short pages, new letter styles (Anek Latin and Geist, both free to use).
+- [ ] **Founder:** money is written "Rs", never with the rupee sign.
 - [ ] **Founder:** if someone makes text very large on a small phone, a few drawings scroll sideways inside their own box. Nothing is hidden.
 - [ ] **Founder:** product pictures are frames from the 0.16.0 intro video (two older ones remain), not all taken by the screenshot script.
 - [ ] **Founder:** at double text size on a small phone, the two buttons fixed at the bottom grow tall and cover over a quarter of the screen. They still work and nothing is cut off. Keep, or ask us to stack or shrink them.
@@ -158,7 +158,6 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 - [ ] **Founder:** no page says any habit makes a number safe. So the guide title is now "Why does WhatsApp restrict numbers, and what can you do about it?", and the habits are said to lower the risk.
 - [ ] **Founder:** the honest page's third habit now says "Send nothing to a cold list of numbers." It no longer suggests that bulk sending is fine for people who asked. WhatsApp's own line makes no such exception.
 - [ ] **Founder:** some facts stand twice on a page on purpose. An approved answer is kept whole where its question is asked, even if a line on the same page says part of it.
-- [ ] **Founder:** Home and the customer groups page both say that one notice can go to many groups in one run. We kept both, because each page must make sense alone.
 - [ ] **Founder:** the About page now says "We had the office-phone problem ourselves" and "Our own team was the first to use NaradWa." Confirm both are true.
 - [ ] **Founder:** the About page says WhatsApp can restrict any number that sends automated messages. The full answer on other pages says "bulk or automated". Tell us if you want the full words there too.
 - [ ] **Founder:** the answer on a long break in service now promises only that messages come in after a **short** outage. After a long one, an admin may have to press "Try again".
