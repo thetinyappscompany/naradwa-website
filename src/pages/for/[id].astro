@@ -34,13 +34,11 @@ const trade = TRADES.find((x) => x.path === path);
 if (!trade) throw new Error(`No item in TRADES for ${path}`);
 const page = t.waLabel;
 
-// "*word*" in the h1 is drawn in Zodiak's real italic.
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const h1 = escape(t.h1).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const h1 = t.h1;
 
-// Bands alternate bone and paper down the page, whether or not the groups band is there.
+// Bands alternate white and soft down the page, whether or not the groups band is there.
 const bands = ['pain', 'example', 'what-matters', ...(t.groups ? ['groups'] : []), 'answers'];
-const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'paper' | 'bone';
+const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft' | 'page';
 ---
 
 <Base
@@ -56,8 +54,8 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
   ]}
 >
   <Section id="pain" tone={tone('pain')}>
-    <PageHero page={page} label={`For ${t.who}`} lede={t.description}>
-      <Fragment slot="title"><Fragment set:html={h1} /></Fragment>
+    <PageHero page={page} lede={t.description}>
+      <Fragment slot="title">{h1}</Fragment>
     </PageHero>
     <div class="pain reveal">
       <p class="pain-label">Sound familiar?</p>
@@ -69,7 +67,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
 
   <Section id="example" tone={tone('example')}>
     <Split weight="text">
-      <h2>One chat, from the first message to the <em>reply</em>.</h2>
+      <h2>One chat, from the first message to the reply.</h2>
       <p class="lede">{t.exampleNote}</p>
       <Tray slot="visual">
         <ExampleChat messages={t.chat} />
@@ -78,8 +76,8 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
   </Section>
 
   <Section id="what-matters" tone={tone('what-matters')}>
-    <SectionHead label="What matters">
-      What NaradWa does for <em>{t.who}</em>.
+    <SectionHead>
+      What NaradWa does for {t.who}.
     </SectionHead>
     <ul class="features reveal">
       {
@@ -100,8 +98,8 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
     t.groups && (
       <Section id="groups" tone={tone('groups')}>
         <div class="groups">
-          <SectionHead label="Customer groups">
-            Groups, the way <em>{t.who}</em> run them.
+          <SectionHead>
+            Groups, the way {t.who} run them.
           </SectionHead>
           <div class="reveal">
             <p class="statement">{t.groups}</p>
@@ -115,7 +113,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
   }
 
   <Section id="answers" tone={tone('answers')}>
-    <SectionHead label="Straight answers">Three things to know <em>first</em>.</SectionHead>
+    <SectionHead>Three things to know first.</SectionHead>
     <div class="reveal">
       <QA items={['official', 'restricted', 'data'].map(answer)} />
       <p class="answers-link">
@@ -147,11 +145,11 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
   }
   .pain-list li {
     padding-block-start: var(--space-4);
-    border-block-start: 2px solid var(--saf);
+    border-block-start: 2px solid var(--green);
     min-inline-size: 0;
   }
   .pain-list p {
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: var(--leading-h3);
@@ -193,7 +191,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
     inline-size: 2.75rem;
     block-size: 2.75rem;
     border-radius: var(--radius);
-    background: var(--saf-soft);
+    background: var(--stage);
     color: var(--ink);
   }
   .feature h3 {
@@ -218,7 +216,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'paper' : 'bone') as 'pape
     }
   }
   .statement {
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: 1.3;

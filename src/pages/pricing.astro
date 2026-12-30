@@ -29,10 +29,9 @@ const seen = new Date('2026-12-06');
   <Section id="talk">
     <PageHero
       page={page}
-      label="Pricing"
       lede="Prices are not on this page yet. Tell us about your team and we will tell you what NaradWa costs."
     >
-      <Fragment slot="title">Pricing: <em>talk to us</em>.</Fragment>
+      <Fragment slot="title">Pricing: talk to us.</Fragment>
       <div slot="after" class="after">
         <TrustLines />
         <p class="lede">To see what you would be paying for, read <a href="/product/">what NaradWa does</a>.</p>
@@ -40,17 +39,17 @@ const seen = new Date('2026-12-06');
     </PageHero>
   </Section>
 
-  <Section id="what-we-ask" tone="paper">
-    <SectionHead label="What we ask" lede="Count both before you write to us.">
-      Two things help us <em>quote</em>.
+  <Section id="what-we-ask" tone="soft">
+    <SectionHead lede="Count both before you write to us.">
+      Two things help us quote.
     </SectionHead>
     <div class="reveal">
       <Grid cols={2}>
-        <Card tone="bone">
+        <Card tone="page">
           <h3>How big is your team?</h3>
           <p>How many people will read and reply to customer chats, in sales, support or accounts.</p>
         </Card>
-        <Card tone="bone">
+        <Card tone="page">
           <h3>How many WhatsApp numbers?</h3>
           <p>Count each number your customers write to, such as one for sales and one for support.</p>
         </Card>
@@ -59,7 +58,7 @@ const seen = new Date('2026-12-06');
   </Section>
 
   <Section id="fact">
-    <SectionHead label="Good to know">WhatsApp charges no <span class="nowrap">per-message</span> fee on this route.</SectionHead>
+    <SectionHead>WhatsApp charges no <span class="nowrap">per-message</span> fee on this route.</SectionHead>
     <div class="fact reveal">
       <p>
         WhatsApp's per-message prices belong to its Business Platform. NaradWa does not use that route: it links your
@@ -90,7 +89,7 @@ const seen = new Date('2026-12-06');
   }
 
   <Closing page={page} line="Talk to us to get started.">
-    <Fragment slot="title">Send us your <em>two answers</em>.</Fragment>
+    <Fragment slot="title">Send us your two answers.</Fragment>
   </Closing>
 </Base>
 

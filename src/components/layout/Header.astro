@@ -1,13 +1,12 @@
 ---
-// The site header: the logo, the main menu, and the two actions. Below 980 px the menu moves
+// The site header: the logo, the short menu and the one main action. Below 980 px the menu moves
 // into a full-screen sheet opened by a two-line button. The footer lists every page too, so the
 // sheet is never the only way to reach one (with scripts off the button is not shown).
 import logo from '../../assets/logo.svg?raw';
-import { MAIN, TRADES, type NavItem } from '../../data/nav';
+import { MAIN, type NavItem } from '../../data/nav';
 import { waLink } from '../../lib/wa';
 import { site } from '../../site.config';
 import Button from '../ui/Button.astro';
-import Icon from '../ui/Icon.astro';
 
 interface Props {
   /** The page's name, for the WhatsApp message. */
@@ -17,11 +16,7 @@ interface Props {
 }
 
 const { page, path } = Astro.props;
-const trades = site.show.industries ? TRADES : [];
-const [first, second, ...rest] = MAIN; // "Who it's for" sits after How it works
-// A page and everything under it (a guide under /guides/) mark the same menu item.
-const current = (item: NavItem) => (path.startsWith(item.path) ? 'page' : undefined);
-const sheetItems = [first, second, ...rest];
+const current = (item: NavItem) => (path === item.path ? 'page' : undefined);
 ---
 
 <span class="top-mark" data-header-sentinel aria-hidden="true"></span>
@@ -34,31 +29,11 @@ const sheetItems = [first, second, ...rest];
 
     <nav class="links" aria-label="Main">
       <ul>
-        {[first, second].map((item) => <li><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
-        {
-          trades.length > 0 && (
-            <li>
-              <details class="drop" data-drop>
-                <summary>
-                  Who it's for <Icon name="caret-down" size={14} />
-                </summary>
-                <ul class="drop-panel">
-                  {trades.map((item) => (
-                    <li>
-                      <a href={item.path} aria-current={current(item)}>{item.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-          )
-        }
-        {rest.map((item) => <li><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
+        {MAIN.map((item) => <li><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
       </ul>
     </nav>
 
     <div class="actions" data-page={page}>
-      <span class="act-demo"><Button href="/contact/#demo" variant="plain" track="cta_demo" place="header">Book a demo</Button></span>
       <span class="act-wa"><Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place="header" newTab>Chat on WhatsApp</Button></span>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu" data-menu-button>
         <span></span><span></span>
@@ -71,24 +46,10 @@ const sheetItems = [first, second, ...rest];
   <div class="wrap sheet-in">
     <nav aria-label="Pages">
       <ul class="sheet-links">
-        {sheetItems.map((item, i) => <li style={`--i:${i}`}><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
+        {MAIN.map((item, i) => <li style={`--i:${i}`}><a href={item.path} aria-current={current(item)}>{item.label}</a></li>)}
       </ul>
-      {
-        trades.length > 0 && (
-          <>
-            <p class="sheet-label" style={`--i:${sheetItems.length}`}>Who it's for</p>
-            <ul class="sheet-trades">
-              {trades.map((item, i) => (
-                <li style={`--i:${sheetItems.length + 1 + i}`}>
-                  <a href={item.path} aria-current={current(item)}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      }
     </nav>
-    <div class="sheet-cta" data-page={page} style={`--i:${sheetItems.length + trades.length + 1}`}>
+    <div class="sheet-cta" data-page={page} style={`--i:${MAIN.length}`}>
       <Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place="menu" newTab size="lg">Chat on WhatsApp</Button>
       <Button href="/contact/#demo" variant="ghost" track="cta_demo" place="menu" size="lg">Book a demo</Button>
     </div>
@@ -113,7 +74,7 @@ const sheetItems = [first, second, ...rest];
     position: sticky;
     inset-block-start: 0;
     z-index: var(--z-header);
-    background: color-mix(in srgb, var(--bone) 86%, transparent);
+    background: color-mix(in srgb, var(--page) 86%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     backdrop-filter: blur(14px) saturate(1.2);
   }
@@ -137,7 +98,7 @@ const sheetItems = [first, second, ...rest];
     overflow: hidden;
   }
   :global(html.menu-open) .site-header {
-    background: var(--bone);
+    background: var(--page);
   }
   :global(html.menu-open) .site-header::after {
     opacity: 1;
@@ -170,8 +131,8 @@ const sheetItems = [first, second, ...rest];
     block-size: 100%;
   }
   .name {
-    font-family: var(--font-serif);
-    font-weight: 800;
+    font-family: var(--font-head);
+    font-weight: 700;
     font-size: 1.4375rem; /* 23 */
     letter-spacing: -0.01em;
     line-height: 1.5; /* tall enough for the whole letter shape: the box clips what is outside it */
@@ -182,6 +143,9 @@ const sheetItems = [first, second, ...rest];
     white-space: nowrap;
   }
 
+  .links {
+    margin-inline-start: auto;
+  }
   .links ul {
     display: flex;
     align-items: center;
@@ -189,39 +153,35 @@ const sheetItems = [first, second, ...rest];
     padding: 0;
     list-style: none;
   }
-  .links a,
-  .drop summary {
+  .links a {
     position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius);
-    font-size: var(--text-sm);
+    font-size: 1rem;
     font-weight: 500;
-    color: var(--ink-2);
+    color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
   }
-  /* A forest line grows under a link on hover; the current page keeps it. */
-  .links > ul > li > a::after,
-  .drop summary::after {
+  /* A line grows under a link on hover; the current page keeps it. */
+  .links > ul > li > a::after {
     content: '';
     position: absolute;
     inset: auto var(--space-3) 0.25rem;
-    block-size: 1.5px;
-    background: var(--forest);
+    block-size: 2px;
+    background: var(--green);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur) var(--ease);
   }
   @media (hover: hover) {
-    .links a:hover,
-    .drop summary:hover {
+    .links a:hover {
       color: var(--ink);
     }
-    .links > ul > li > a:hover::after,
-    .drop summary:hover::after {
+    .links > ul > li > a:hover::after {
       transform: scaleX(1);
     }
   }
@@ -232,53 +192,14 @@ const sheetItems = [first, second, ...rest];
     transform: scaleX(1);
   }
 
-  .drop {
-    position: relative;
-  }
-  .drop summary {
-    cursor: pointer;
-    list-style: none;
-  }
-  .drop summary::-webkit-details-marker {
-    display: none;
-  }
-  .drop summary :global(.icon) {
-    transition: transform var(--dur-fast) var(--ease);
-  }
-  .drop[open] summary :global(.icon) {
-    transform: rotate(180deg);
-  }
-  .links .drop-panel {
-    position: absolute;
-    inset-block-start: calc(100% + var(--space-2));
-    inset-inline-start: 0;
-    display: grid;
-    gap: 0;
-    min-inline-size: 13rem;
-    padding: var(--space-2);
-    border-radius: var(--radius-card);
-    background: var(--paper);
-    box-shadow: var(--shadow-card);
-  }
-  .drop-panel a {
-    display: flex;
-    inline-size: 100%;
-    padding: var(--space-2) var(--space-3);
-  }
-  @media (hover: hover) {
-    .drop-panel a:hover {
-      background: var(--tint);
-    }
-  }
 
   .actions {
     display: flex;
     flex: none; /* the actions never shrink, so the WhatsApp label never wraps */
     align-items: center;
     gap: var(--space-2);
-    margin-inline-start: auto;
+    margin-inline-start: 0;
   }
-  .act-demo,
   .act-wa {
     display: contents;
   }
@@ -333,7 +254,7 @@ const sheetItems = [first, second, ...rest];
     z-index: var(--z-sheet);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--bone);
+    background: var(--page);
     visibility: hidden;
     opacity: 0;
     transition:
@@ -352,8 +273,7 @@ const sheetItems = [first, second, ...rest];
     min-block-size: 100%;
     padding-block: var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
   }
-  .sheet-links,
-  .sheet-trades {
+  .sheet-links {
     padding: 0;
     list-style: none;
   }
@@ -361,9 +281,9 @@ const sheetItems = [first, second, ...rest];
     display: block;
     padding-block: var(--space-3);
     border-block-end: 1px solid var(--line);
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: 1.875rem; /* 30 */
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: var(--tracking-h3);
     line-height: 1.15;
     color: var(--ink);
@@ -375,26 +295,6 @@ const sheetItems = [first, second, ...rest];
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
   }
-  .sheet-label {
-    margin-block: var(--space-6) var(--space-2);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .sheet-trades {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 var(--space-4);
-  }
-  .sheet-trades a {
-    display: block;
-    padding-block: var(--space-2);
-    font-weight: 500;
-    color: var(--ink);
-    text-decoration: none;
-  }
   .sheet-cta {
     display: flex;
     flex-direction: column;
@@ -402,14 +302,14 @@ const sheetItems = [first, second, ...rest];
     margin-block-start: auto;
   }
   /* Each item arrives a moment after the one before. */
-  .sheet :is(li, .sheet-label, .sheet-cta) {
+  .sheet :is(li, .sheet-cta) {
     opacity: 0;
     transform: translateY(0.75rem);
     transition:
       opacity var(--dur) var(--ease),
       transform var(--dur) var(--ease);
   }
-  .sheet[data-open] :is(li, .sheet-label, .sheet-cta) {
+  .sheet[data-open] :is(li, .sheet-cta) {
     opacity: 1;
     transform: none;
     transition-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
@@ -421,27 +321,12 @@ const sheetItems = [first, second, ...rest];
       flex: none;
     }
   }
-  /* From 980 to 1180 px, with "Who it's for" in the menu too, the row is tight: closer links. */
-  @media (max-width: 1179.98px) {
-    .bar {
-      gap: var(--space-4);
-    }
-    .links a,
-    .drop summary {
-      padding-inline: var(--space-2);
-    }
-    .links > ul > li > a::after,
-    .drop summary::after {
-      inset-inline: var(--space-2);
+  @media (max-width: 979.98px) {
+    .links {
+      display: none;
     }
     .actions {
-      gap: 0;
-    }
-  }
-  @media (max-width: 979.98px) {
-    .links,
-    .act-demo {
-      display: none;
+      margin-inline-start: auto;
     }
     .menu-btn {
       display: block;
@@ -474,16 +359,14 @@ const sheetItems = [first, second, ...rest];
   @media (prefers-reduced-motion: reduce) {
     .site-header::after,
     .links > ul > li > a::after,
-    .drop summary::after,
-    .drop summary :global(.icon),
     .menu-btn span,
     .sheet,
     .sheet[data-open],
-    .sheet :is(li, .sheet-label, .sheet-cta),
-    .sheet[data-open] :is(li, .sheet-label, .sheet-cta) {
+    .sheet :is(li, .sheet-cta),
+    .sheet[data-open] :is(li, .sheet-cta) {
       transition: none;
     }
-    .sheet :is(li, .sheet-label, .sheet-cta) {
+    .sheet :is(li, .sheet-cta) {
       opacity: 1;
       transform: none;
     }

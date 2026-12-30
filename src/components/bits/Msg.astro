@@ -1,0 +1,63 @@
+---
+// One message in an app picture. in: from the customer. out: from the team (bad: the red one on
+// the "Today" side). note: a private note, with a lock. small: a name or a time.
+import Icon from '../ui/Icon.astro';
+interface Props {
+  from: 'in' | 'out' | 'note';
+  text: string;
+  small?: string;
+  bad?: boolean;
+}
+const { from, text, small, bad = false } = Astro.props;
+---
+
+<p class:list={['msg', from, { bad }]}>
+  {from === 'note' && <Icon name="lock-simple" size={20} />}
+  <span>{text}</span>
+  {small && <small>{small}</small>}
+</p>
+
+<style>
+  .msg {
+    inline-size: fit-content;
+    max-inline-size: 86%;
+    padding: 0.625rem 0.9375rem;
+    border-radius: 18px;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--ink);
+    text-align: start;
+  }
+  small {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .in {
+    background: var(--page);
+    border-end-start-radius: 5px;
+  }
+  .in small {
+    margin-inline-start: 0.625rem;
+    color: var(--ink-2);
+  }
+  .out {
+    margin-inline-start: auto;
+    background: var(--green);
+    color: #fff;
+    border-end-end-radius: 5px;
+  }
+  .out small {
+    display: block;
+    text-align: end;
+  }
+  .bad {
+    background: var(--pain);
+  }
+  .note {
+    display: flex;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+    background: var(--note);
+    border-end-end-radius: 5px;
+  }
+</style>

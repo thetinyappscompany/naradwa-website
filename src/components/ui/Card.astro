@@ -1,16 +1,16 @@
 ---
 // A flat card: hairline edge, card corners, no tray. With href the whole card is one link,
-// with an arrow at its foot; it lifts a few pixels on hover. Put a paper card on a bone
-// section and a bone card on a paper section, so the two surfaces differ.
+// with an arrow at its foot; it lifts a few pixels on hover. Put a soft card on a white
+// section and a page (white) card on a soft section, so the two surfaces differ.
 import Icon from './Icon.astro';
 
 interface Props {
   href?: string;
-  tone?: 'paper' | 'bone' | 'forest';
+  tone?: 'soft' | 'page' | 'forest';
   as?: 'div' | 'article' | 'li';
 }
 
-const { href, tone = 'paper', as: Tag = 'div' } = Astro.props;
+const { href, tone = 'soft', as: Tag = 'div' } = Astro.props;
 const cls = ['card', `tone-${tone}`, { linked: href }];
 ---
 
@@ -63,18 +63,18 @@ const cls = ['card', `tone-${tone}`, { linked: href }];
   .card > :global(p) {
     color: var(--ink-2);
   }
-  .tone-paper {
-    background: var(--paper);
+  .tone-soft {
+    background: var(--soft);
   }
-  .tone-bone {
-    background: var(--bone);
+  .tone-page {
+    background: var(--page);
   }
   .tone-forest {
     background: var(--forest);
     color: var(--on-forest);
   }
   .tone-forest > :global(*) {
-    --focus-ring: var(--saf);
+    --focus-ring: var(--mint);
   }
   .tone-forest :global(:is(h2, h3, h4)) {
     color: var(--on-forest);
@@ -110,7 +110,7 @@ const cls = ['card', `tone-${tone}`, { linked: href }];
     color: var(--forest);
   }
   .tone-forest .go {
-    color: var(--saf);
+    color: var(--mint);
   }
   .go :global(.icon) {
     transition: transform var(--dur) var(--ease);

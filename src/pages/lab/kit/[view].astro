@@ -41,8 +41,8 @@ const seen = new Date('2026-12-06T00:00:00Z');
   {view === 'plain' && (
     <>
       <Section id="hero">
-        <PageHero page={page} label="Pricing" lede="Talk to us to get started.">
-          <Fragment slot="title">Simple plans for <em>growing</em> teams</Fragment>
+        <PageHero page={page} lede="Talk to us to get started.">
+          <Fragment slot="title">Simple plans for growing teams</Fragment>
           <p slot="after">Every plan includes the shared inbox and private notes.</p>
         </PageHero>
       </Section>
@@ -53,8 +53,8 @@ const seen = new Date('2026-12-06T00:00:00Z');
   {view === 'all' && (
   <>
   <Section id="hero">
-    <PageHero page={page} label="Shared WhatsApp inbox for teams" lede="Your team replies from one WhatsApp number. Each chat shows who has it and how long the customer has waited.">
-      <Fragment slot="title">Every customer chat has an <em>owner</em>.</Fragment>
+    <PageHero page={page} lede="Your team replies from one WhatsApp number. Each chat shows who has it and how long the customer has waited.">
+      <Fragment slot="title">Every customer chat has an owner.</Fragment>
       <Tray>
         <div class="placeholder">
           <p class="ph-label">Picture</p>
@@ -65,9 +65,9 @@ const seen = new Date('2026-12-06T00:00:00Z');
     </PageHero>
   </Section>
 
-  <Section id="steps" tone="paper">
-    <SectionHead label="How it works" lede="Four steps your team already knows. NaradWa keeps them in order.">
-      From first message to <em>resolved</em>
+  <Section id="steps" tone="soft">
+    <SectionHead lede="Four steps your team already knows. NaradWa keeps them in order.">
+      From first message to resolved
     </SectionHead>
     <Steps
       items={[
@@ -81,7 +81,7 @@ const seen = new Date('2026-12-06T00:00:00Z');
 
   <Section id="split">
     <Split weight="text">
-      <h2>When a salesperson leaves, the <em>chats stay</em>.</h2>
+      <h2>When a salesperson leaves, the chats stay.</h2>
       <p class="lede">Every conversation lives in your company's own NaradWa, not on someone's handset.</p>
       <Checks
         items={[
@@ -100,22 +100,22 @@ const seen = new Date('2026-12-06T00:00:00Z');
   </Section>
 
   <Section id="owner" tone="forest">
-    <SectionHead label="For the owner" lede="Open the inbox and see the whole day at a glance.">What you see <em>without asking</em></SectionHead>
+    <SectionHead lede="Open the inbox and see the whole day at a glance.">What you see without asking</SectionHead>
     <Checks items={['Which chats are waiting, and for how long.', 'Who has each chat right now.', 'Which number each reply went out from.']} />
   </Section>
 
-  <Section id="trades" tone="paper">
-    <SectionHead label="Who it's for" lede="Firms where many people answer the same customers.">Made for trading and <em>service</em> firms</SectionHead>
+  <Section id="trades" tone="soft">
+    <SectionHead lede="Firms where many people answer the same customers.">Made for trading and service firms</SectionHead>
     <Grid as="ul">
-      <Card as="li" tone="bone" href="/how-it-works/">
+      <Card as="li" tone="page" href="/how-it-works/">
         <h3>Textile traders</h3>
         <p>Order questions, LR copies and payment reminders, each with an owner.</p>
       </Card>
-      <Card as="li" tone="bone">
+      <Card as="li" tone="page">
         <h3>Service firms</h3>
         <p>Site visits, quotes and follow-ups, without anyone asking who replied.</p>
       </Card>
-      <Card as="li" tone="bone">
+      <Card as="li" tone="page">
         <h3>Distributors</h3>
         <p>Dispatch questions answered by whoever has the order, not whoever has the phone.</p>
       </Card>
@@ -124,7 +124,7 @@ const seen = new Date('2026-12-06T00:00:00Z');
       <Note title="Good to know" icon="lock-simple">
         <p>Private notes are seen only by your team. The customer never sees them.</p>
       </Note>
-      <Note title="Your number stays the same" tone="saffron" icon="info">
+      <Note title="Your number stays the same" tone="yellow" icon="info">
         <p>Customers keep writing to the WhatsApp number they already know.</p>
       </Note>
     </div>
@@ -193,7 +193,7 @@ const seen = new Date('2026-12-06T00:00:00Z');
   .ph-figure {
     aspect-ratio: 16 / 7;
     border-radius: var(--radius-card);
-    background: var(--paper);
+    background: var(--soft);
     box-shadow: inset 0 0 0 1px var(--line);
   }
   .ph-label {

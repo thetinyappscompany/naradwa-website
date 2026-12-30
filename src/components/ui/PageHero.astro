@@ -1,29 +1,26 @@
 ---
-// The opening of a page: label, the page's one h1, the line under it, the two buttons.
+// The opening of a page: the page's one h1, the line under it, the two buttons.
 // No <section> of its own: put it inside the page's first Section.
-// With a picture in the default slot it is two columns from 980 px, picture second;
+// Centred on wide screens, left on a phone. With a picture in the default slot it is two columns from 980 px, picture second;
 // on a phone the picture stacks under the buttons.
 // Motion: the h1 only settles a few pixels (it is the largest paint, so it never starts
 // invisible); the rest rises in after it. Only with scripts on and motion allowed.
 import CtaPair from './CtaPair.astro';
-import Eyebrow from './Eyebrow.astro';
 
 interface Props {
   page: string;
-  label?: string;
   lede?: string;
   place?: string;
   cta?: boolean;
 }
 
-const { page, label, lede, place = 'hero', cta = true } = Astro.props;
+const { page, lede, place = 'hero', cta = true } = Astro.props;
 const visual = Astro.slots.has('default');
 const after = Astro.slots.has('after');
 ---
 
 <div class:list={['page-hero', { 'has-visual': visual }]}>
   <div class="hero-words">
-    {label && <div class="rise" style="--i:0"><Eyebrow>{label}</Eyebrow></div>}
     <h1 class="hero-title"><slot name="title" /></h1>
     {lede && <p class="lede rise" style="--i:1">{lede}</p>}
     {cta && <div class="hero-cta rise" style="--i:2"><CtaPair page={page} place={place} /></div>}
@@ -42,11 +39,7 @@ const after = Astro.slots.has('after');
     min-inline-size: 0;
   }
   .hero-title {
-    margin-block-start: var(--space-5);
     max-inline-size: 13em;
-  }
-  .hero-words > :first-child.hero-title {
-    margin-block-start: 0;
   }
   .lede {
     margin-block-start: var(--space-5);
@@ -62,6 +55,20 @@ const after = Astro.slots.has('after');
   .hero-visual {
     min-inline-size: 0;
     max-inline-size: 36rem;
+  }
+  @media (min-width: 768px) {
+    .page-hero:not(.has-visual) {
+      text-align: center;
+    }
+    .page-hero:not(.has-visual) :is(.hero-title, .lede) {
+      margin-inline: auto;
+    }
+    .page-hero:not(.has-visual) :global(.lede) {
+      margin-inline: auto;
+    }
+    .page-hero:not(.has-visual) :global(.cta-pair) {
+      justify-content: center;
+    }
   }
   @media (min-width: 980px) {
     .has-visual {

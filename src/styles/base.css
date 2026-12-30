@@ -11,7 +11,7 @@
 
 html {
   color-scheme: light;
-  background: var(--bone);
+  background: var(--page);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + var(--space-4)); /* in-page links clear the sticky header */
@@ -19,12 +19,12 @@ html {
 
 body {
   min-height: 100dvh;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: var(--leading-body);
   color: var(--ink);
-  background: var(--bone);
-  /* Zodiak's italic is a real file; never let the browser slant or embolden a face itself. */
+  background: var(--page);
+  /* Never let the browser slant or embolden a face itself. */
   font-synthesis: none;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
@@ -63,7 +63,7 @@ button {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-head);
   color: var(--ink);
   text-wrap: balance;
   /* A word that does not fit its line breaks instead of overflowing. "anywhere" (not "break-word")
@@ -72,13 +72,13 @@ h3 {
 }
 h1 {
   font-size: var(--text-h1);
-  font-weight: 800;
+  font-weight: 700;
   line-height: var(--leading-h1);
   letter-spacing: var(--tracking-h1);
 }
 h2 {
   font-size: var(--text-h2);
-  font-weight: 800;
+  font-weight: 700;
   line-height: var(--leading-h2);
   letter-spacing: var(--tracking-h2);
 }
@@ -94,14 +94,6 @@ h6 {
   font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.4;
-}
-
-/* Emphasis inside a headline: Zodiak's own Extrabold Italic. The small end padding keeps the
-   italic's overhang off the next word. */
-:is(h1, h2, h3) em {
-  font-style: italic;
-  font-weight: 800;
-  padding-inline-end: 0.04em;
 }
 
 p,
@@ -128,7 +120,7 @@ a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  /* At rest the underline is one fixed colour, at least 3:1 on bone and paper whatever the text
+  /* At rest the underline is one fixed colour, at least 3:1 on white and the soft band whatever the text
      colour (ink, ink-2 or muted), so a link stands apart from the words around it. Full colour and
      thicker on hover. Menus, the footer and buttons style their own links. */
   text-decoration-color: var(--link-underline);
@@ -147,7 +139,7 @@ a:hover {
 }
 
 ::selection {
-  background: var(--saf-soft);
+  background: var(--stage);
   color: var(--ink);
 }
 
@@ -204,7 +196,7 @@ a:hover {
 }
 .skip-link:focus-visible {
   transform: none;
-  outline-color: var(--saf);
+  outline-color: var(--mint);
 }
 
 /* ---------- Reveal: a gentle fade-up as a block enters the screen ----------

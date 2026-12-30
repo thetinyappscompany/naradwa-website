@@ -112,6 +112,6 @@ export const neverSay: Rule[] = [
   { name: 'wa-meaning', patterns: [{ re: /Wa"?\s+(stands for|is|means)\s+WhatsApp/i }] },
   { name: 'limits', patterns: [{ re: /150 (messages )?a day|15\s?[–-]\s?45 seconds/ }] },
   { name: 'misc', patterns: [{ re: /works offline|hide (customer )?numbers/i }] },
-  // Switzer, the body font, has no rupee sign, so amounts are written "Rs 45,000" (docs/claims/README.md).
+  // Amounts are written "Rs 45,000" (docs/claims/README.md).
   { name: 'rupee-sign', patterns: [{ re: /₹/ }] },
 ];

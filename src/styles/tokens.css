@@ -1,30 +1,41 @@
-/* Design tokens: the one source for colour, type, space, shape and motion.
-   Colours are spec section 7 (sample C), except forest, which is the founder's logo green, and
-   muted, which is darkened to be readable. src/lib/og.ts repeats four of them. --font-serif (Zodiak) and --font-sans (Switzer)
-   are written by Astro's <Font> component from astro.config.mjs, so they are not set here. */
+/* Design tokens: the one source for colour, type, space, shape and motion. The look is the one the
+   founder approved on 2026-12-30: white and bright, one green for actions, the logo's forest for
+   dark bands. src/lib/og.ts repeats four of the colours. --font-head (Anek Latin, wide) and
+   --font-body (Geist) are written by Astro's <Font> component from astro.config.mjs. */
 :root {
-  /* Colour. One accent (saffron); no other hues. */
-  --bone: #eef0e7;
-  --paper: #f8f9f3;
-  --forest: #023a24;
-  --forest-deep: #012e1c; /* forest, pressed */
-  --ink: #0b2a20;
-  --ink-2: #36514a;
-  /* Muted is 4.7:1 on bone and 5.1:1 on paper (tests/unit/contrast.test.ts). On --saf-soft it drops
-     to 4.46:1, so text on saffron-soft uses --ink-2 instead. */
-  --muted: #586f67;
-  /* Saffron is never a text colour on bone, paper or saffron-soft (2.6:1): on light surfaces it is
-     fill and decoration only, and text on a saffron fill uses --ink. Saffron text is fine on forest. */
-  --saf: #e9861a;
-  --saf-soft: #fbe6c8;
-  --on-forest: #f3f6ee; /* text on forest surfaces */
-  --line: rgb(11 42 32 / 0.12); /* hairlines, card edges */
-  --line-2: rgb(11 42 32 / 0.2); /* stronger edge: outline buttons, inputs */
-  --tint: rgb(11 42 32 / 0.05); /* hover wash */
-  /* A link's resting underline: one fixed, opaque colour, so it keeps 3:1 against bone (3.4) and
-     paper (3.7) whatever the text colour around it (tests/unit/contrast.test.ts). */
-  --link-underline: #6f857d;
-  --link-underline-on-forest: #8fa69b; /* passes 4.5:1 on forest (tests/unit/contrast.test.ts) */
+  /* Surfaces and text. */
+  --page: #ffffff;
+  --soft: #f0f4f1; /* a quiet band or card on white */
+  --stage: #d9f2e0; /* light green: behind the big product picture */
+  --forest: #023a24; /* the logo's green: dark bands */
+  --forest-deep: #012e1c;
+  --ink: #0c1f17;
+  --ink-2: #46564e;
+  --muted: #55645c;
+  --on-forest: #ffffff;
+  --on-forest-2: #c9ddd1; /* the quieter line on forest */
+  --mint: #8be0a8; /* icons and focus on forest; never text on a light surface */
+
+  /* The one action colour. */
+  --green: #15803d;
+  --green-deep: #0f6a31; /* hover */
+
+  /* The Problems page's two sides, and the marks inside the app pictures. */
+  --pain-soft: #fbe5df;
+  --pain: #c2321a;
+  --pain-ink: #8f2413;
+  --fix-soft: #d3f0dc;
+  --fix-ink: #0b5a2b;
+  --note: #ffe9a8; /* a private note, and boxed notes */
+  --alert: #ffc42e; /* the alert icon on forest */
+
+  --line: rgb(12 31 23 / 0.12); /* hairlines, card edges */
+  --line-2: rgb(12 31 23 / 0.24); /* stronger edge: outline buttons, inputs */
+  --tint: rgb(12 31 23 / 0.05); /* hover wash */
+  /* A link's resting underline: one fixed colour, 3:1 on every light surface
+     (tests/unit/contrast.test.ts). */
+  --link-underline: #66796f;
+  --link-underline-on-forest: #8fa69b;
 
   /* Type. Fluid sizes run from a 320 px phone to a 1440 px screen and stay in rem,
      so a reader's own text size still scales them. */
@@ -32,20 +43,20 @@
   --text-sm: 0.9375rem; /* 15 */
   --text-base: clamp(1rem, 0.982rem + 0.089vw, 1.0625rem); /* 16 to 17 */
   --text-lg: clamp(1.125rem, 1.089rem + 0.179vw, 1.25rem); /* 18 to 20: the line under a headline */
-  --text-h3: clamp(1.375rem, 1.304rem + 0.357vw, 1.625rem); /* 22 to 26 */
-  --text-h2: clamp(2rem, 1.571rem + 2.14vw, 3.5rem); /* 32 to 56 */
-  --text-h1: clamp(2.5rem, 1.714rem + 3.93vw, 5.25rem); /* 40 to 84 */
+  --text-h3: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem); /* 22 to 28 */
+  --text-h2: clamp(1.875rem, 1.3375rem + 2.39vw, 3.25rem); /* 30 to 52 */
+  --text-h1: clamp(2.375rem, 1.41rem + 4.29vw, 4.75rem); /* 38 to 76 */
 
-  --leading-h1: 1.04; /* tight, with room for Zodiak's italic descenders */
-  --leading-h2: 1.08;
-  --leading-h3: 1.2;
+  --leading-h1: 1.06;
+  --leading-h2: 1.1;
+  --leading-h3: 1.18;
   --leading-body: 1.6;
-  --tracking-h1: -0.03em;
+  --tracking-h1: -0.02em;
   --tracking-h2: -0.02em;
-  --tracking-h3: -0.01em;
+  --tracking-h3: -0.015em;
 
   --measure: 66ch; /* body text */
-  --measure-lede: 30em; /* the line under a headline */
+  --measure-lede: 34em; /* the line under a headline */
 
   /* Space. A 4 px base; sections and gutters grow with the screen. */
   --space-1: 0.25rem;
@@ -57,21 +68,22 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --section: clamp(4.5rem, 3.643rem + 4.286vw, 7.5rem); /* 72 to 120 between sections */
+  --section: clamp(3.75rem, 2.675rem + 4.78vw, 6.5rem); /* 60 to 104 between sections */
   --gutter: clamp(1.125rem, 0.875rem + 1.25vw, 2rem); /* 18 to 32 at the page edge */
-  --page-max: 80rem; /* 1280 */
+  --page-max: 77.75rem; /* 1180 of content and a gutter each side */
 
-  /* Shape. 12 px on buttons and inputs; cards rounder; a card sits in a thin outer tray. */
-  --radius: 12px;
+  /* Shape. Buttons and inputs 14, cards 24, the big stage 32. */
+  --radius: 14px;
   --radius-card: 24px;
+  --radius-stage: 32px;
   --tray-pad: 6px;
   --radius-tray: calc(var(--radius-card) + var(--tray-pad));
   --radius-pill: 999px;
 
   /* Shadows are tinted forest, never black. */
-  --shadow-sm: 0 0 0 1px var(--line), 0 6px 14px -8px rgb(11 42 32 / 0.4);
-  --shadow-card: 0 0 0 1px var(--line), 0 44px 70px -46px rgb(11 42 32 / 0.5);
-  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 14px 26px -16px rgb(14 59 44 / 0.8);
+  --shadow-sm: 0 0 0 1px var(--line), 0 6px 14px -8px rgb(12 31 23 / 0.4);
+  --shadow-card: 0 0 0 1px var(--line), 0 44px 70px -46px rgb(12 31 23 / 0.5);
+  --shadow-button: none;
 
   /* Motion. Only transform and opacity are animated. */
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
@@ -80,20 +92,20 @@
   --dur-slow: 1s;
 
   /* Site chrome. The header's height, and the stacking order of what floats over the page. */
-  --header-h: 4.25rem; /* 68 */
+  --header-h: 4.75rem; /* 76 */
   --z-bar: 10; /* the phone bar sits under the menu sheet */
   --z-sheet: 20; /* the sheet opens under the header, so its cross stays in reach */
   --z-header: 30;
-  --shadow-header: 0 10px 24px -6px rgb(11 42 32 / 0.12); /* under the header once the page scrolls */
-  --shadow-bar: 0 0 0 1px var(--line), 0 -18px 36px -24px rgb(11 42 32 / 0.45); /* over the phone bar */
+  --shadow-header: 0 10px 24px -6px rgb(12 31 23 / 0.12); /* under the header once the page scrolls */
+  --shadow-bar: 0 0 0 1px var(--line), 0 -18px 36px -24px rgb(12 31 23 / 0.45); /* over the phone bar */
   --stagger: 40ms; /* between items arriving one after another */
 
-  /* Focus. Forest on light surfaces; dark surfaces set --focus-ring: var(--saf). */
-  --focus-ring: var(--forest);
+  /* Focus. Forest on light surfaces; dark surfaces set --focus-ring: var(--mint). */
+  --focus-ring: var(--ink);
 }
 
 @media (max-width: 979.98px) {
   :root {
-    --header-h: 3.75rem; /* 60 */
+    --header-h: 4rem; /* 64 */
   }
 }

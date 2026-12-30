@@ -1,0 +1,226 @@
+---
+// Problems we solve, as the founder approved it on 2026-12-30: five everyday WhatsApp problems, each
+// in an owner's words beside what NaradWa does about it. Claims: docs/claims/problems.md.
+import Msg from '../components/bits/Msg.astro';
+import Row from '../components/bits/Row.astro';
+import Base from '../components/layout/Base.astro';
+import Closing from '../components/ui/Closing.astro';
+import Icon from '../components/ui/Icon.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const page = 'Problems we solve';
+const path = '/problems/';
+
+type Bit =
+  | ({ kind: 'msg' } & Parameters<typeof Msg>[0])
+  | ({ kind: 'row' } & Parameters<typeof Row>[0])
+  | { kind: 'alert'; icon: string; title: string; text?: string };
+
+const cust = (text: string, small?: string): Bit => ({ kind: 'msg', from: 'in', text, small });
+const team = (text: string, small: string): Bit => ({ kind: 'msg', from: 'out', text, small });
+const bad = (text: string): Bit => ({ kind: 'msg', from: 'out', text, bad: true });
+
+const pairs: { quote: string; today: Bit[]; todayAlt: string; fix: string; text: string; after: Bit[]; afterAlt: string }[] = [
+  {
+    quote: 'Did anyone reply to Meera?',
+    today: [cust('Order kab tak aayega?'), bad('Checking, 2 min'), bad('Which order?')],
+    todayAlt: 'Meera asks when her order will come. Two people send two different replies.',
+    fix: "One person's name on every chat",
+    text: 'The rest of the team can see it is taken.',
+    after: [
+      { kind: 'row', av: 'MT', tone: 'blue', name: 'Meera Textiles', line: 'Order kab tak aayega?', owner: { av: 'D', tone: 'amber', name: 'Divya' } },
+      team('Aaj shaam 5 baje niklega.', 'Divya'),
+    ],
+    afterAlt: "The Meera Textiles chat carries Divya's name, and Divya replies that the order leaves at 5 this evening.",
+  },
+  {
+    quote: 'That customer has been waiting since morning.',
+    today: [cust('Rate bhej dijiye', '10:05'), cust('Hello?', '11:30'), cust('Koi hai?', '1:15')],
+    todayAlt: 'A customer asks for a rate at 10:05, then writes again at 11:30 and 1:15. Nobody replies.',
+    fix: 'An alert when a customer waits too long',
+    text: 'You set the time limit. The person handling the chat gets the alert.',
+    after: [
+      { kind: 'alert', icon: 'bell-ringing', title: 'Greenleaf Agro has waited 10 minutes' },
+      { kind: 'row', av: 'GA', tone: 'green', name: 'Greenleaf Agro', line: 'Rate bhej dijiye', wait: '10 min', hot: true },
+    ],
+    afterAlt: 'An alert says Greenleaf Agro has waited 10 minutes, and the chat is marked red in the list.',
+  },
+  {
+    quote: 'Our salesperson left. So did the chats.',
+    today: [cust('Mera last order repeat kar do'), bad('Kaunsa order, sir?')],
+    todayAlt: 'A customer asks to repeat the last order. The reply asks which order.',
+    fix: 'The chats stay with your company',
+    text: 'Remove the person and pass their customers to someone else. The old messages are still there.',
+    after: [
+      { kind: 'row', av: 'ST', tone: 'violet', name: 'Shah Traders', line: 'Mera last order repeat kar do', owner: { av: 'NJ', tone: 'green', name: 'Neha' } },
+      team('200 cartons, same as October. Booked.', 'Neha'),
+    ],
+    afterAlt: 'Neha now has the Shah Traders chat. Neha replies: 200 cartons, same as October, booked.',
+  },
+  {
+    quote: 'Who is answering that group?',
+    today: [
+      { kind: 'row', tone: 'green', name: 'Pune Distributors', line: 'Need 600 for Friday', unread: '48' },
+      { kind: 'row', tone: 'green', name: 'Monsoon Dealers', line: 'Any update?', unread: '31' },
+    ],
+    todayAlt: 'Two customer groups with 48 and 31 unread messages.',
+    fix: 'Put one teammate in charge of each group',
+    text: 'All your customer groups sit in the same inbox as your chats.',
+    after: [
+      { kind: 'row', tone: 'green', name: 'Pune Distributors', line: '600 reserved for you', owner: { av: 'RV', tone: 'amber', name: 'Rahul' } },
+      { kind: 'row', tone: 'green', name: 'Monsoon Dealers', line: 'Dispatch on Tuesday', owner: { av: 'NJ', tone: 'green', name: 'Neha' } },
+    ],
+    afterAlt: 'The same two groups, now with Rahul and Neha in charge, and both answered.',
+  },
+  {
+    quote: 'I forgot, that order was in the chat.',
+    today: [cust('200 cartons bhej do'), bad('Ok sir'), cust('Order aaya nahi?')],
+    todayAlt: 'A customer orders 200 cartons and is told OK. Later the customer asks why the order has not come.',
+    fix: 'Turn the message into a task',
+    text: 'Give it to a teammate with a date, right from the chat.',
+    after: [cust('200 cartons bhej do'), { kind: 'alert', icon: 'check-square', title: 'Pack 200 cartons', text: 'Imran, by Tuesday' }],
+    afterAlt: 'The order message has become a task: pack 200 cartons, for Imran, by Tuesday.',
+  },
+];
+---
+
+<Base
+  title="WhatsApp problems NaradWa solves"
+  description="Who replied, who is waiting, what happens when staff leave: five everyday WhatsApp problems in an office, and how NaradWa handles each one."
+  path={path}
+  page={page}
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }])]}
+>
+  <Section id="problems">
+    <PageHero page={page} cta={false} lede="Five everyday WhatsApp problems, and how NaradWa handles each one.">
+      <Fragment slot="title">Heard any of these in your office?</Fragment>
+    </PageHero>
+    <div class="pairs">
+      {
+        pairs.map((p) => (
+          <article>
+            {[
+              { side: 'now', alt: p.todayAlt, bits: p.today },
+              { side: 'fix', alt: p.afterAlt, bits: p.after },
+            ].map(({ side, alt, bits }) => (
+              <div class={side}>
+                <p class="label">{side === 'now' ? 'Today' : 'With NaradWa'}</p>
+                {side === 'now' ? <h2>“{p.quote}”</h2> : <h3>{p.fix}</h3>}
+                {side === 'fix' && <p class="text">{p.text}</p>}
+                <div class="pic" role="img" aria-label={alt}>
+                  {bits.map((b) =>
+                    b.kind === 'msg' ? (
+                      <Msg from={b.from} text={b.text} small={b.small} bad={b.bad} />
+                    ) : b.kind === 'row' ? (
+                      <Row {...b} />
+                    ) : (
+                      <div class="alert">
+                        <Icon name={b.icon} weight="fill" size={28} />
+                        <p>
+                          <b>{b.title}</b>
+                          {b.text && <span>{b.text}</span>}
+                        </p>
+                      </div>
+                    ),
+                  )}
+                </div>
+              </div>
+            ))}
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Closing page={page} title="Which one happens in your office?" line="Tell us on WhatsApp. We will show you how your team would handle it." />
+</Base>
+
+<style>
+  .pairs {
+    display: grid;
+    gap: 1.375rem;
+    margin-block-start: var(--space-7);
+  }
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 26px;
+    overflow: clip;
+  }
+  .now,
+  .fix {
+    display: flex;
+    flex-direction: column;
+    padding: 1.625rem min(1.25rem, 6vw) 1.75rem;
+  }
+  .now {
+    background: var(--pain-soft);
+  }
+  .fix {
+    background: var(--fix-soft);
+  }
+  .label {
+    margin-block-end: var(--space-3);
+    font-weight: 600;
+  }
+  .now .label {
+    color: var(--pain-ink);
+  }
+  .fix .label {
+    color: var(--fix-ink);
+  }
+  h2,
+  h3 {
+    font-size: clamp(1.6875rem, 1.45rem + 1.05vw, 2.1875rem);
+    line-height: 1.12;
+    letter-spacing: var(--tracking-h2);
+  }
+  .text {
+    margin-block-start: var(--space-3);
+    max-inline-size: 30em;
+    color: #2f463a;
+  }
+  .pic {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-block-start: auto;
+    padding-block-start: var(--space-5);
+  }
+  .alert {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: 16px;
+    background: var(--forest);
+    color: var(--on-forest);
+    line-height: 1.3;
+  }
+  .alert :global(.icon) {
+    color: var(--alert);
+  }
+  .alert p {
+    min-inline-size: 0;
+  }
+  .alert span {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--on-forest-2);
+  }
+  @media (min-width: 860px) {
+    .pairs {
+      gap: 1.75rem;
+    }
+    article {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      border-radius: var(--radius-stage);
+    }
+    .now,
+    .fix {
+      padding: 2.5rem 2.75rem 2.75rem;
+    }
+  }
+</style>

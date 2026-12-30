@@ -5,7 +5,6 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../components/layout/Base.astro';
 import Closing from '../../components/ui/Closing.astro';
-import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Prose from '../../components/ui/Prose.astro';
 import Reviewed from '../../components/ui/Reviewed.astro';
 import Section from '../../components/ui/Section.astro';
@@ -50,7 +49,6 @@ const named = !isPlaceholder(founder);
   <Section id="guide">
     <article class="guide">
       <header class="guide-head">
-        <Eyebrow>Guide</Eyebrow>
         <h1>{g.question}</h1>
         <p class="answer" data-answer>{g.answer}</p>
         <div class="meta">
@@ -100,12 +98,12 @@ const named = !isPlaceholder(founder);
     letter-spacing: var(--tracking-h2);
     text-wrap: balance;
   }
-  /* The short answer: the first thing to read, marked with the saffron rule. */
+  /* The short answer: the first thing to read, marked with the green rule. */
   .answer {
     margin-block-start: var(--space-6);
     max-inline-size: var(--measure);
     padding-inline-start: var(--space-5);
-    border-inline-start: 2px solid var(--saf);
+    border-inline-start: 2px solid var(--green);
     font-size: var(--text-lg);
     line-height: 1.55;
     color: var(--ink);

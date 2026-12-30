@@ -120,16 +120,15 @@ const simSources = [
   <Section id="hero">
     <PageHero
       page={PAGE}
-      label="Plain facts"
       lede="What the link is, where the risk lies, and what we and you each do to lower it."
     >
-      <Fragment slot="title">How NaradWa <em>connects</em> to WhatsApp.</Fragment>
+      <Fragment slot="title">How NaradWa connects to WhatsApp.</Fragment>
       <Fragment slot="after"><Reviewed date={REVIEWED} by="the NaradWa team" /></Fragment>
     </PageHero>
   </Section>
 
-  <Section id="short-answer" tone="paper">
-    <SectionHead label="In two sentences">The short answer</SectionHead>
+  <Section id="short-answer" tone="soft">
+    <SectionHead>The short answer</SectionHead>
     <p class="statement reveal">
       NaradWa links your WhatsApp number the way WhatsApp Web does, when you scan a QR code with the phone that owns
       the number. It is not the official WhatsApp Business API.
@@ -138,14 +137,13 @@ const simSources = [
 
   <Section id="official">
     <SectionHead
-      label="Not the official route"
       lede="What you keep, what you do not get, and what the official route costs."
     >
-      What <em>not official</em> means for you
+      What not official means for you
     </SectionHead>
     <div class="pair reveal">
       <QA items={qa('official')} />
-      <Card tone="paper">
+      <Card tone="soft">
         <h3>The official route, for comparison</h3>
         <p>
           On WhatsApp's official route, businesses pay for each message delivered, by type of message. This has been so
@@ -162,12 +160,11 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="restricted" tone="paper">
+  <Section id="restricted" tone="soft">
     <SectionHead
-      label="The risk"
       lede="Yes. WhatsApp can restrict any number that sends bulk or automated messages, with any tool."
     >
-      Can WhatsApp <em>restrict</em> my number?
+      Can WhatsApp restrict my number?
     </SectionHead>
     <div class="pair reveal">
       <div class="words">
@@ -182,7 +179,7 @@ const simSources = [
           <a href="/guides/why-whatsapp-restricts-numbers/">why WhatsApp restricts numbers, and what you can do about it</a>.
         </p>
       </div>
-      <Note title="In WhatsApp's own words" tone="saffron" icon="info">
+      <Note title="In WhatsApp's own words" tone="yellow" icon="info">
         <p>"Our products are not intended for bulk or automated messaging."</p>
       </Note>
     </div>
@@ -190,16 +187,15 @@ const simSources = [
 
   <Section id="what-we-do">
     <SectionHead
-      label="What NaradWa does"
       lede="The daily limit, quiet hours and the pause switch never hold back your team's own replies."
     >
-      Automatic messages go out <em>slowly</em>, and stop when you say
+      Automatic messages go out slowly, and stop when you say
     </SectionHead>
     <div class="reveal">
       <Grid cols={3} as="ul">
         {
           safeguards.map((s) => (
-            <Card as="li" tone="paper">
+            <Card as="li" tone="soft">
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </Card>
@@ -209,25 +205,25 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="what-you-do" tone="paper">
-    <SectionHead label="What you do" lede="NaradWa paces what it sends. These choices stay with you.">
-      Three habits that <em>lower</em> the risk
+  <Section id="what-you-do" tone="soft">
+    <SectionHead lede="NaradWa paces what it sends. These choices stay with you.">
+      Three habits that lower the risk
     </SectionHead>
     <div class="reveal"><Steps items={habits} /></div>
   </Section>
 
   <Section id="phone-on">
-    <SectionHead label="The phone">Keep the phone that owns the number <em>on</em></SectionHead>
+    <SectionHead>Keep the phone that owns the number on</SectionHead>
     <div class="reveal"><QA items={qa('phone-on', 'outage')} /></div>
   </Section>
 
-  <Section id="data" tone="paper">
-    <SectionHead label="Your data">Where your chats are kept, and <em>who sees them</em></SectionHead>
+  <Section id="data" tone="soft">
+    <SectionHead>Where your chats are kept, and who sees them</SectionHead>
     <div class="reveal"><QA items={qa('data', 'access')} /></div>
   </Section>
 
   <Section id="sim-binding">
-    <SectionHead label="A rule to watch">India's <em>SIM-binding</em> rule</SectionHead>
+    <SectionHead>India's SIM-binding rule</SectionHead>
     <div class="reveal">
       <Note title="Not settled yet" icon="calendar-blank">
         <p>
@@ -243,9 +239,9 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="sources" tone="paper">
-    <SectionHead label="Sources" lede="We checked each source on the date shown beside it. Rules change, so the date matters.">
-      Where these facts <em>come from</em>
+  <Section id="sources" tone="soft">
+    <SectionHead lede="We checked each source on the date shown beside it. Rules change, so the date matters.">
+      Where these facts come from
     </SectionHead>
     <div class="source-groups">
       <Sources title="WhatsApp and Meta" level={3} items={whatsappSources} />
@@ -254,14 +250,14 @@ const simSources = [
   </Section>
 
   <Closing page={PAGE} line="Message us on WhatsApp. We will answer plainly.">
-    <Fragment slot="title">Ask us what this means for <em>your number</em>.</Fragment>
+    <Fragment slot="title">Ask us what this means for your number.</Fragment>
   </Closing>
 </Base>
 
 <style>
   .statement {
     max-inline-size: 30em;
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: var(--leading-h3);

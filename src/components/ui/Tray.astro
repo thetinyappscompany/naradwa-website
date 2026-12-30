@@ -1,11 +1,11 @@
 ---
 // The double edge from the samples: a card sitting in a thin outer tray.
-// tone paper (default) is a light card; forest is a dark card whose text and buttons turn over.
+// tone soft (default) is a light card; forest is a dark card whose text and buttons turn over.
 interface Props {
-  tone?: 'paper' | 'forest';
+  tone?: 'soft' | 'forest';
 }
 
-const { tone = 'paper' } = Astro.props;
+const { tone = 'soft' } = Astro.props;
 ---
 
 <div class="tray">
@@ -26,11 +26,11 @@ const { tone = 'paper' } = Astro.props;
     box-shadow: var(--shadow-card);
     overflow: clip;
   }
-  .tone-paper {
-    background: var(--paper);
+  .tone-soft {
+    background: var(--soft);
   }
   .tone-forest {
-    --focus-ring: var(--saf);
+    --focus-ring: var(--mint);
     background: var(--forest);
     color: var(--on-forest);
   }

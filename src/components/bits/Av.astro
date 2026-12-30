@@ -1,0 +1,60 @@
+---
+// A person's round mark in an app picture: initials on one of five soft colours, or a
+// group's icon.
+import Icon from '../ui/Icon.astro';
+export type AvTone = 'blue' | 'violet' | 'rose' | 'amber' | 'green';
+interface Props {
+  text?: string;
+  tone: AvTone;
+  small?: boolean;
+  group?: boolean;
+}
+const { text, tone, small = false, group = false } = Astro.props;
+---
+
+<span class:list={['av', tone, { small }]}>{group ? <Icon name="users-three" weight="fill" size={22} /> : text}</span>
+
+<style>
+  .av {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.875rem;
+    block-size: 2.875rem;
+    border-radius: 50%;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .small {
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+    font-size: 0.625rem;
+  }
+  .blue {
+    background: #d5eefb;
+    color: #075985;
+  }
+  .violet {
+    background: #e6e1fd;
+    color: #4c1fb8;
+  }
+  .rose {
+    background: #fddde6;
+    color: #a80f3c;
+  }
+  .amber {
+    background: #ffe2b8;
+    color: #7a3d00;
+  }
+  .green {
+    background: #cff3dc;
+    color: #0b5a2b;
+  }
+  @media (max-width: 479.98px) {
+    .av:not(.small) {
+      inline-size: 2.375rem;
+      block-size: 2.375rem;
+      font-size: 0.8125rem;
+    }
+  }
+</style>

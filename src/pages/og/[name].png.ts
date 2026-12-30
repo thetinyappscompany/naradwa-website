@@ -19,7 +19,7 @@ function pageTitle(path: string): string {
 
 // The home page's own <title> already says "shared WhatsApp inbox for teams", which the card's label
 // repeats. So the home card alone shows the home headline instead of the page title.
-const HOME_CARD_TITLE = 'Who replied to this customer?';
+const HOME_CARD_TITLE = 'One WhatsApp number. Your whole team on it.';
 
 export const getStaticPaths = (async () => {
   const statics = ['/', ...MAIN.map((i) => i.path), ...MORE.map((i) => i.path)];

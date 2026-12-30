@@ -1,5 +1,5 @@
 ---
-// The two actions every page ends on: Chat on WhatsApp (names the page in the typed message)
+// The two actions a page opens on: Chat on WhatsApp (names the page in the typed message)
 // and Book a demo. A third, Start free trial, appears only when site.show.trial is on.
 // data-cta-pair lets the phone bar know when the page's first pair has scrolled away.
 import { waLink } from '../../lib/wa';
@@ -17,7 +17,7 @@ const { page, place, waText } = Astro.props;
 
 <div class="cta-pair" data-cta-pair data-page={page}>
   <Button href={waLink(page, waText)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place={place} newTab size="lg">Chat on WhatsApp</Button>
-  <Button href="/contact/#demo" variant="ghost" track="cta_demo" place={place} size="lg">Book a demo</Button>
+  <Button href="/contact/#demo" variant="plain" track="cta_demo" place={place} size="lg">Book a demo</Button>
   {site.show.trial && <Button href={site.trialUrl} variant="plain" place={place} size="lg">Start free trial</Button>}
 </div>
 
@@ -26,7 +26,7 @@ const { page, place, waText } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2) var(--space-3);
   }
   /* On a phone the two buttons stack to full width: a thumb finds them easily. */
   @media (max-width: 479.98px) {

@@ -1,76 +1,32 @@
 ---
-// The footer lists every page, so each one is reachable from anywhere (scripts or not), then
-// the company's details and the three lines the site always carries.
-import logo from '../../assets/logo.svg?raw';
-import { GUIDES, MAIN, MORE, TRADES, type NavItem } from '../../data/nav';
-import { isPlaceholder, shown } from '../../lib/placeholders';
+// The footer: who makes NaradWa, every page in two quiet rows (so each is reachable with scripts
+// off), and the lines the site always carries. The company's details are on the Contact page.
+import { MAIN, MORE, TRADES } from '../../data/nav';
 import { site } from '../../site.config';
-
-const columns: { title: string; items: NavItem[] }[] = [
-  { title: 'Product', items: MAIN },
-  { title: 'Company', items: MORE },
-  ...(site.show.industries ? [{ title: "Who it's for", items: TRADES }] : []),
-  ...(GUIDES.length ? [{ title: 'Guides', items: GUIDES }] : []),
-];
-
-// Each detail prints through shown(): a placeholder becomes a bracketed note, never "TODO:".
-const detail = (value: string, what: string) => ({ text: shown(value, what), placeholder: isPlaceholder(value) });
-const address = detail(site.address, 'address');
-const gstin = detail(site.gstin, 'GSTIN');
-const phone = detail(site.phone, 'phone');
-const email = detail(site.email, 'email');
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="top">
-      <div class="about">
-        <a class="brand" href="/">
-          <span class="mark" set:html={logo} />
-          <span class="name">{site.name}</span>
-        </a>
-        <p class="line">NaradWa is a product of The Tiny Apps Company.</p>
-      </div>
-
-      <nav class="cols" aria-label="All pages">
-        {
-          columns.map((col) => (
-            <div class="col">
-              <p class="col-title">{col.title}</p>
-              <ul>
-                {col.items.map((item) => (
-                  <li>
-                    <a href={item.path}>{item.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </nav>
-
-      <div class="col contact">
-        <p class="col-title">Contact</p>
-        <address>
-          <p class="company">{site.company}</p>
-          <p data-placeholder={address.placeholder ? '' : undefined}>{address.text}</p>
-          <p>GSTIN <span data-placeholder={gstin.placeholder ? '' : undefined}>{gstin.text}</span></p>
-          <p>
-            {
-              phone.placeholder ? (
-                <span data-placeholder>{phone.text}</span>
-              ) : (
-                <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{phone.text}</a>
-              )
-            }
-          </p>
-          <p>
-            {email.placeholder ? <span data-placeholder>{email.text}</span> : <a href={`mailto:${site.email}`}>{email.text}</a>}
-          </p>
-        </address>
-      </div>
-    </div>
-
+    <p class="line">NaradWa is a product of The Tiny Apps Company.</p>
+    <nav aria-label="All pages">
+      <ul>
+        {[...MAIN, ...MORE].map((item) => <li><a href={item.path}>{item.label}</a></li>)}
+      </ul>
+      {
+        site.show.industries && (
+          <div class="trades">
+            <p id="footer-trades">Made for</p>
+            <ul aria-labelledby="footer-trades">
+              {TRADES.map((item) => (
+                <li>
+                  <a href={item.path}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </nav>
     <div class="legal">
       <p>
         NaradWa is an independent product of The Tiny Apps Company. It is not affiliated with, endorsed by or sponsored by
@@ -83,130 +39,52 @@ const email = detail(site.email, 'email');
 
 <style>
   .site-footer {
-    padding-block: var(--space-9) var(--space-7);
+    padding-block: var(--space-7);
     overflow-wrap: anywhere; /* a long page name breaks rather than pushing the page sideways */
-    border-block-start: 1px solid var(--line);
     font-size: var(--text-sm);
     color: var(--ink-2);
   }
-  .top {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1fr);
-    gap: var(--space-7) var(--space-6);
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    max-inline-size: 100%;
-    color: var(--forest);
-    text-decoration: none;
-    border-radius: var(--radius);
-  }
-  .mark {
-    flex: none;
-    inline-size: 2rem;
-    block-size: 2rem;
-  }
-  .mark :global(svg) {
-    inline-size: 100%;
-    block-size: 100%;
-  }
-  .name {
-    font-family: var(--font-serif);
-    font-weight: 800;
-    font-size: 1.375rem;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-    color: var(--ink);
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
   .line {
-    margin-block-start: var(--space-4);
-    max-inline-size: 22em;
-  }
-
-  .cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
-    gap: var(--space-7) var(--space-6);
-  }
-  /* Not headings: they would end every page's outline with five lines that are not about the page. */
-  .col-title {
-    margin-block-end: var(--space-3);
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
+    color: var(--ink);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
-    text-transform: uppercase;
-    color: var(--muted);
   }
-  .col ul {
+  nav {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+  }
+  ul,
+  .trades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
     padding: 0;
     list-style: none;
   }
-  .col li + li {
-    margin-block-start: var(--space-1);
-  }
-  .col a {
-    display: inline-block;
+  .trades p,
+  a {
     padding-block: var(--space-1);
+  }
+  a {
+    display: inline-block;
     color: var(--ink);
     /* A list of pages needs no underline at rest; it appears at once on hover (nothing animates). */
     text-decoration-color: transparent;
   }
   @media (hover: hover) {
-    .col a:hover {
+    a:hover {
       text-decoration-color: currentColor;
     }
   }
-  address {
-    font-style: normal;
-    display: grid;
-    gap: var(--space-1);
-  }
-  .company {
-    color: var(--ink);
-    font-weight: 500;
-  }
-  [data-placeholder] {
-    color: var(--muted);
-  }
-
   .legal {
     display: grid;
-    gap: var(--space-2);
-    margin-block-start: var(--space-8);
-    padding-block-start: var(--space-5);
-    border-block-start: 1px solid var(--line);
+    gap: var(--space-1);
+    margin-block-start: var(--space-6);
     font-size: var(--text-xs);
     line-height: 1.55;
     color: var(--muted);
   }
   .legal p {
     max-inline-size: 62em;
-  }
-
-  @media (max-width: 979.98px) {
-    .top {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .about {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (max-width: 767.98px) {
-    .site-footer {
-      padding-block: var(--space-8) var(--space-6);
-    }
-    .top {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .cols {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 </style>

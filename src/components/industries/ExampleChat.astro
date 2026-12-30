@@ -43,7 +43,7 @@ const showName = (i: number) => i === 0 || messages[i - 1].who !== messages[i].w
     gap: var(--space-3);
     padding: var(--space-5) min(var(--space-5), 5vw);
     list-style: none;
-    background: var(--bone);
+    background: var(--soft);
   }
   .msg {
     display: grid;
@@ -86,12 +86,12 @@ const showName = (i: number) => i === 0 || messages[i - 1].who !== messages[i].w
   }
   .from-customer .bubble {
     border-start-start-radius: var(--space-1);
-    background: var(--paper);
+    background: var(--page);
     box-shadow: var(--shadow-sm);
   }
   .from-us .bubble {
     border-start-end-radius: var(--space-1);
-    background: color-mix(in srgb, var(--forest) 10%, var(--paper));
+    background: color-mix(in srgb, var(--forest) 10%, var(--page));
     box-shadow: 0 0 0 1px var(--line);
   }
 </style>

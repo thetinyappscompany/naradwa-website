@@ -1,17 +1,19 @@
 ---
 // One band of a page. data-section names it, so tests can check a page's order of sections.
-// tone: bone (the page, default), paper (a lighter band) or forest (a dark band; text and
-// buttons inside turn over). narrow keeps the content to a reading width.
+// tone: page (white, default), soft (a quiet band) or forest (a dark band; text and
+// buttons inside turn over). narrow keeps the content to a reading width. flush drops the space
+// below, for a picture that stands on the section's edge.
 interface Props {
   id: string;
-  tone?: 'bone' | 'paper' | 'forest';
+  tone?: 'page' | 'soft' | 'forest';
   narrow?: boolean;
+  flush?: boolean;
 }
 
-const { id, tone = 'bone', narrow = false } = Astro.props;
+const { id, tone = 'page', narrow = false, flush = false } = Astro.props;
 ---
 
-<section class:list={['section', `tone-${tone}`]} data-section={id} data-tone={tone}>
+<section class:list={['section', `tone-${tone}`, { flush }]} data-section={id} data-tone={tone}>
   <div class:list={['wrap', { narrow }]}>
     <slot />
   </div>
@@ -21,11 +23,18 @@ const { id, tone = 'bone', narrow = false } = Astro.props;
   .section {
     padding-block: var(--section);
   }
-  .tone-paper {
-    background: var(--paper);
+  /* A page opens closer to the header than its sections sit from each other. */
+  :global(main) > .section:first-child {
+    padding-block-start: clamp(1.875rem, 1.3rem + 2.5vw, 3.5rem);
+  }
+  .flush {
+    padding-block-end: 0;
+  }
+  .tone-soft {
+    background: var(--soft);
   }
   .tone-forest {
-    --focus-ring: var(--saf);
+    --focus-ring: var(--mint);
     background: var(--forest);
     color: var(--on-forest);
   }
@@ -33,7 +42,7 @@ const { id, tone = 'bone', narrow = false } = Astro.props;
     color: var(--on-forest);
   }
   .tone-forest :global(.lede) {
-    color: color-mix(in srgb, var(--on-forest) 78%, transparent);
+    color: var(--on-forest-2);
   }
   .narrow {
     max-inline-size: calc(var(--measure) + 2 * var(--gutter));

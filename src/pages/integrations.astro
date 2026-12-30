@@ -6,7 +6,6 @@ import RecordFlow from '../components/mock/RecordFlow.astro';
 import Card from '../components/ui/Card.astro';
 import Checks from '../components/ui/Checks.astro';
 import Closing from '../components/ui/Closing.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
 import Grid from '../components/ui/Grid.astro';
 import Note from '../components/ui/Note.astro';
 import PageHero from '../components/ui/PageHero.astro';
@@ -30,16 +29,14 @@ const path = '/integrations/';
   <Section id="intro">
     <PageHero
       page={page}
-      label="Integrations"
       lede="NaradWa connects your WhatsApp chats to Helpdesk, CRM and ERPNext, without retyping the customer's details."
     >
-      <Fragment slot="title">WhatsApp joins your <em>business records</em>.</Fragment>
+      <Fragment slot="title">WhatsApp joins your business records.</Fragment>
     </PageHero>
 
     <div class="intro-split">
       <Split weight="text">
-        <Eyebrow>Connects with</Eyebrow>
-        <h2>Each chat shows <em>who the customer is</em>.</h2>
+        <h2>Each chat shows who the customer is.</h2>
         <p class="lede">
           NaradWa matches every chat by phone number to Frappe Helpdesk tickets, Frappe CRM leads and deals, and
           ERPNext customers.
@@ -56,12 +53,11 @@ const path = '/integrations/';
     </div>
   </Section>
 
-  <Section id="helpdesk" tone="paper">
+  <Section id="helpdesk" tone="soft">
     <SectionHead
-      label="Frappe Helpdesk"
       lede="Your front-line team raises tickets from WhatsApp. The specialists work them in Helpdesk or in NaradWa, on the same ticket."
     >
-      A chat, a message or an emoji becomes a <em>ticket</em>.
+      A chat, a message or an emoji becomes a ticket.
     </SectionHead>
     <div class="reveal">
       <Steps
@@ -94,10 +90,9 @@ const path = '/integrations/';
 
   <Section id="crm">
     <SectionHead
-      label="Frappe CRM"
       lede="An agent taps Create lead in the chat. Sales finds it under that agent's name, in CRM or in NaradWa."
     >
-      A new enquiry becomes a <em>lead</em>.
+      A new enquiry becomes a lead.
     </SectionHead>
     <div class="reveal">
       <Grid cols={2}>
@@ -129,10 +124,9 @@ const path = '/integrations/';
     </div>
   </Section>
 
-  <Section id="erpnext" tone="paper">
+  <Section id="erpnext" tone="soft">
     <Split weight="text" align="start">
-      <Eyebrow>ERPNext</Eyebrow>
-      <h2>What the customer owes, <em>beside the chat</em>.</h2>
+      <h2>What the customer owes, beside the chat.</h2>
       <p class="lede">Turn on ERPNext and each chat is matched to its customer record there.</p>
       <Checks
         items={[
@@ -143,7 +137,7 @@ const path = '/integrations/';
         ]}
       />
       <div slot="visual" class="reveal">
-        <Card tone="bone">
+        <Card tone="page">
           <h3>WhatsApp alerts from your records</h3>
           <p>When something happens to a record, a WhatsApp message goes out by itself.</p>
           <figure class="alert">
@@ -161,10 +155,9 @@ const path = '/integrations/';
 
   <Section id="works-alone">
     <SectionHead
-      label="Works alone"
       lede="Each app has its own switch, so you connect only the apps your team uses."
     >
-      Use NaradWa with <em>none of them</em>, or all three.
+      Use NaradWa with none of them, or all three.
     </SectionHead>
     <div class="reveal alone">
       <Checks
@@ -226,7 +219,7 @@ const path = '/integrations/';
     justify-self: start;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-card);
-    background: var(--paper);
+    background: var(--soft);
     box-shadow: inset 0 0 0 1px var(--line);
     color: var(--ink);
   }

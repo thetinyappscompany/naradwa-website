@@ -1,5 +1,4 @@
-// The header's behaviour: its edge once the page scrolls, the "Who it's for" drop-down, and the
-// phone menu sheet. While the sheet is open, Tab stays inside the menu (the button and the
+// The header's behaviour: its edge once the page scrolls, and the phone menu sheet. While the sheet is open, Tab stays inside the menu (the button and the
 // sheet), the page behind is inert and does not scroll, and Escape closes it, returning focus
 // to the button.
 const root = document.documentElement;
@@ -12,20 +11,6 @@ const sheet = document.querySelector<HTMLElement>('[data-menu-sheet]');
 if (header && mark && 'IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => header.toggleAttribute('data-scrolled', !entry.isIntersecting)).observe(mark);
 }
-
-// ---------- "Who it's for" ----------
-const drops = [...document.querySelectorAll<HTMLDetailsElement>('[data-drop]')];
-document.addEventListener('click', (e) => {
-  for (const d of drops) if (d.open && !d.contains(e.target as Node)) d.open = false;
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  for (const d of drops) {
-    if (!d.open) continue;
-    d.open = false;
-    d.querySelector('summary')?.focus();
-  }
-});
 
 // ---------- The phone menu ----------
 if (button && sheet) {

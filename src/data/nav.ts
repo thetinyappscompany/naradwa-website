@@ -1,5 +1,5 @@
-// The site's menus. The header shows MAIN (and TRADES as "Who it's for" when industries is on);
-// the footer lists every item here, so every page is reachable without scripts.
+// The site's menus. The header shows MAIN; the footer links every page here, so each one is
+// reachable without scripts. Guides are reached from their own index.
 
 export interface NavItem {
   label: string;
@@ -7,16 +7,17 @@ export interface NavItem {
 }
 
 export const MAIN: NavItem[] = [
-  { label: 'Product', path: '/product/' },
+  { label: 'Problems we solve', path: '/problems/' },
   { label: 'How it works', path: '/how-it-works/' },
-  { label: 'Guides', path: '/guides/' },
   { label: 'Pricing', path: '/pricing/' },
 ];
 
 export const MORE: NavItem[] = [
+  { label: 'Product', path: '/product/' },
   { label: 'Customer groups', path: '/whatsapp-group-management/' },
   { label: 'Integrations', path: '/integrations/' },
-  { label: 'How NaradWa connects', path: '/how-naradwa-connects/' },
+  { label: 'Guides', path: '/guides/' },
+  { label: 'How we connect to WhatsApp', path: '/how-naradwa-connects/' },
   { label: 'About', path: '/about/' },
   { label: 'Contact', path: '/contact/' },
   { label: 'Privacy', path: '/privacy/' },

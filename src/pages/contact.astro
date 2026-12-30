@@ -31,10 +31,9 @@ const details = [
   <Section id="ways">
     <PageHero
       page={PAGE}
-      label="Contact"
       lede="Message us on WhatsApp for a quick answer, or book a demo to see NaradWa at work."
     >
-      <Fragment slot="title">Talk to the <em>team</em>.</Fragment>
+      <Fragment slot="title">Talk to the team.</Fragment>
       <Tray>
         <div class="where">
           <p class="where-title">{site.company}</p>
@@ -54,17 +53,17 @@ const details = [
     </PageHero>
   </Section>
 
-  <Section id="demo" tone="paper">
+  <Section id="demo" tone="soft">
     <div id="demo" class="demo">
-      <SectionHead label="Book a demo" lede="Four short answers, and we fix a time that suits you.">
-        See NaradWa <em>working</em>, on a call.
+      <SectionHead lede="Four short answers, and we fix a time that suits you.">
+        See NaradWa working, on a call.
       </SectionHead>
       <DemoForm page={PAGE} />
     </div>
   </Section>
 
   <Closing page={PAGE} line="Your question goes straight to the NaradWa team.">
-    <Fragment slot="title">Ask us <em>anything</em>.</Fragment>
+    <Fragment slot="title">Ask us anything.</Fragment>
   </Closing>
 </Base>
 
@@ -78,7 +77,7 @@ const details = [
     margin-block-start: var(--space-4);
   }
   .where-title {
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: var(--leading-h3);

@@ -13,35 +13,23 @@ export default defineConfig({
   build: { format: 'directory' },
   compressHTML: true,
   integrations: [sitemap({ filter: (p) => !/\/(404|lab)\//.test(p) })],
-  // The licence forbids changing the files, so the local provider serves them whole (tests/site/fonts.test.ts).
+  // Both are open fonts (SIL OFL, licences beside the files). Anek Latin is cut to one width, 112%.
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Zodiak',
-      cssVariable: '--font-serif',
-      fallbacks: ['Georgia', 'serif'],
+      name: 'Anek Latin',
+      cssVariable: '--font-head',
+      fallbacks: ['system-ui', 'sans-serif'],
       display: 'swap',
-      options: {
-        variants: [
-          font('Zodiak-Bold', 700),
-          font('Zodiak-Extrabold', 800),
-          font('Zodiak-ExtraboldItalic', 800, 'italic'),
-        ],
-      },
+      options: { variants: [font('AnekLatin-Wide', '600 800')] },
     },
     {
       provider: fontProviders.local(),
-      name: 'Switzer',
-      cssVariable: '--font-sans',
+      name: 'Geist',
+      cssVariable: '--font-body',
       fallbacks: ['system-ui', 'sans-serif'],
       display: 'swap',
-      options: {
-        variants: [
-          font('Switzer-Regular', 400),
-          font('Switzer-Medium', 500),
-          font('Switzer-Semibold', 600),
-        ],
-      },
+      options: { variants: [font('Geist', '100 900')] },
     },
   ],
 });

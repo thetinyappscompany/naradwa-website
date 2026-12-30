@@ -1,8 +1,9 @@
 ---
-// The last section of every page: the forest card of sample C. A big serif line on the left,
-// the two buttons stacked on the right on wide screens; everything stacked on a phone.
+// The last section of every page: a centred line and the one main button. A forest band by
+// default; tone="page" is the plain white one Home uses, where a forest band comes just before.
 // data-section="closing" (from Section) tells the phone bar to step aside here.
-import CtaPair from './CtaPair.astro';
+import { waLink } from '../../lib/wa';
+import Button from './Button.astro';
 import Section from './Section.astro';
 
 interface Props {
@@ -10,74 +11,42 @@ interface Props {
   title?: string;
   line?: string;
   place?: string;
+  tone?: 'forest' | 'page';
 }
 
 const {
   page,
-  title = 'See it on your own number.',
-  line = 'Message us on WhatsApp and we will show you the inbox running.',
+  title = 'See it on your own number',
+  line = 'Message us on WhatsApp and we will show you NaradWa.',
   place = 'closing',
+  tone = 'forest',
 } = Astro.props;
 ---
 
-<Section id="closing">
-  <div class="closing reveal" data-tone="forest">
-    <div class="closing-words">
-      <h2>{Astro.slots.has('title') ? <slot name="title" /> : title}</h2>
-      {line && <p>{line}</p>}
-    </div>
-    <CtaPair page={page} place={place} />
+<Section id="closing" tone={tone}>
+  <div class="closing" data-page={page}>
+    <h2>{title}</h2>
+    <p>{line}</p>
+    <Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place={place} newTab size="lg">Chat on WhatsApp</Button>
   </div>
 </Section>
 
 <style>
   .closing {
-    /* The section before already ends in its own padding: pull the card up by half of this
-       section's top padding, so the gap above it is one and a half sections, not two. */
-    margin-block-start: calc(var(--section) / -2);
-    --focus-ring: var(--saf);
     display: grid;
-    /* One column that may shrink below its content: at large text the buttons wrap inside the card. */
+    /* One column that may shrink below its content, so large text wraps instead of overflowing. */
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    /* The side padding is in rem, so large text would eat a 320 px card. 7.5vw is 24 px at 320 px,
-       so at normal text size the padding is unchanged from 320 px up; at 200% text it caps at 24 px. */
-    padding: var(--space-7) min(var(--space-5), 7.5vw);
-    border-radius: var(--radius-tray);
-    background: var(--forest);
-    color: var(--on-forest);
-    box-shadow: var(--shadow-button);
-  }
-  .closing-words {
-    min-inline-size: 0;
-  }
-  h2 {
-    max-inline-size: 14em;
-    color: var(--on-forest);
+    justify-items: center;
+    text-align: center;
   }
   p {
-    margin-block-start: var(--space-4);
-    max-inline-size: var(--measure-lede);
+    margin-block: var(--space-4) var(--space-6);
+    max-inline-size: 30em;
     font-size: var(--text-lg);
     line-height: 1.5;
-    text-wrap: balance;
-    color: color-mix(in srgb, var(--on-forest) 78%, var(--forest));
+    color: var(--ink-2);
   }
-  @media (min-width: 640px) {
-    .closing {
-      padding: var(--space-8) var(--space-7);
-    }
-  }
-  @media (min-width: 980px) {
-    .closing {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      column-gap: var(--space-8);
-      padding: var(--space-9) var(--space-8);
-    }
-    .closing :global(.cta-pair) {
-      flex-direction: column;
-      align-items: stretch;
-    }
+  :global([data-tone='forest']) p {
+    color: var(--on-forest-2);
   }
 </style>

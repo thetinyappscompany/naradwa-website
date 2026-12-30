@@ -25,25 +25,24 @@ const PAGE = 'How it works';
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'How it works', path: '/how-it-works/' }])]}
 >
   <!-- The story band is full width, so this section is drawn here rather than by Section. -->
-  <section class="story-section" data-section="story" data-tone="bone">
+  <section class="story-section" data-section="story" data-tone="page">
     <div class="wrap story-top">
       <PageHero
         page={PAGE}
-        label="How it works"
         lede="See who does what when a customer writes in, from the first message to a resolved chat."
       >
-        <Fragment slot="title">Follow <em>one message</em> through your team.</Fragment>
+        <Fragment slot="title">Follow one message through your team.</Fragment>
       </PageHero>
       <div class="story-head">
-        <SectionHead label="One chat, five steps">Meera Textiles asks about her <em>order</em>.</SectionHead>
+        <SectionHead>Meera Textiles asks about her order.</SectionHead>
       </div>
     </div>
     <ScrollStory />
   </section>
 
   <Section id="getting-started">
-    <SectionHead label="Getting started" lede="Your customers keep writing to the number they know. Only the way your team works changes.">
-      Four steps to a <em>shared</em> inbox.
+    <SectionHead lede="Your customers keep writing to the number they know. Only the way your team works changes.">
+      Four steps to a shared inbox.
     </SectionHead>
     <div class="reveal">
       <Steps
@@ -63,8 +62,8 @@ const PAGE = 'How it works';
     </div>
   </Section>
 
-  <Section id="what-you-need" tone="paper">
-    <SectionHead label="What you need">One phone stays <em>on duty</em>.</SectionHead>
+  <Section id="what-you-need" tone="soft">
+    <SectionHead>One phone stays on duty.</SectionHead>
     <div class="need reveal">
       <div class="need-list">
         <h3>On your side</h3>

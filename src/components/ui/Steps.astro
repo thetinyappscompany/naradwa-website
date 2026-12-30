@@ -1,5 +1,5 @@
 ---
-// Numbered steps with large Zodiak numerals. A real ordered list: the drawn numeral is hidden
+// Numbered steps with large numerals. A real ordered list: the drawn numeral is hidden
 // from screen readers, which announce the list's own order. role="list" keeps it a list in
 // Safari, which drops the meaning of a list drawn without markers.
 // Phone: numeral beside the words. 640 px: two across. 980 px: up to four across.
@@ -40,13 +40,13 @@ const across = Math.min(Math.max(items.length, 2), 4);
     border-block-start: 1px solid var(--line-2);
   }
   .num {
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: var(--text-h2);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 0.9;
     letter-spacing: var(--tracking-h2);
     font-variant-numeric: lining-nums tabular-nums;
-    color: var(--forest);
+    color: var(--green);
   }
   h3 {
     padding-block-start: var(--space-1);
@@ -66,7 +66,7 @@ const across = Math.min(Math.max(items.length, 2), 4);
       align-content: start;
     }
     .num {
-      font-size: calc(var(--text-h2) * 1.25);
+      font-size: var(--text-h2);
     }
     h3 {
       margin-block-start: var(--space-6);
@@ -86,7 +86,7 @@ const across = Math.min(Math.max(items.length, 2), 4);
     border-color: color-mix(in srgb, var(--on-forest) 25%, transparent);
   }
   :global([data-tone='forest']) .num {
-    color: var(--saf);
+    color: var(--mint);
   }
   :global([data-tone='forest']) p {
     color: color-mix(in srgb, var(--on-forest) 80%, var(--forest));

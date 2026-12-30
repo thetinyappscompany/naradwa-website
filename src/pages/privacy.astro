@@ -36,12 +36,12 @@ const draft = !site.legalReviewed;
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Privacy notice', path: PATH }])]}
 >
   <Section id="hero">
-    <PageHero page={PAGE} label="Privacy" lede="What this website collects, what it does not, and whom to ask." cta={false}>
-      <Fragment slot="title">Privacy <em>notice</em></Fragment>
+    <PageHero page={PAGE} lede="What this website collects, what it does not, and whom to ask." cta={false}>
+      <Fragment slot="title">Privacy notice</Fragment>
       {
         draft && (
           <Fragment slot="after">
-            <Note title="Draft for legal review" tone="saffron" icon="pencil-simple-line">
+            <Note title="Draft for legal review" tone="yellow" icon="pencil-simple-line">
               <p>These words are a draft and have not been checked by a lawyer yet.{blanks && ' Details in square brackets are still to be added.'}</p>
             </Note>
           </Fragment>
@@ -50,7 +50,7 @@ const draft = !site.legalReviewed;
     </PageHero>
   </Section>
 
-  <Section id="notice" tone="paper" narrow>
+  <Section id="notice" tone="soft" narrow>
     <Prose>
       <h2>Who we are</h2>
       <p>

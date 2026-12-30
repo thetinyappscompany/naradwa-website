@@ -1,5 +1,5 @@
 // Share pictures, drawn at build time with no browser: satori lays the card out as SVG and
-// resvg turns it into a PNG. 1200 x 630: bone ground, the logo, the page title in Zodiak, a label.
+// resvg turns it into a PNG. 1200 x 630: white ground, the logo, the page title in Anek Latin, a label.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as fontkit from 'fontkit';
@@ -9,18 +9,18 @@ import { Resvg } from '@resvg/resvg-js';
 const W = 1200;
 const H = 630;
 const PAD = 80;
-// The same values as --bone, --forest, --ink-2 and --saf in src/styles/tokens.css, which satori cannot read.
-const BONE = '#eef0e7';
+// The same values as --page, --forest, --ink-2 and --green in src/styles/tokens.css, which satori cannot read.
+const PAGE = '#ffffff';
 const FOREST = '#023a24';
-const INK_2 = '#36514a';
-const SAFFRON = '#e9861a';
+const INK_2 = '#46564e';
+const GREEN = '#15803d';
 export const OG_LABEL = 'Shared WhatsApp inbox for teams';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p));
-const zodiak = read('src/assets/og-fonts/Zodiak-Extrabold.otf');
-const switzer = read('src/assets/og-fonts/Switzer-Medium.otf');
-const measure = fontkit.create(zodiak) as unknown as {
+const head = read('src/assets/og-fonts/AnekLatin-Wide-Bold.ttf');
+const body = read('src/assets/og-fonts/Geist-Medium.ttf');
+const measure = fontkit.create(head) as unknown as {
   unitsPerEm: number;
   layout(s: string): { advanceWidth: number };
 };
@@ -62,7 +62,7 @@ export async function ogCard(title: string): Promise<Uint8Array> {
     props: {
       style: {
         width: W, height: H, display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-        padding: PAD, background: BONE, boxSizing: 'border-box',
+        padding: PAD, background: PAGE, boxSizing: 'border-box',
       },
       children: [
         {
@@ -74,7 +74,7 @@ export async function ogCard(title: string): Promise<Uint8Array> {
               {
                 type: 'div',
                 props: {
-                  style: { marginLeft: 20, fontFamily: 'Zodiak', fontSize: 44, color: FOREST },
+                  style: { marginLeft: 20, fontFamily: 'Anek Latin', fontSize: 44, color: FOREST },
                   children: 'NaradWa',
                 },
               },
@@ -84,7 +84,7 @@ export async function ogCard(title: string): Promise<Uint8Array> {
         {
           type: 'div',
           props: {
-            style: { fontFamily: 'Zodiak', fontSize: size, lineHeight: 1.08, color: FOREST, display: 'flex', width: W - 2 * PAD },
+            style: { fontFamily: 'Anek Latin', fontSize: size, lineHeight: 1.08, color: FOREST, display: 'flex', width: W - 2 * PAD },
             children: title,
           },
         },
@@ -93,10 +93,10 @@ export async function ogCard(title: string): Promise<Uint8Array> {
           props: {
             style: { display: 'flex', alignItems: 'center' },
             children: [
-              { type: 'div', props: { style: { width: 56, height: 8, background: SAFFRON, borderRadius: 4 } } },
+              { type: 'div', props: { style: { width: 56, height: 8, background: GREEN, borderRadius: 4 } } },
               {
                 type: 'div',
-                props: { style: { marginLeft: 20, fontFamily: 'Switzer', fontSize: 32, color: INK_2 }, children: OG_LABEL },
+                props: { style: { marginLeft: 20, fontFamily: 'Geist', fontSize: 32, color: INK_2 }, children: OG_LABEL },
               },
             ],
           },
@@ -108,8 +108,8 @@ export async function ogCard(title: string): Promise<Uint8Array> {
     width: W,
     height: H,
     fonts: [
-      { name: 'Zodiak', data: zodiak, weight: 800, style: 'normal' },
-      { name: 'Switzer', data: switzer, weight: 500, style: 'normal' },
+      { name: 'Anek Latin', data: head, weight: 700, style: 'normal' },
+      { name: 'Geist', data: body, weight: 500, style: 'normal' },
     ],
   });
   return new Resvg(svg, { fitTo: { mode: 'width', value: W } }).render().asPng();

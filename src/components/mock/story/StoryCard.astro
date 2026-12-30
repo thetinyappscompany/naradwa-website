@@ -69,10 +69,10 @@ const resolved = staged || step === 5;
     display: flex;
     flex-direction: column;
     border-radius: var(--radius-card);
-    background: var(--paper);
+    background: var(--page);
     color: var(--ink);
     box-shadow: var(--shadow-card);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: var(--text-sm);
     line-height: 1.4;
     overflow: clip;
@@ -83,7 +83,7 @@ const resolved = staged || step === 5;
     font-variant-numeric: tabular-nums;
   }
   .new {
-    outline: 2px solid var(--saf);
+    outline: 2px solid var(--mint);
     outline-offset: 3px;
   }
 
@@ -127,7 +127,7 @@ const resolved = staged || step === 5;
     color: var(--ink);
   }
   .av-mt {
-    background: var(--saf-soft);
+    background: var(--stage);
   }
   .state {
     display: grid;
@@ -148,9 +148,9 @@ const resolved = staged || step === 5;
     font-weight: 600;
   }
   .waiting {
-    background: var(--saf-soft);
+    background: var(--stage);
     color: var(--ink-2);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--saf) 45%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mint) 45%, transparent);
   }
   .resolved {
     background: var(--forest);
@@ -177,7 +177,7 @@ const resolved = staged || step === 5;
   }
   .in {
     align-self: flex-start;
-    background: var(--bone);
+    background: var(--soft);
     border-end-start-radius: var(--space-1);
   }
   .in small {
@@ -218,7 +218,7 @@ const resolved = staged || step === 5;
     font-size: 0.6875rem;
   }
   .av-a {
-    background: var(--bone);
+    background: var(--soft);
     box-shadow: inset 0 0 0 1px var(--line-2);
   }
   /* A private note: the one soft yellow the site allows, inside mock-ups only. */
@@ -228,7 +228,7 @@ const resolved = staged || step === 5;
     padding: var(--space-2) var(--space-3);
     border-radius: 1rem;
     border-end-end-radius: var(--space-1);
-    background: #fdf3c4;
+    background: var(--note);
     box-shadow: inset 0 0 0 1px var(--line-2);
     color: var(--ink);
   }
@@ -251,7 +251,7 @@ const resolved = staged || step === 5;
     min-inline-size: 0;
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius);
-    background: var(--bone);
+    background: var(--soft);
     box-shadow: inset 0 0 0 1px var(--line);
   }
   .rec small {

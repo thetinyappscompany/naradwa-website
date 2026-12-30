@@ -1,5 +1,6 @@
 ---
-// A link styled as a button. primary = forest fill, ghost = quiet outline, plain = text only.
+// A link styled as a button. primary = green fill, ghost = quiet outline, plain = an
+// underlined text link.
 // Inside a forest surface ([data-tone="forest"]) the colours turn over by themselves.
 import type { TrackEvent } from '../../lib/track';
 import Icon from './Icon.astro';
@@ -85,9 +86,6 @@ const { href, variant, icon, track, place, newTab = false, size = 'md' } = Astro
     .btn:hover::before {
       opacity: 1;
     }
-    .btn:hover :global(.icon) {
-      transform: translateX(2px);
-    }
   }
   .btn:active {
     transform: scale(0.98);
@@ -100,14 +98,14 @@ const { href, variant, icon, track, place, newTab = false, size = 'md' } = Astro
 
   .btn-lg {
     min-block-size: 3.5rem; /* 56 */
-    padding-inline: 1.5rem;
-    font-size: var(--text-base);
+    padding-inline: 1.625rem;
+    font-size: 1.125rem;
   }
 
   .btn-primary {
-    --btn-bg: var(--forest);
-    --btn-fg: var(--on-forest);
-    --btn-hover: var(--forest-deep);
+    --btn-bg: var(--green);
+    --btn-fg: #fff;
+    --btn-hover: var(--green-deep);
     box-shadow: var(--shadow-button);
   }
   .btn-ghost {
@@ -115,14 +113,17 @@ const { href, variant, icon, track, place, newTab = false, size = 'md' } = Astro
   }
   .btn-plain {
     padding-inline: var(--space-3);
-    --btn-hover: var(--tint);
+    --btn-hover: transparent;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
   }
 
   /* On forest: the primary turns light, the ghost gets a light edge. */
   :global([data-tone='forest']) .btn-primary {
     --btn-bg: var(--on-forest);
     --btn-fg: var(--forest);
-    --btn-hover: var(--bone);
+    --btn-hover: var(--fix-soft);
     box-shadow: none;
   }
   :global([data-tone='forest']) .btn-ghost,

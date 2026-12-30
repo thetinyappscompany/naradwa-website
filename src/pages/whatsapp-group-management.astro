@@ -3,12 +3,11 @@
 // of your numbers in it (GroupList), the group is run from the inbox, work across many groups,
 // and why the official API route does not carry ordinary groups (facts-sheet.md section F).
 import Base from '../components/layout/Base.astro';
-import PicBox from '../components/home/PicBox.astro';
+import PicBox from '../components/ui/PicBox.astro';
 import GroupList from '../components/mock/GroupList.astro';
 import Card from '../components/ui/Card.astro';
 import Checks from '../components/ui/Checks.astro';
 import Closing from '../components/ui/Closing.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
 import Grid from '../components/ui/Grid.astro';
 import Note from '../components/ui/Note.astro';
 import PageHero from '../components/ui/PageHero.astro';
@@ -37,17 +36,15 @@ const PAGE = 'Customer groups';
   <Section id="intro">
     <PageHero
       page={PAGE}
-      label="Customer groups"
       lede="Every WhatsApp group your numbers are in becomes a team chat. Your team reads, replies and looks after the group from the inbox."
     >
-      <Fragment slot="title">Your customer groups, handled as a <em>team</em>.</Fragment>
+      <Fragment slot="title">Your customer groups, handled as a team.</Fragment>
     </PageHero>
   </Section>
 
-  <Section id="one-chat" tone="paper">
+  <Section id="one-chat" tone="soft">
     <Split weight="text">
-      <Eyebrow>One group, one chat</Eyebrow>
-      <h2>Two of your numbers in a group, still <em>one</em> chat.</h2>
+      <h2>Two of your numbers in a group, still one chat.</h2>
       <p class="lede">Your sales and support numbers are both in the Mehta Residence group. Your team sees it once.</p>
       <Checks
         items={[
@@ -66,8 +63,8 @@ const PAGE = 'Customer groups';
   </Section>
 
   <Section id="manage">
-    <SectionHead label="Manage the group" lede="Group housekeeping no longer waits for the phone in someone's drawer.">
-      Run the group from your <em>desk</em>.
+    <SectionHead lede="Group housekeeping no longer waits for the phone in someone's drawer.">
+      Run the group from your desk.
     </SectionHead>
     <div class="reveal">
       <Grid cols={2}>
@@ -99,9 +96,9 @@ const PAGE = 'Customer groups';
     </div>
   </Section>
 
-  <Section id="many-groups" tone="paper">
-    <SectionHead label="Many groups at once" lede="For firms that run a group per dealer, per site or per client.">
-      One job, many <em>groups</em>.
+  <Section id="many-groups" tone="soft">
+    <SectionHead lede="For firms that run a group per dealer, per site or per client.">
+      One job, many groups.
     </SectionHead>
     <div class="duo reveal">
       <div class="duo-item">
@@ -123,8 +120,8 @@ const PAGE = 'Customer groups';
 
   <Section id="why-not-api">
     <div class="why">
-      <SectionHead label="Groups and the official API">
-        Why the official API route cannot do <em>this</em>.
+      <SectionHead>
+        Why the official API route cannot do this.
       </SectionHead>
       <div class="why-body reveal">
         <p class="statement">
@@ -154,7 +151,7 @@ const PAGE = 'Customer groups';
   </Section>
 
   <Closing page={PAGE}>
-    <Fragment slot="title">Bring your customer groups <em>into one inbox</em>.</Fragment>
+    <Fragment slot="title">Bring your customer groups into one inbox.</Fragment>
   </Closing>
 </Base>
 
@@ -178,7 +175,7 @@ const PAGE = 'Customer groups';
   }
   .duo-item {
     padding-block-start: var(--space-5);
-    border-block-start: 2px solid var(--saf);
+    border-block-start: 2px solid var(--green);
   }
   .duo-item p {
     margin-block-start: var(--space-3);
@@ -190,7 +187,7 @@ const PAGE = 'Customer groups';
     max-inline-size: var(--measure);
   }
   .statement {
-    font-family: var(--font-serif);
+    font-family: var(--font-head);
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: 1.3;

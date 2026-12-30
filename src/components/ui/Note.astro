@@ -1,11 +1,11 @@
 ---
-// A quiet boxed aside (role="note", not a landmark). plain: a hairline box. saffron: a
-// saffron-soft ground with ink and ink-2 text (never saffron text). icon: a Phosphor name.
+// A quiet boxed aside (role="note", not a landmark). plain: a hairline box. yellow: a
+// note-yellow ground with ink text. icon: a Phosphor name.
 import Icon from './Icon.astro';
 
 interface Props {
   title?: string;
-  tone?: 'plain' | 'saffron';
+  tone?: 'plain' | 'yellow';
   icon?: string;
 }
 
@@ -51,8 +51,8 @@ const { title, tone = 'plain', icon } = Astro.props;
     margin-block-start: var(--space-2);
   }
 
-  .tone-saffron {
-    background: var(--saf-soft);
+  .tone-yellow {
+    background: var(--note);
     box-shadow: none;
   }
 
