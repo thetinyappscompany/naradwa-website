@@ -1,6 +1,6 @@
 ---
 title: WhatsApp inbox for logistics and freight teams
-h1: Shipper questions, shared by your *team*.
+h1: Shipper questions, shared by your team
 description: For freight forwarders, customs house agents and transporters, and their operations and documentation staff.
 metaDescription: A shared WhatsApp inbox for freight forwarders, customs house agents and transporters, so operations and documentation staff answer in one chat.
 waLabel: Logistics page

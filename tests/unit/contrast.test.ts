@@ -24,16 +24,24 @@ function ratio(fg: string, bg: string): number {
 }
 
 const pairs: [string, string][] = [
-  ['ink', 'bone'],
-  ['ink', 'paper'],
-  ['ink-2', 'bone'],
-  ['ink-2', 'paper'],
-  ['muted', 'bone'],
-  ['muted', 'paper'],
+  ['ink', 'page'],
+  ['ink', 'soft'],
+  ['ink-2', 'page'],
+  ['ink-2', 'soft'],
+  ['muted', 'page'],
+  ['muted', 'soft'],
   ['on-forest', 'forest'],
-  ['saf', 'forest'],
-  ['ink', 'saf'],
-  ['ink-2', 'saf-soft'],
+  ['on-forest-2', 'forest'],
+  ['mint', 'forest'],
+  ['ink', 'note'],
+  ['pain-ink', 'pain-soft'],
+  ['ink', 'pain-soft'],
+  ['fix-ink', 'fix-soft'],
+  ['ink', 'fix-soft'],
+  // White text on the button, on its hover and on the red bubble.
+  ['page', 'green'],
+  ['page', 'green-deep'],
+  ['page', 'pain'],
 ];
 
 test.each(pairs)('--%s on --%s reaches 4.5:1 for body text', (fg, bg) => {
@@ -43,8 +51,8 @@ test.each(pairs)('--%s on --%s reaches 4.5:1 for body text', (fg, bg) => {
 // A link's resting underline is drawn in one fixed colour, whatever the text colour around it,
 // so it must stand apart from both light surfaces as a non-text mark (3:1).
 test.each([
-  ['link-underline', 'bone'],
-  ['link-underline', 'paper'],
+  ['link-underline', 'page'],
+  ['link-underline', 'soft'],
   ['link-underline-on-forest', 'forest'],
 ])('--%s on --%s reaches 3:1', (fg, bg) => {
   expect(ratio(fg, bg)).toBeGreaterThanOrEqual(3);
@@ -74,22 +82,20 @@ function ratioHex(fg: string, bg: string): number {
   return (a + 0.05) / (b + 0.05);
 }
 
-// Steps' numerals (forest), the note title on saffron-soft (ink).
+// Steps' numerals and the checks (green).
 test.each([
-  ['forest', 'bone'],
-  ['forest', 'paper'],
-  ['ink', 'saf-soft'],
+  ['green', 'page'],
+  ['green', 'soft'],
 ] as [string, string][])('kit: --%s on --%s reaches 4.5:1', (fg, bg) => {
   expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5);
 });
 
-// Softened light text on forest: Eyebrow, step text, Note, Prose and Reviewed use 80%; the
-// closing card's line uses 78%.
-test.each([80, 78])('kit: --on-forest mixed %i%% into --forest reaches 4.5:1 on --forest', (p) => {
+// Softened light text on forest: step text, Note, Prose and Reviewed use 80%.
+test.each([80])('kit: --on-forest mixed %i%% into --forest reaches 4.5:1 on --forest', (p) => {
   expect(ratioHex(mix('on-forest', 'forest', p), hex('forest'))).toBeGreaterThanOrEqual(4.5);
 });
 
-// A link's resting underline inside a saffron note.
-test('kit: --link-underline on --saf-soft reaches 3:1', () => {
-  expect(ratioHex(hex('link-underline'), hex('saf-soft'))).toBeGreaterThanOrEqual(3);
+// A link's resting underline inside a yellow note.
+test('kit: --link-underline on --note reaches 3:1', () => {
+  expect(ratioHex(hex('link-underline'), hex('note'))).toBeGreaterThanOrEqual(3);
 });

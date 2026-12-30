@@ -29,9 +29,9 @@ const seen = new Date('2026-12-06');
   <Section id="talk">
     <PageHero
       page={page}
-      lede="Prices are not on this page yet. Tell us about your team and we will tell you what NaradWa costs."
+      lede="The price depends on two things, so send them to us on WhatsApp."
     >
-      <Fragment slot="title">Pricing: talk to us.</Fragment>
+      <Fragment slot="title">Tell us your team, we tell you the price</Fragment>
       <div slot="after" class="after">
         <TrustLines />
         <p class="lede">To see what you would be paying for, read <a href="/product/">what NaradWa does</a>.</p>
@@ -40,10 +40,8 @@ const seen = new Date('2026-12-06');
   </Section>
 
   <Section id="what-we-ask" tone="soft">
-    <SectionHead lede="Count both before you write to us.">
-      Two things help us quote.
-    </SectionHead>
-    <div class="reveal">
+    <SectionHead>The two things we ask</SectionHead>
+    <div>
       <Grid cols={2}>
         <Card tone="page">
           <h3>How big is your team?</h3>
@@ -58,14 +56,14 @@ const seen = new Date('2026-12-06');
   </Section>
 
   <Section id="fact">
-    <SectionHead>WhatsApp charges no <span class="nowrap">per-message</span> fee on this route.</SectionHead>
-    <div class="fact reveal">
+    <SectionHead>WhatsApp charges no <span class="nowrap">per-message</span> fee on this route</SectionHead>
+    <div class="fact">
       <p>
         WhatsApp's per-message prices belong to its Business Platform. NaradWa does not use that route: it links your
         number the way WhatsApp Web does. Read <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>
         before you decide.
       </p>
-      <p>This line is about WhatsApp's charges only. It says nothing about NaradWa's own price.</p>
+      <p>This is about WhatsApp's charges only, not NaradWa's own price.</p>
       <Sources
         level={3}
         title="Source for the Business Platform's prices"
@@ -88,9 +86,7 @@ const seen = new Date('2026-12-06');
     )
   }
 
-  <Closing page={page} line="Talk to us to get started.">
-    <Fragment slot="title">Send us your two answers.</Fragment>
-  </Closing>
+  <Closing page={page} title="Send us your two answers" line="We will reply with a price for your team." />
 </Base>
 
 <style>

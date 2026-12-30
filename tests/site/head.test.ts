@@ -16,7 +16,7 @@ test('the home page carries share tags with an absolute picture address', () => 
   expect(meta('meta[property="og:image"]')).toBe('https://naradwa.com/og/home.png');
   expect(meta('meta[property="og:title"]')).toBe(home.root.querySelector('title')?.text);
   expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
-  expect(meta('meta[name="theme-color"]')).toBe('#eef0e7');
+  expect(meta('meta[name="theme-color"]')).toBe('#ffffff');
 });
 test('the home page JSON-LD parses and names the organisation and the website', () => {
   const types = home.root

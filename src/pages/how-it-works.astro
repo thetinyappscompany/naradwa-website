@@ -4,7 +4,6 @@
 // who does what (founder's answer Q1).
 import Base from '../components/layout/Base.astro';
 import ScrollStory from '../components/mock/ScrollStory.astro';
-import Checks from '../components/ui/Checks.astro';
 import Closing from '../components/ui/Closing.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import QA from '../components/ui/QA.astro';
@@ -27,59 +26,41 @@ const PAGE = 'How it works';
   <!-- The story band is full width, so this section is drawn here rather than by Section. -->
   <section class="story-section" data-section="story" data-tone="page">
     <div class="wrap story-top">
-      <PageHero
-        page={PAGE}
-        lede="See who does what when a customer writes in, from the first message to a resolved chat."
-      >
-        <Fragment slot="title">Follow one message through your team.</Fragment>
+      <PageHero page={PAGE} lede="Meera Textiles asks about an order. Here is what your team does next.">
+        <Fragment slot="title">Follow one message through your team</Fragment>
       </PageHero>
-      <div class="story-head">
-        <SectionHead>Meera Textiles asks about her order.</SectionHead>
-      </div>
+      <h2 class="sr-only">One chat, five steps</h2>
     </div>
     <ScrollStory />
   </section>
 
   <Section id="getting-started">
-    <SectionHead lede="Your customers keep writing to the number they know. Only the way your team works changes.">
-      Four steps to a shared inbox.
-    </SectionHead>
-    <div class="reveal">
+    <SectionHead lede="Your customers keep writing to the number they know.">Four steps to start</SectionHead>
+    <div>
       <Steps
         items={[
-          { title: 'Talk to us to get started', text: 'Tell us about your team and how it works on WhatsApp today.' },
+          { title: 'Talk to us to get started', text: 'Tell us how your team works on WhatsApp today.' },
           {
             title: 'Scan a QR code',
             text: 'Use the phone that owns the number, the same way you link WhatsApp Web.',
           },
           {
             title: 'Add your team',
-            text: 'Sales sees sales. Support sees support. The owner sees everything.',
+            text: 'Each person gets a login, and sees only the chats you allow.',
           },
-          { title: 'Recent chats appear', text: 'The last 7 days of chats come in by default, then every new message as it arrives.' },
+          { title: 'Recent chats appear', text: 'The last 7 days come in by default, then every new message.' },
         ]}
       />
     </div>
   </Section>
 
   <Section id="what-you-need" tone="soft">
-    <SectionHead>One phone stays on duty.</SectionHead>
-    <div class="need reveal">
+    <SectionHead>What you need</SectionHead>
+    <div class="need">
       <div class="need-list">
-        <h3>On your side</h3>
-        <Checks
-          items={[
-            'A laptop or a phone for each person on the team.',
-          ]}
-        />
-        <p class="more">
-          What the link to WhatsApp means for your number:
-          <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>.
-        </p>
-        <p class="more">
-          Out of places under Linked devices? Read
-          <a href="/guides/whatsapp-business-more-than-4-devices/">what to do when you need more than four linked devices</a>.
-        </p>
+        <p class="lede">A laptop or a phone for each person on the team, and the phone that owns the number.</p>
+        <p class="more"><a href="/how-naradwa-connects/">How NaradWa connects to WhatsApp</a></p>
+        <p class="more"><a href="/guides/whatsapp-business-more-than-4-devices/">Need more than four linked devices?</a></p>
       </div>
       <QA items={[answer('phone-on'), answer('outage')]} />
     </div>
@@ -90,14 +71,7 @@ const PAGE = 'How it works';
 
 <style>
   .story-top {
-    padding-block: var(--section) var(--space-8);
-  }
-  .story-head {
-    margin-block-start: var(--section);
-  }
-  /* SectionHead leaves room before its content; here the forest band is that content. */
-  .story-head :global(> *:last-child) {
-    margin-block-end: 0;
+    padding-block: clamp(1.875rem, 1.3rem + 2.5vw, 3.5rem) var(--space-8);
   }
 
   .need {
@@ -110,11 +84,8 @@ const PAGE = 'How it works';
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     }
   }
-  .need-list h3 {
-    margin-block-end: var(--space-5);
-  }
   .more {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-4);
     color: var(--ink-2);
     max-inline-size: 30em;
   }

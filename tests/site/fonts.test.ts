@@ -1,4 +1,4 @@
-// The font licence (ITF Free Font License 2.0) forbids changing the files, so they ship whole.
+// The two fonts (Anek Latin and Geist, SIL OFL) ship exactly as they are kept in src/assets/fonts.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,15 +24,15 @@ const css = built
   .join('\n');
 const home = readFileSync(join(DIST, 'index.html'), 'utf8');
 
-test('every served font file is byte for byte one of the licensed files', () => {
+test('every served font file is byte for byte one of ours', () => {
   expect(fontFiles.length).toBeGreaterThan(0);
   for (const f of fontFiles) {
     expect(f.endsWith('.woff2'), f).toBe(true);
     expect(sourceHashes.has(sha(f)), `${f} was changed on the way to dist/`).toBe(true);
   }
 });
-test('the site serves at most six font files', () => {
-  expect(fontFiles.length).toBeLessThanOrEqual(6);
+test('the site serves at most two font files', () => {
+  expect(fontFiles.length).toBeLessThanOrEqual(2);
 });
 test('the home page preloads at most two fonts', () => {
   const preloads = home.match(/<link[^>]*rel="?preload"?[^>]*as="?font"?[^>]*>/g) ?? [];

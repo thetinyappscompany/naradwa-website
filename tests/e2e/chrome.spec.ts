@@ -33,7 +33,7 @@ test.describe('phone', () => {
     await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(sheet(page)).toBeVisible();
-    await expect(sheet(page).getByRole('link', { name: 'Product' })).toBeVisible();
+    await expect(sheet(page).getByRole('link', { name: 'Problems we solve' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(sheet(page)).toBeHidden();
     await expect(button).toHaveAttribute('aria-expanded', 'false');
@@ -154,7 +154,7 @@ test.describe('scripts off', () => {
     await expect(bar(page)).toBeHidden();
     await expect(menuButton(page)).toBeHidden();
     const footer = page.locator('footer');
-    for (const name of ['Product', 'How it works', 'Guides', 'Pricing', 'Contact', 'Privacy', 'Terms']) {
+    for (const name of ['Problems we solve', 'Product', 'How it works', 'Guides', 'Pricing', 'Contact', 'Privacy', 'Terms']) {
       await expect(footer.getByRole('link', { name, exact: true })).toHaveCount(1);
     }
   });

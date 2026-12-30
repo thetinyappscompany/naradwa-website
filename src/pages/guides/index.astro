@@ -31,19 +31,17 @@ const PAGE = 'Guides';
   <Section id="hero">
     <PageHero
       page={PAGE}
-      lede="For owners and team heads who run sales and service on WhatsApp. Each guide answers the question first."
+      lede="Each guide answers the question first."
     >
       <Fragment slot="title">Plain answers for teams on WhatsApp</Fragment>
     </PageHero>
   </Section>
 
   <Section id="list" tone="soft">
-    <SectionHead
-      lede="Facts are checked against WhatsApp's and Meta's own pages, with the date we checked them."
-    >
-      Start with the question you have
+    <SectionHead lede="Facts are checked against WhatsApp's and Meta's own pages, with the date we checked them.">
+      Start with your question
     </SectionHead>
-    <div class="reveal">
+    <div>
       <Grid cols={2} as="ul">
         {
           guides.map((g) => (

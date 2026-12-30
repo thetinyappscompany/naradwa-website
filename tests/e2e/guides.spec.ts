@@ -11,7 +11,7 @@ async function watchTrack(page: import('@playwright/test').Page) {
     window.addEventListener('nw:track', (e) => w.__track.push((e as CustomEvent).detail));
   });
 }
-/** Scrolls through the page so every reveal has played, then waits for every animation to end. */
+/** Scrolls through the page so everything is drawn, then waits for every animation to end. */
 async function settle(page: import('@playwright/test').Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;

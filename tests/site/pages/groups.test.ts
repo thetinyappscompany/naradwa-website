@@ -39,7 +39,9 @@ test('managing groups goes by role, and the other number is told in words', () =
   const main = squash(page().root.querySelector('main')!.text);
   expect(main).not.toContain('off for each person until');
   expect(main).toContain('Only people whose role allows it can manage groups.');
-  expect(squash(page().root.querySelector('[data-section="one-chat"]')!.text)).not.toContain('+1');
+  // The words only: a small script of the picture box sits in the section too.
+  const words = page().root.querySelector('[data-section="one-chat"]')!.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  expect(squash(words)).not.toContain('+1');
 });
 
 test('nothing suggests a tool makes a number safe', () => {

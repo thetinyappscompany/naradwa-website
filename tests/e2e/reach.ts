@@ -3,7 +3,7 @@ import { expect, type Page } from '@playwright/test';
 /** The narrowest phone with the reader's text at twice its size, or at another percentage of it. */
 export async function bigText(page: Page, path: string, percent = 200) {
   await page.setViewportSize({ width: 320, height: 640 });
-  // Reduced motion: every part is drawn at once in its finished state (no reveal still waiting to
+  // Reduced motion: every part is drawn at once in its finished state (nothing still waiting to
   // fade in), so every part is checked.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   // The text size goes into the page's own HTML, so it holds with scripts off too.

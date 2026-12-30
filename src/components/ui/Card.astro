@@ -1,8 +1,7 @@
 ---
-// A flat card: hairline edge, card corners, no tray. With href the whole card is one link,
-// with an arrow at its foot; it lifts a few pixels on hover. Put a soft card on a white
+// A flat card: card corners, no tray. With href the whole card is one link; it lifts a few
+// pixels on hover. Put a soft card on a white
 // section and a page (white) card on a soft section, so the two surfaces differ.
-import Icon from './Icon.astro';
 
 interface Props {
   href?: string;
@@ -19,17 +18,11 @@ const cls = ['card', `tone-${tone}`, { linked: href }];
     Tag === 'div' ? (
       <a class:list={cls} href={href} data-card data-tone={tone}>
         <slot />
-        <span class="go">
-          <Icon name="arrow-right" size={20} />
-        </span>
       </a>
     ) : (
       <Tag class="card-cell">
         <a class:list={cls} href={href} data-card data-tone={tone}>
           <slot />
-          <span class="go">
-            <Icon name="arrow-right" size={20} />
-          </span>
         </a>
       </Tag>
     )
@@ -56,7 +49,6 @@ const cls = ['card', `tone-${tone}`, { linked: href }];
        24 px at 320 px, so at normal text the padding is unchanged; at 200% text it caps there. */
     padding: var(--space-5) min(var(--space-5), 7.5vw);
     border-radius: var(--radius-card);
-    box-shadow: inset 0 0 0 1px var(--line);
     color: var(--ink);
     list-style: none;
   }
@@ -103,27 +95,12 @@ const cls = ['card', `tone-${tone}`, { linked: href }];
   .linked {
     isolation: isolate;
   }
-  .go {
-    display: flex;
-    margin-block-start: auto;
-    padding-block-start: var(--space-2);
-    color: var(--forest);
-  }
-  .tone-forest .go {
-    color: var(--mint);
-  }
-  .go :global(.icon) {
-    transition: transform var(--dur) var(--ease);
-  }
   @media (hover: hover) {
     .linked:hover {
       transform: translateY(calc(var(--space-1) * -1));
     }
     .linked:hover::after {
       opacity: 1;
-    }
-    .linked:hover .go :global(.icon) {
-      transform: translateX(var(--space-1));
     }
   }
   .linked:active {
@@ -142,13 +119,11 @@ const cls = ['card', `tone-${tone}`, { linked: href }];
 
   @media (prefers-reduced-motion: reduce) {
     .linked,
-    .linked::after,
-    .go :global(.icon) {
+    .linked::after {
       transition: none;
     }
     .linked:hover,
-    .linked:active,
-    .linked:hover .go :global(.icon) {
+    .linked:active {
       transform: none;
     }
   }

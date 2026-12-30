@@ -24,13 +24,12 @@ const count = (s: string, re: RegExp) => (s.match(new RegExp(re.source, 'g' + re
 
 test('/integrations/ ERPNext heading says only what sits beside the chat (R43)', () => {
   const h2 = page().root.querySelector('[data-section="erpnext"] h2')!.text.replace(/\s+/g, ' ').trim();
-  expect(h2).toBe('What the customer owes, beside the chat.');
+  expect(h2).toBe('ERPNext: what the customer owes, beside the chat');
   expect(page().text).not.toMatch(/Orders[^.]*beside the chat/);
 });
 
 test('/integrations/ claims no more than chapter 10 about statuses', () => {
   expect(page().text).not.toContain('never out of date');
-  expect(page().text).toContain('each time the panel is drawn');
 });
 
 test('/integrations/ says each fact once', () => {
@@ -45,9 +44,8 @@ test('/integrations/ says what 0.14.0 does: roles, messages to the customer, sam
   // Where the work is done is told once for tickets and once for leads, in the two ledes.
   expect(count(text, /in Helpdesk or in NaradWa/)).toBe(1);
   expect(count(text, /in CRM or in NaradWa/)).toBe(1);
-  expect(text).toContain('CRM changes only when someone on your team changes it.');
   expect(text).not.toMatch(/NaradWa's CRM screen|inside NaradWa/);
-  expect(text).toContain("Each person's role decides who may look inside tickets, leads and deals. Opening an ERPNext record still needs an ERPNext login.");
+  expect(text).toContain('Their role decides who may look inside one.');
   expect(count(text, /rating from 1 to 5/)).toBe(1);
   expect(text).toContain('Helpdesk, CRM and ERPNext connect when those apps run on the same set-up as NaradWa, so talk to us first if any of them runs somewhere else.');
   expect(text).not.toMatch(/same site as/);

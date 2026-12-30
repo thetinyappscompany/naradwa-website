@@ -13,14 +13,14 @@ report instead of copying it.
 ```astro
 <Base title="…" description="…" path="/product/" page="Product">
   <Section id="hero">
-    <PageHero page="Product" label="…" lede="…">
-      <Fragment slot="title">Every customer chat has an <em>owner</em>.</Fragment>
+    <PageHero page="Product" lede="…">
+      <Fragment slot="title">Every customer chat has an owner.</Fragment>
       <!-- optional picture or mock-up here -->
     </PageHero>
   </Section>
 
-  <Section id="how" tone="paper">
-    <SectionHead label="How it works" lede="…">From first message to <em>resolved</em></SectionHead>
+  <Section id="how" tone="soft">
+    <SectionHead lede="…">From first message to resolved</SectionHead>
     <Steps items={[…]} />
   </Section>
 
@@ -38,38 +38,25 @@ report instead of copying it.
 - `Base` → a first `Section` holding `PageHero` → more `Section`s, each opening with
   `SectionHead` → `Closing` last.
 - The `id` of each `Section` (it becomes `data-section`) comes from your page's brief.
-- Sections alternate `bone` (the default) and `paper` where it helps the eye find the next band.
-- `forest` is kept for one band at most per page, plus the closing card.
+- Sections alternate `page` (white, the default) and `soft` where it helps the eye find the next band.
+- `forest` is kept for one band at most per page, plus the closing band.
 - A page has exactly one `h1` (the one inside `PageHero`). Section headings are `h2`; headings
   inside cards and steps are `h3`.
-- To fade a block up as it scrolls in, wrap it: `<div class="reveal">…</div>`. Never on the hero.
-- Headlines take emphasis with `<em>`; it draws Zodiak's real italic.
+- Sections do not fade in as you scroll. One arrival plays once, on the hero.
+- Headlines have no accent word, and no small label above them.
 
 ---
 
-## Eyebrow
-
-The small label above a headline, after a short saffron dash. `PageHero` and `SectionHead`
-already draw it from their `label` prop, so you rarely use it on its own.
-
-- Props: none. Slot: the label text.
-- Readable on bone, paper and forest.
-
-```astro
-<Eyebrow>Who it's for</Eyebrow>
-```
-
-Not for: a heading, a tag on a card, or anything longer than a few words.
-
 ## PageHero
 
-The opening of a page: label, the page's one `h1`, the line under it, the two buttons
+The opening of a page: the page's one `h1`, the line under it, the two buttons
 (`Chat on WhatsApp`, `Book a demo`), and anything you put under the buttons.
 
 - Props: `page: string` (the page's short name, used in the WhatsApp message and click counts;
-  pass the same value to `Base`, `PageHero`, `Closing` and any `CtaPair` on the page), `label?: string`, `lede?: string` (at most 20 words),
+  pass the same value to `Base`, `PageHero`, `Closing` and any `CtaPair` on the page),
+  `lede?: string` (at most 20 words),
   `place?: string = 'hero'`, `cta?: boolean = true` (false hides the buttons).
-- Slots: `title` (required: the inside of the `h1`, may hold `<em>`), default (optional picture
+- Slots: `title` (required: the inside of the `h1`, may hold ``), default (optional picture
   or mock-up), `after` (optional, under the buttons).
 - With a picture it is two columns from 980 px, picture second; below that the picture stacks
   under the buttons and stops at 36rem wide.
@@ -83,8 +70,8 @@ like this):
 ```astro
 <Base title="Pricing" description="…" path="/pricing/" page="Pricing">
   <Section id="hero">
-    <PageHero page="Pricing" label="Pricing" lede="Talk to us to get started.">
-      <Fragment slot="title">Simple plans for <em>growing</em> teams</Fragment>
+    <PageHero page="Pricing" lede="Talk to us to get started.">
+      <Fragment slot="title">Simple plans for growing teams</Fragment>
       <p slot="after">Every plan includes the shared inbox and private notes.</p>
     </PageHero>
   </Section>
@@ -97,15 +84,15 @@ Not for: any section but the first. Use it once per page.
 
 ## SectionHead
 
-How every section after the hero opens: label, `h2`, the line under it, then the room before
+How every section after the hero opens: `h2`, the line under it, then the room before
 the content.
 
-- Props: `label?: string`, `lede?: string` (at most 20 words).
-- Slot: default, the inside of the `h2` (may hold `<em>`).
+- Props: `lede?: string` (at most 20 words).
+- Slot: default, the inside of the `h2` (may hold ``).
 
 ```astro
-<SectionHead label="How it works" lede="Four steps your team already knows.">
-  From first message to <em>resolved</em>
+<SectionHead lede="Four steps your team already knows.">
+  From first message to resolved
 </SectionHead>
 ```
 
@@ -119,15 +106,15 @@ Words beside a picture. Two columns from 980 px; one column below, words first.
 - Props: `flip?: boolean = false` (picture first, on wide screens only), `weight?: 'even' |
   'text' | 'visual' = 'even'` (which column is wider), `align?: 'start' | 'center' = 'center'`.
 - Slots: default (the words), `visual` (the picture or mock-up).
-- In the words slot, write the blocks straight in: an optional `<Eyebrow>`, an `h2`, a
+- In the words slot, write the blocks straight in: an `h2`, a
   `p class="lede"`, then anything else (`Checks`, a `p`, a `CtaPair`). `Split` spaces them for
-  you with the same rhythm as `SectionHead`: label to `h2` 16 px, `h2` to the line under it 16
+  you with the same rhythm as `SectionHead`: `h2` to the line under it 16
   to 24 px, then 32 px before each further block. Add no margins of your own, and do not wrap
   the blocks in an extra `div` (the spacing is set between the slot's direct children).
 
 ```astro
 <Split weight="text">
-  <h2>When a salesperson leaves, the <em>chats stay</em>.</h2>
+  <h2>When a salesperson leaves, the chats stay.</h2>
   <p class="lede">Every conversation lives in your company's own NaradWa.</p>
   <Checks items={['New staff read the full history before they reply.']} />
   <Tray slot="visual">…</Tray>
@@ -138,7 +125,7 @@ Not for: two blocks of words side by side (use `Grid cols={2}`).
 
 ## Steps
 
-Numbered steps with large Zodiak numerals. A real ordered list (`ol[data-steps]`); each step's
+Numbered steps with large green numerals. A real ordered list (`ol[data-steps]`); each step's
 title is an `h3`.
 
 - Props: `items: { title: string; text?: string }[]`. Slots: none.
@@ -157,8 +144,8 @@ Not for: a list whose order does not matter (use `Checks`), or more than six ite
 
 ## Checks
 
-A short list of plain facts with a check before each (`ul[data-checks]`). Forest checks on light
-surfaces, saffron checks on forest.
+A short list of plain facts with a check before each (`ul[data-checks]`). Green checks on light
+surfaces, mint checks on forest.
 
 - Props: `items: string[]`. Slots: none. Plain text only, one sentence per line.
 
@@ -170,20 +157,20 @@ Not for: lines that need links or bold words (use `Prose`), or long paragraphs.
 
 ## Card
 
-A flat card: hairline edge, card corners, no tray.
+A flat card: card corners, no tray.
 
-- Props: `href?: string`, `tone?: 'paper' | 'bone' | 'forest' = 'paper'`, `as?: 'div' |
+- Props: `href?: string`, `tone?: 'soft' | 'page' | 'forest' = 'soft'`, `as?: 'div' |
   'article' | 'li' = 'div'`. Slot: default (usually an `h3` and a `p`).
-- With `href` the whole card is one link (`a[data-card]`), with an arrow at its foot, a visible
-  focus ring, and a small lift on hover. Never put another link or button inside a linked card.
-- Choose the tone against the section: a `paper` card on a bone section, a `bone` card on a
-  paper section. `forest` turns the text over (`data-tone="forest"`); use it for one card at most.
+- With `href` the whole card is one link (`a[data-card]`), with a visible
+  focus ring and a small lift on hover. Never put another link or button inside a linked card.
+- Choose the tone against the section: a `soft` card on a white section, a `page` (white) card on a
+  soft section. `forest` turns the text over (`data-tone="forest"`); use it for one card at most.
 - Departure from the brief to note: with `href` and `as="li"` (or `"article"`), the `li` is a
   plain cell and the `a` inside it is the card. With `as="div"` the `a` itself is the card.
 
 ```astro
 <Grid as="ul">
-  <Card as="li" tone="bone" href="/for/textile-traders/">
+  <Card as="li" tone="page" href="/for/textile-traders/">
     <h3>Textile traders</h3>
     <p>Order questions, LR copies and payment reminders, each with an owner.</p>
   </Card>
@@ -213,13 +200,13 @@ Not for: steps (use `Steps`), or a picture beside words (use `Split`).
 
 A quiet boxed aside (`role="note"`, not a landmark).
 
-- Props: `title?: string`, `tone?: 'plain' | 'saffron' = 'plain'`, `icon?: string` (a Phosphor
+- Props: `title?: string`, `tone?: 'plain' | 'yellow' = 'plain'`, `icon?: string` (a Phosphor
   regular icon name, for example `info` or `lock-simple`). Slot: default (one or two short `p`).
-- `plain` is a hairline box and works on bone, paper and forest. `saffron` is a saffron-soft
+- `plain` is a hairline box and works on every surface. `yellow` is a note-yellow
   ground with ink text; use it for the one thing a reader must not miss, at most once a page.
 
 ```astro
-<Note title="Your number stays the same" tone="saffron" icon="info">
+<Note title="Your number stays the same" tone="yellow" icon="info">
   <p>Customers keep writing to the WhatsApp number they already know.</p>
 </Note>
 ```
@@ -291,23 +278,18 @@ Not for: a publish date or a news date.
 
 ## Closing
 
-The last section of every page: the forest card with a big serif line and the two buttons
-(stacked on the right on wide screens, under the words on smaller ones). It is a whole
+The last section of every page: a forest band with a centred line and the one main button.
+It is a whole
 `Section` (`data-section="closing"`), which also tells the phone bar to step aside.
 
-- Props: `page: string`, `title?: string = 'See it on your own number.'`,
-  `line?: string = 'Message us on WhatsApp and we will show you the inbox running.'`,
-  `place?: string = 'closing'`.
-- Slot: `title` (optional, replaces the prop when the heading needs `<em>`).
+- Props: `page: string`, `title?: string`, `line?: string`, `place?: string = 'closing'`,
+  `tone?: 'forest' | 'page' = 'forest'` (`page` is the white one Home uses, after its forest band).
+- Slots: none.
 - Do not wrap it in a `Section`, and do not add a section with `id="closing"` yourself.
-- It must come straight after another `Section`, and it is always the last thing in `main`
-  (nothing after it). The card pulls itself up by half a section to close the double gap
-  between two sections' padding; anywhere else that pull would be wrong.
+- It is always the last thing in `main`.
 
 ```astro
-<Closing page="Pricing">
-  <Fragment slot="title">Ask us <em>anything</em>.</Fragment>
-</Closing>
+<Closing page="Pricing" title="Ask us anything" />
 ```
 
 Not for: anywhere but the end of a page. Use it once per page.

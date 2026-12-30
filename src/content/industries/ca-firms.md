@@ -1,6 +1,6 @@
 ---
 title: WhatsApp inbox for CA and tax firms
-h1: Chase every client's papers from *one inbox*.
+h1: Chase every client's papers from one inbox
 description: For CA, tax and compliance firms whose clients send documents and questions on the firm's WhatsApp number.
 waLabel: CA firms page
 who: CA firms

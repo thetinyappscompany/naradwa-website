@@ -34,25 +34,19 @@ const PAGE = 'Customer groups';
   ]}
 >
   <Section id="intro">
-    <PageHero
-      page={PAGE}
-      lede="Every WhatsApp group your numbers are in becomes a team chat. Your team reads, replies and looks after the group from the inbox."
-    >
-      <Fragment slot="title">Your customer groups, handled as a team.</Fragment>
+    <PageHero page={PAGE} lede="Every WhatsApp group your numbers are in becomes a team chat, with one person in charge.">
+      <Fragment slot="title">Your customer groups, handled as a team</Fragment>
     </PageHero>
   </Section>
 
   <Section id="one-chat" tone="soft">
     <Split weight="text">
-      <h2>Two of your numbers in a group, still one chat.</h2>
+      <h2>Two of your numbers in a group, still one chat</h2>
       <p class="lede">Your sales and support numbers are both in the Mehta Residence group. Your team sees it once.</p>
       <Checks
         items={[
-          'Each group has one owner, one status and one waiting clock, like any other chat.',
-          'The chat shows the number you reply as, and says how many more of yours are in the group.',
           'Reply as lets you choose which number sends, so price questions go from Sales and installation from Support.',
           'Every reply shows the number and the teammate, for example Sales · Asha.',
-          'Tag one member with @, or everyone with @all, from the reply box.',
           "Answer a group message in that person's own chat, when the reply is not for everyone.",
         ]}
       />
@@ -63,56 +57,46 @@ const PAGE = 'Customer groups';
   </Section>
 
   <Section id="manage">
-    <SectionHead lede="Group housekeeping no longer waits for the phone in someone's drawer.">
-      Run the group from your desk.
-    </SectionHead>
-    <div class="reveal">
-      <Grid cols={2}>
+    <SectionHead>Run the group from your desk</SectionHead>
+    <div>
+      <Grid cols={3}>
         <Card>
           <h3>Members</h3>
-          <p>Add people, remove someone who has left, make a person admin or take it away.</p>
-        </Card>
-        <Card>
-          <h3>Name and picture</h3>
-          <p>Rename the group, change its description, and change or remove its picture.</p>
+          <p>Add people, remove someone who has left, or make a person admin.</p>
         </Card>
         <Card>
           <h3>Who can do what</h3>
-          <p>Choose whether only admins can send messages, and whether only admins can edit the group's details.</p>
+          <p>Choose whether only admins can send messages.</p>
         </Card>
         <Card>
           <h3>Invite link</h3>
-          <p>Copy the link, reset it, or send it to one person when they cannot be added directly.</p>
+          <p>Copy it, reset it, or send it to one person.</p>
         </Card>
       </Grid>
     </div>
-    <div class="note reveal">
+    <div class="note">
       <Note title="Only the people you trust" icon="lock-simple">
         <p>
-          Only people whose role allows it can manage groups. The Agent role does not, unless an admin changes that. Your
-          number must be an admin of the group, and every change shows in the chat with the name of the teammate who made it.
+          Only people whose role allows it can manage groups. Your number must be an admin of the group, and every change
+          shows in the chat with the teammate's name.
         </p>
       </Note>
     </div>
   </Section>
 
   <Section id="many-groups" tone="soft">
-    <SectionHead lede="For firms that run a group per dealer, per site or per client.">
-      One job, many groups.
-    </SectionHead>
-    <div class="duo reveal">
+    <SectionHead>One job, many groups</SectionHead>
+    <div class="duo">
       <div class="duo-item">
         <h3>One person into many groups</h3>
         <p>
-          A new site engineer joins. Tick the eight project groups, press add, and close the window. NaradWa adds them one
-          group at a time, and tells you how many groups it reached.
+          A new site engineer joins. Tick the eight project groups and press add. NaradWa tells you how many it reached.
         </p>
       </div>
       <div class="duo-item">
         <h3>One message to many groups</h3>
         <p>
-          A new price list goes to the dealer groups you choose, up to 25 at a time, each from one of your numbers in that
-          group. NaradWa spaces the messages out, and you keep a record of which groups got it.
+          Send a new price list to the dealer groups you choose, up to 25 at a time. NaradWa spaces the messages out.
         </p>
       </div>
     </div>
@@ -121,17 +105,16 @@ const PAGE = 'Customer groups';
   <Section id="why-not-api">
     <div class="why">
       <SectionHead>
-        Why the official API route cannot do this.
+        Why the official API route cannot do this
       </SectionHead>
-      <div class="why-body reveal">
+      <div class="why-body">
         <p class="statement">
           As of December 2026, the official API only supports small invite-only groups (up to 8 people) that the business
           creates. It cannot be added into your existing customer groups.
         </p>
         <p class="why-line">
-          NaradWa links your number the way WhatsApp Web does, so it works in the groups you already have. What that link
-          means for your number is on our page about <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>.
-          New to handling groups together? Read
+          NaradWa links your number the way WhatsApp Web does, so it works in the groups you already have. Read
+          <a href="/how-naradwa-connects/">what that link means for your number</a>, or
           <a href="/guides/manage-whatsapp-groups-as-a-team/">how to manage customer WhatsApp groups as a team</a>.
         </p>
         <div class="src">
@@ -150,9 +133,7 @@ const PAGE = 'Customer groups';
     </div>
   </Section>
 
-  <Closing page={PAGE}>
-    <Fragment slot="title">Bring your customer groups into one inbox.</Fragment>
-  </Closing>
+  <Closing page={PAGE} title="Bring your customer groups into one inbox" />
 </Base>
 
 <style>

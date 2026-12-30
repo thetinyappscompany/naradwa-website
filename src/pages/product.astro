@@ -1,5 +1,5 @@
 ---
-// The Product page: one customer chat followed through a team's day, on real screenshots of
+// The Product page: what is in NaradWa, a short line for each part, on real screenshots of
 // NaradWa from a demo that holds made-up people only: stills of 0.16.0 recordings, and two pictures
 // taken earlier by scripts/shots.mjs that still match (chat-note.png, numbers.png).
 // Every product claim here has its row in docs/claims/product.md.
@@ -13,7 +13,7 @@ import Section from '../components/ui/Section.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import Shot from '../components/ui/Shot.astro';
 import Split from '../components/ui/Split.astro';
-import Steps from '../components/ui/Steps.astro';
+import { TRADES } from '../data/nav';
 import { breadcrumbJsonLd, softwareJsonLd } from '../lib/seo';
 
 import inbox from '../assets/shots/inbox.png';
@@ -28,17 +28,14 @@ const page = 'Product';
 
 <Base
   title="Product tour"
-  description="Follow one customer chat through NaradWa: the shared inbox, owners, private notes, saved replies, groups, routine messages and the phone app."
+  description="See the NaradWa screens: the shared WhatsApp inbox, private notes, customer groups, roles, routine messages and the phone view."
   path="/product/"
   page={page}
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Product tour', path: '/product/' }]), softwareJsonLd()]}
 >
   <Section id="intro">
-    <PageHero
-      page={page}
-      lede="Follow one customer chat through your team's day, on the real NaradWa screens."
-    >
-      <Fragment slot="title">From first message to resolved.</Fragment>
+    <PageHero page={page} lede="Every customer chat in one place, on the real NaradWa screens.">
+      <Fragment slot="title">One inbox for your whole team</Fragment>
     </PageHero>
     <div class="hero-shot">
       <Shot
@@ -51,67 +48,10 @@ const page = 'Product';
     </div>
   </Section>
 
-  <Section id="arrives" tone="soft">
-    <SectionHead
-      lede="Aakash Shah asks if his order is ready for dispatch. The message lands in the shared inbox, not on one handset."
-    >
-      A customer writes. The whole team sees it.
-    </SectionHead>
-    <div class="reveal">
-      <Steps
-        items={[
-          {
-            title: 'It opens under its number',
-            text: 'The chat carries the name of the number it came to, Sales or Support, so everyone knows which line the customer used.',
-          },
-          {
-            title: 'The waiting clock starts',
-            text: "If Aakash waits past your limit, the chat's owner gets a waiting alert. Then the row shows the wait: 12 minutes, later 2 hours.",
-          },
-          {
-            title: 'The team is told',
-            text: 'A phone alert goes to the people who can see the chat, even when NaradWa is closed.',
-          },
-        ]}
-      />
-    </div>
-  </Section>
-
-  <Section id="owner">
-    <SectionHead lede="Assign the chat, so the team knows who will reply.">
-      One name on every chat.
-    </SectionHead>
-    <div class="reveal">
-      <Grid cols={2}>
-        <Card>
-          <h3>Assign it</h3>
-          <p>
-            Take the chat yourself, or give it to Priya in accounts. Being given a chat lets her see it, even if she
-            does not work that number. Everyone sees whose it is.
-          </p>
-        </Card>
-        <Card>
-          <h3>Bring in a teammate</h3>
-          <p>
-            Need Imran's help without handing the chat over? Bring him in. He can read and reply in this one chat,
-            and it stays yours.
-          </p>
-        </Card>
-      </Grid>
-    </div>
-  </Section>
-
   <Section id="private" tone="soft">
     <Split weight="even">
-      <h2>Talk it over inside the chat.</h2>
-      <p class="lede">A private note sits in Aakash's chat with the messages. Only your team sees it.</p>
-      <Checks
-        items={[
-          'A private note never goes to WhatsApp, so the customer never sees it.',
-          'Type @ in a note and pick a teammate. They get an alert and find the note in the chat.',
-          'A note is not a reply, so the customer still counts as waiting.',
-        ]}
-      />
+      <h2>Talk it over inside the chat</h2>
+      <p class="lede">Write a private note, type @ and pick a teammate. They get an alert, and the customer sees nothing.</p>
       <Shot
         slot="visual"
         src={chatNote}
@@ -120,58 +60,47 @@ const page = 'Product';
     </Split>
   </Section>
 
-  <Section id="reply" narrow>
-    <SectionHead
-      lede="Type / in the reply box and pick a saved reply. The customer's first name fills itself in."
-    >
-      Your best answer, one key away.
-    </SectionHead>
-    <div class="reveal stack">
-      <Checks
-        items={[
-          'The words drop into the box, and you can change them before you press Send.',
-          'A saved reply can carry a file, such as your price list.',
-          'Writing late in the evening? Use Send later and pick Tomorrow morning. It goes at 10.',
-        ]}
-      />
-    </div>
+  <Section id="daily">
+    <SectionHead>Made for a busy day</SectionHead>
+    <Grid cols={2}>
+      <Card>
+        <h3>Saved replies</h3>
+        <p>Type / and pick one. The customer's first name fills itself in, and it can carry a file such as your price list.</p>
+      </Card>
+      <Card>
+        <h3>Send later</h3>
+        <p>Writing late in the evening? Pick Tomorrow morning. It goes at 10.</p>
+      </Card>
+      <Card>
+        <h3>Bring in a teammate</h3>
+        <p>Someone can read and reply in one chat without taking it over.</p>
+      </Card>
+      <Card>
+        <h3>Resolved, until they write again</h3>
+        <p>A finished chat leaves the open list. If the customer writes again, it opens again by itself.</p>
+      </Card>
+    </Grid>
+    <p class="more"><a href="/how-it-works/">Follow one message from start to finish</a></p>
   </Section>
 
-  <Section id="resolved" tone="soft" narrow>
-    <SectionHead
-      lede="Mark the chat Resolved. It leaves the open list, its flags clear and the waiting clock stops."
-    >
-      Done, until the customer writes again.
-    </SectionHead>
-    <div class="reveal stack">
-      <Checks
-        items={[
-          'If Aakash writes again, the chat opens again by itself.',
-          'Pending says you are waiting on something. Snooze puts a chat away until a time you choose.',
-        ]}
+  <Section id="groups" tone="soft">
+    <Split flip weight="even">
+      <h2>One group, one chat</h2>
+      <p class="lede">When Sales and Support are both in a customer's group, NaradWa shows it once. Reply as either number.</p>
+      <p>More on <a href="/whatsapp-group-management/">WhatsApp group management for teams</a>.</p>
+      <Shot
+        slot="visual"
+        src={groupReplyAs}
+        alt="The Pune Distributors group, with Sales and Support both in it. The Reply as menu is open above the reply box, offering Sales or Support, each with its phone number, and says the choice is remembered for this group. Beside it, the chat's details list both numbers and count five members."
       />
-      <p class="aside">
-        Need a ticket or a lead? Make it from the chat. See
-        <a href="/integrations/">how NaradWa works with your CRM, Helpdesk and ERPNext</a>.
-      </p>
-    </div>
+    </Split>
   </Section>
 
   <Section id="look-back">
-    <Split flip weight="even">
-      <h2>See what is waiting, and look back.</h2>
-      <p class="lede">
-        The Today tab in Insights counts your open tasks and your chats: assigned to you, unread, waiting for a reply,
-        not yet assigned. Tap a tile and the inbox opens on that list.
-      </p>
-      <p>
-        Admins and managers also see how long customers usually wait for a reply, and which hours of the week are slow.
-        One table shows each teammate's open chats, answered requests and usual reply time, and they can export it.
-      </p>
-      <p>
-        Every chat keeps a trail of who assigned it, who resolved it and when a waiting alert went out.
-        Search finds people, messages and files across the chats you can see. One more search looks inside a single chat.
-      </p>
+    <Split weight="even">
+      <h2>See how the day is going</h2>
+      <p class="lede">Insights counts the chats that are unread, waiting for a reply or not yet assigned. Tap one to open that list.</p>
+      <p>Admins and managers also see how long customers usually wait for a reply, and each teammate's open chats.</p>
       <Shot
         slot="visual"
         src={insights}
@@ -180,20 +109,22 @@ const page = 'Product';
     </Split>
   </Section>
 
-  <Section id="numbers" tone="soft">
-    <Split weight="text">
-      <h2>Keep your numbers. Scan and start.</h2>
-      <p class="lede">Link each WhatsApp number by scanning a QR code with its phone, as you would for WhatsApp Web.</p>
-      <Checks
-        items={[
-          'Choose how much past history comes in: 7, 30 or 90 days.',
-          'See at a glance whether each number is connected, and how busy it was today.',
-          'Decide who on the team may use each number.',
-        ]}
-      />
+  <Section id="team" tone="forest">
+    <SectionHead lede="The owner sees everything.">Sales sees sales. Support sees support.</SectionHead>
+    <Checks
+      items={[
+        'Give each person a role: Admin, Manager, Agent or Moderator, or make your own.',
+        'Choose who may use each WhatsApp number.',
+      ]}
+    />
+  </Section>
+
+  <Section id="numbers">
+    <Split flip weight="text">
+      <h2>All your numbers together</h2>
+      <p class="lede">Link each one by scanning a QR code with its phone. See at a glance whether it is connected.</p>
       <p>
-        Read <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>, and what it means for your
-        number. Still comparing? See
+        Read <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>, or
         <a href="/guides/whatsapp-business-multiple-users/">how several people can use one WhatsApp Business number</a>.
       </p>
       <Shot
@@ -204,84 +135,40 @@ const page = 'Product';
     </Split>
   </Section>
 
-  <Section id="groups">
-    <Split flip weight="even">
-      <h2>One group, one chat.</h2>
-      <p class="lede">When Sales and Support are both in a customer's group, NaradWa shows it once. Reply as either number.</p>
-      <p>
-        Manage members and group settings, add one person to many groups, and send one message to many groups. More
-        on <a href="/whatsapp-group-management/">WhatsApp group management for teams</a>.
-      </p>
-      <Shot
-        slot="visual"
-        src={groupReplyAs}
-        alt="The Pune Distributors group, with Sales and Support both in it. The Reply as menu is open above the reply box, offering Sales or Support, each with its phone number, and says the choice is remembered for this group. Beside it, the chat's details list both numbers and count five members."
-      />
-    </Split>
+  <Section id="routine" tone="soft">
+    <SectionHead lede="They go out paced, and one switch pauses them all.">Let routine messages send themselves</SectionHead>
+    <Grid cols={2}>
+      <Card tone="page">
+        <h3>Rules</h3>
+        <p>Assign new chats in turn, answer a keyword, or flag a message that says refund.</p>
+      </Card>
+      <Card tone="page">
+        <h3>Out-of-hours replies</h3>
+        <p>Closed on Sunday? The customer is told when you open again.</p>
+      </Card>
+      <Card tone="page">
+        <h3>Updates to your customers</h3>
+        <p>
+          One message to many customers you choose. NaradWa keeps to a daily limit and by default stays quiet at night. It
+          is not for cold lists.
+        </p>
+      </Card>
+      <Card tone="page">
+        <h3>Alerts from your records</h3>
+        <p>
+          Invoice due or order shipped: the message goes out from the record itself. See
+          <a href="/integrations/">how NaradWa works with your CRM, Helpdesk and ERPNext</a>.
+        </p>
+      </Card>
+    </Grid>
   </Section>
 
-  <Section id="team" tone="forest">
-    <SectionHead lede="The owner sees everything.">
-      Sales sees sales. Support sees support.
-    </SectionHead>
-    <div class="reveal stack">
-      <Checks
-        items={[
-          'Give each person a role: Admin, Manager, Agent or Moderator, or make your own.',
-          'An admin, or a role given that right, can hide a chat nobody needs to see. It comes back when the customer writes.',
-          'Only an admin can erase a hidden chat for good.',
-        ]}
-      />
-    </div>
-  </Section>
-
-  <Section id="routine">
-    <SectionHead
-      lede="Rules handle the routine and people handle the rest. One switch pauses every automatic message."
-    >
-      Routine messages go out paced.
-    </SectionHead>
-    <div class="reveal">
-      <Grid cols={2}>
-        <Card>
-          <h3>Rules</h3>
-          <p>
-            Assign new chats in turn, answer a keyword, flag a message that says refund, or tell someone when a
-            customer has waited too long.
-          </p>
-        </Card>
-        <Card>
-          <h3>Out-of-hours replies</h3>
-          <p>
-            Closed on Sunday? The customer is told when you open again. On Monday the chat is still waiting for a
-            person's reply.
-          </p>
-        </Card>
-        <Card>
-          <h3>Updates to your customers</h3>
-          <p>
-            One message to many customers you choose, each with their own first name. NaradWa spaces them out, keeps to
-            a daily limit and by default stays quiet at night. It is not for cold lists.
-          </p>
-        </Card>
-        <Card>
-          <h3>WhatsApp alerts from your records</h3>
-          <p>Invoice due, order shipped, ticket updated: the WhatsApp message goes out from the record itself.</p>
-        </Card>
-      </Grid>
-    </div>
-  </Section>
-
-  <Section id="phone" tone="soft">
+  <Section id="phone">
     <Split weight="text">
-      <h2>The team inbox in your pocket.</h2>
+      <h2>The same inbox on your phone</h2>
       <p class="lede">Add NaradWa to the home screen of an Android phone or an iPhone, straight from the browser.</p>
       <Checks
-        items={[
-          'Get an alert when a chat is given to you.',
-          'Start a reply on the laptop and finish it on your phone.',
-          'On an Android phone, record a voice note and send it from the app.',
-        ]}
+        items={['Get an alert when a chat is given to you.', 'On an Android phone, record a voice note and send it from the app.']}
       />
       <Shot
         slot="visual"
@@ -293,19 +180,42 @@ const page = 'Product';
     </Split>
   </Section>
 
+  <Section id="trades" tone="soft">
+    <SectionHead>See it in your line of work</SectionHead>
+    <ul class="trades">
+      {TRADES.map((t) => <li><a href={t.path}>{t.label}</a></li>)}
+    </ul>
+  </Section>
+
   <Closing page={page} />
 </Base>
 
 <style>
   .hero-shot {
-    margin-block-start: var(--space-8);
+    margin-block-start: var(--space-7);
   }
-  .stack {
-    display: grid;
-    gap: var(--space-6);
-    max-inline-size: var(--measure);
+  .more {
+    margin-block-start: var(--space-6);
   }
-  .aside {
-    color: var(--ink-2);
+  .trades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+  .trades a {
+    display: block;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius);
+    background: var(--page);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .trades a:hover {
+      box-shadow: inset 0 0 0 2px var(--green);
+    }
   }
 </style>

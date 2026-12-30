@@ -27,13 +27,13 @@ test('/about/ never says what "Wa" stands for', () => {
 
 const mainText = () => page().root.querySelector('main')!.text.replace(/\s+/g, ' ');
 
-test('/about/ shows the same founder block as Home, with the same honest placeholders', () => {
+test('/about/ shows the founder block, with honest placeholders', () => {
   const words = (path: string) => {
     const blocks = loadPages().find((p) => p.path === path)!.root.querySelectorAll('[data-founder]');
     expect(blocks, path).toHaveLength(1);
     return blocks[0].structuredText.replace(/\s+/g, ' ').trim();
   };
-  expect(words('/about/')).toBe(words('/'));
+  expect(words('/about/')).toContain('The Tiny Apps Company');
   if (isPlaceholder(site.founder.note)) expect(words('/about/')).toContain("[founder's note to be added]");
 });
 

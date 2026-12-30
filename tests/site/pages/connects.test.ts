@@ -13,7 +13,6 @@ test('the honest page has its promised shape', () => {
   expectPage(PATH, {
     sections: [
       'hero',
-      'short-answer',
       'official',
       'restricted',
       'what-we-do',
@@ -36,7 +35,7 @@ test('says plainly it is not the official WhatsApp Business API', () => {
 test('has the exact title and H1', () => {
   const root = page().root;
   expect(root.querySelector('title')?.text).toBe('How NaradWa connects to WhatsApp | NaradWa');
-  expect(root.querySelector('h1')?.text.replace(/\s+/g, ' ').trim()).toBe('How NaradWa connects to WhatsApp.');
+  expect(root.querySelector('h1')?.text.replace(/\s+/g, ' ').trim()).toBe('How NaradWa connects to WhatsApp');
 });
 
 test('the last-reviewed date sits in the hero, under the H1', () => {

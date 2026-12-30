@@ -1,7 +1,7 @@
 ---
 // One industry page ("Who it's for"): the trade's own words for its pain beside the promise, one
 // example chat, what NaradWa does for that trade, its customer groups (only where the trade runs
-// on groups), three straight answers, and the closing card. Every word comes from the trade's
+// on groups), how it connects, and the closing band. Every word comes from the trade's
 // file in src/content/industries/; the claims are in docs/claims/for-<id>.md.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ExampleChat from '../../components/industries/ExampleChat.astro';
@@ -9,12 +9,10 @@ import Base from '../../components/layout/Base.astro';
 import Closing from '../../components/ui/Closing.astro';
 import Icon from '../../components/ui/Icon.astro';
 import PageHero from '../../components/ui/PageHero.astro';
-import QA from '../../components/ui/QA.astro';
 import Section from '../../components/ui/Section.astro';
 import SectionHead from '../../components/ui/SectionHead.astro';
 import Split from '../../components/ui/Split.astro';
 import Tray from '../../components/ui/Tray.astro';
-import { answer } from '../../data/answers';
 import { TRADES } from '../../data/nav';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
@@ -37,7 +35,7 @@ const page = t.waLabel;
 const h1 = t.h1;
 
 // Bands alternate white and soft down the page, whether or not the groups band is there.
-const bands = ['pain', 'example', 'what-matters', ...(t.groups ? ['groups'] : []), 'answers'];
+const bands = ['pain', 'example', 'what-matters', ...(t.groups ? ['groups'] : [])];
 const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft' | 'page';
 ---
 
@@ -57,7 +55,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
     <PageHero page={page} lede={t.description}>
       <Fragment slot="title">{h1}</Fragment>
     </PageHero>
-    <div class="pain reveal">
+    <div class="pain">
       <p class="pain-label">Sound familiar?</p>
       <ul class="pain-list">
         {t.pain.map((line) => <li><p>{line}</p></li>)}
@@ -67,7 +65,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
 
   <Section id="example" tone={tone('example')}>
     <Split weight="text">
-      <h2>One chat, from the first message to the reply.</h2>
+      <h2>One chat, start to finish</h2>
       <p class="lede">{t.exampleNote}</p>
       <Tray slot="visual">
         <ExampleChat messages={t.chat} />
@@ -77,9 +75,9 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
 
   <Section id="what-matters" tone={tone('what-matters')}>
     <SectionHead>
-      What NaradWa does for {t.who}.
+      What NaradWa does for {t.who}
     </SectionHead>
-    <ul class="features reveal">
+    <ul class="features">
       {
         t.features.map((f) => (
           <li class="feature">
@@ -92,6 +90,10 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
         ))
       }
     </ul>
+    <p class="answers-link">
+      NaradWa links your number the way WhatsApp Web does. Read <a href="/how-naradwa-connects/">how it connects, and what
+      that means for your number</a>.
+    </p>
   </Section>
 
   {
@@ -99,9 +101,9 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
       <Section id="groups" tone={tone('groups')}>
         <div class="groups">
           <SectionHead>
-            Groups, the way {t.who} run them.
+            Your customer groups
           </SectionHead>
-          <div class="reveal">
+          <div>
             <p class="statement">{t.groups}</p>
             <p class="groups-link">
               <a href="/whatsapp-group-management/">See how NaradWa runs customer groups</a>
@@ -112,16 +114,6 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
     )
   }
 
-  <Section id="answers" tone={tone('answers')}>
-    <SectionHead>Three things to know first.</SectionHead>
-    <div class="reveal">
-      <QA items={['official', 'restricted', 'data'].map(answer)} />
-      <p class="answers-link">
-        More on <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>, and what that means for your number.
-      </p>
-    </div>
-  </Section>
-
   <Closing page={page} />
 </Base>
 
@@ -130,11 +122,8 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
     margin-block-start: var(--space-8);
   }
   .pain-label {
-    font-size: var(--text-xs);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+    color: var(--pain-ink);
   }
   .pain-list {
     display: grid;
@@ -145,7 +134,7 @@ const tone = (id: string) => (bands.indexOf(id) % 2 ? 'soft' : 'page') as 'soft'
   }
   .pain-list li {
     padding-block-start: var(--space-4);
-    border-block-start: 2px solid var(--green);
+    border-block-start: 2px solid var(--pain);
     min-inline-size: 0;
   }
   .pain-list p {

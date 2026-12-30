@@ -7,10 +7,9 @@ describe('/product/', () => {
   it('has the brief\'s sections, in order, and its links', () => {
     expectPage('/product/', {
       sections: [
-        'intro', 'arrives', 'owner', 'private', 'reply', 'resolved', 'look-back',
-        'numbers', 'groups', 'team', 'routine', 'phone', 'closing',
+        'intro', 'private', 'daily', 'groups', 'look-back', 'team', 'numbers', 'routine', 'phone', 'trades', 'closing',
       ],
-      mustLink: ['/whatsapp-group-management/', '/integrations/'],
+      mustLink: ['/whatsapp-group-management/', '/integrations/', '/how-it-works/', '/for/distributors/'],
     });
   });
 
@@ -58,15 +57,14 @@ describe('/product/', () => {
     }
   });
 
-  it('says the team words exactly, then the roles and hiding a chat', () => {
+  it('says the team words exactly, then the roles', () => {
     const page = loadPages().find((p) => p.path === '/product/')!;
     const team = page.root.querySelector('[data-section="team"]')!;
-    const words = team.structuredText.replace(/\s+/g, ' ').trim().replace(/^Team and access\s*/, '');
+    const words = team.structuredText.replace(/\s+/g, ' ').trim();
     expect(words).toBe(
       'Sales sees sales. Support sees support. The owner sees everything. ' +
         'Give each person a role: Admin, Manager, Agent or Moderator, or make your own. ' +
-        'An admin, or a role given that right, can hide a chat nobody needs to see. It comes back when the customer writes. ' +
-        'Only an admin can erase a hidden chat for good.',
+        'Choose who may use each WhatsApp number.',
     );
     expect(team.querySelectorAll('img').length).toBe(0);
     // Supervisor was never a role of the product.
@@ -81,21 +79,16 @@ it('no headline suggests a pace makes sending safe, and each alert is told once'
   const page = loadPages().find((p) => p.path === '/product/')!;
   const main = page.root.querySelector('main')!.text.replace(/\s+/g, ' ');
   expect(main).not.toMatch(/safe pace/i);
-  expect(page.root.querySelector('[data-section="routine"] h2')!.text).toMatch(/paced/);
+  expect(squash(page.root.querySelector('[data-section="routine"] .lede')!.text)).toMatch(/paced/);
   expect(main).not.toContain('Phone alerts for new messages');
   expect(main).toContain('by default stays quiet at night');
   expect(main).toContain('It is not for cold lists.');
   expect(main).not.toMatch(/nobody (replies twice|forgets)/);
 });
 
+const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+
 describe('waiting marks follow the product (chapter 04: the pill shows only after a waiting alert)', () => {
-  const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
-  it('the product page ties the wait shown on the row to the waiting alert', () => {
-    const text = squash(loadPages().find((p) => p.path === '/product/')!.text);
-    expect(text).not.toContain('The inbox shows how long Aakash has waited for a reply from a person: 12 min, then 2 h.');
-    expect(text).toContain('Then the row shows the wait: 12 minutes, later 2 hours.');
-    expect(text).toMatch(/waiting alert/);
-  });
   it('the product claims row says the same', () => {
     const claims = readFileSync('docs/claims/product.md', 'utf8');
     expect(claims).not.toContain('The inbox shows how long the customer has waited for a person\'s reply, in minutes then hours |');

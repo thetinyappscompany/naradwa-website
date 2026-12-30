@@ -6,8 +6,6 @@ import RecordFlow from '../components/mock/RecordFlow.astro';
 import Card from '../components/ui/Card.astro';
 import Checks from '../components/ui/Checks.astro';
 import Closing from '../components/ui/Closing.astro';
-import Grid from '../components/ui/Grid.astro';
-import Note from '../components/ui/Note.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
@@ -27,180 +25,84 @@ const path = '/integrations/';
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }])]}
 >
   <Section id="intro">
-    <PageHero
-      page={page}
-      lede="NaradWa connects your WhatsApp chats to Helpdesk, CRM and ERPNext, without retyping the customer's details."
-    >
-      <Fragment slot="title">WhatsApp joins your business records.</Fragment>
+    <PageHero page={page} lede="NaradWa matches each chat by phone number to your tickets, leads, deals and customers.">
+      <Fragment slot="title">See who the customer is, beside the chat</Fragment>
+      <RecordFlow />
     </PageHero>
-
-    <div class="intro-split">
-      <Split weight="text">
-        <h2>Each chat shows who the customer is.</h2>
-        <p class="lede">
-          NaradWa matches every chat by phone number to Frappe Helpdesk tickets, Frappe CRM leads and deals, and
-          ERPNext customers.
-        </p>
-        <Checks
-          items={[
-            'When one record matches, it is linked by itself. When several could, an agent picks the right one.',
-            'Ticket and deal statuses are read from the other app each time the panel is drawn.',
-            'Unlink a wrong match once, and it is never linked to that chat again by itself.',
-          ]}
-        />
-        <div slot="visual" class="reveal"><RecordFlow /></div>
-      </Split>
-    </div>
   </Section>
 
   <Section id="helpdesk" tone="soft">
-    <SectionHead
-      lede="Your front-line team raises tickets from WhatsApp. The specialists work them in Helpdesk or in NaradWa, on the same ticket."
-    >
-      A chat, a message or an emoji becomes a ticket.
+    <SectionHead lede="Your front-line team raises tickets from WhatsApp. The specialists work them in Helpdesk or in NaradWa.">
+      Frappe Helpdesk: turn a message into a ticket
     </SectionHead>
-    <div class="reveal">
-      <Steps
-        items={[
-          { title: 'Tap Create ticket', text: "On a message, or in the chat's header. The subject fills in from the message's first line." },
-          { title: 'Choose who takes it', text: 'Pick the Helpdesk team, the person it is assigned to and a due date.' },
-          { title: 'The specialist gets the full story', text: 'The ticket holds the message, its photo or document, and a link back to the chat.' },
-          { title: 'Add what comes later', text: 'The customer sends the order number ten minutes later. Add to ticket puts it in the same ticket.' },
-        ]}
-      />
-    </div>
-    <div class="pair reveal">
-      <Checks
-        items={[
-          'Each message in a ticket carries its number, like #1042.',
-          'When the ticket is closed, the chat gets a line that only your team sees.',
-          'In a one-to-one chat the customer can get WhatsApp messages too: the ticket number, a line when it is resolved, and a question asking for a rating from 1 to 5. An admin can change the words or switch each one off.',
-          'Replies to the customer go from NaradWa, on WhatsApp. Helpdesk emails them nothing about these tickets unless an admin turns that on.',
-        ]}
-      />
-      <Note title="Ticket by emoji" icon="info">
-        <p>
-          React to a customer's message with the ticket emoji, from NaradWa or from the linked phone, and the message
-          goes into a ticket. An admin turns this on first. The customer sees the reaction, as with any WhatsApp
-          reaction.
-        </p>
-      </Note>
-    </div>
+    <Steps
+      items={[
+        { title: 'Tap Create ticket', text: "The subject fills in from the message's first line." },
+        { title: 'Choose who takes it', text: 'Pick the team, the person and a due date.' },
+        { title: 'They get the full story', text: 'The ticket holds the message, its photo or document, and a link back to the chat.' },
+      ]}
+    />
+    <p class="after">
+      In a one-to-one chat the customer can get the ticket number, a line when it is resolved, and a question asking for a
+      rating from 1 to 5. An admin can switch each one off.
+    </p>
   </Section>
 
   <Section id="crm">
-    <SectionHead
-      lede="An agent taps Create lead in the chat. Sales finds it under that agent's name, in CRM or in NaradWa."
-    >
-      A new enquiry becomes a lead.
+    <SectionHead lede="An agent taps Create lead in the chat. Sales finds it under that agent's name, in CRM or in NaradWa.">
+      Frappe CRM: turn an enquiry into a lead
     </SectionHead>
-    <div class="reveal">
-      <Grid cols={2}>
-        <Card>
-          <h3>What goes into CRM</h3>
-          <p>
-            The person's name and mobile number from the chat, and the company name and a one-line note if the agent
-            adds them.
-          </p>
-        </Card>
-        <Card>
-          <h3>What stays in NaradWa</h3>
-          <p>
-            The messages and files stay in the chat. After the lead is made, CRM changes only when someone on your team
-            changes it.
-          </p>
-        </Card>
-      </Grid>
-    </div>
-    <div class="after reveal">
-      <Checks
-        items={[
-          'If CRM already has this number, the form says so. An agent with CRM access links the lead or deal that is there instead.',
-          'Nothing is created by itself, so CRM does not fill up with every unknown number.',
-          'Send one message to the leads in one status, or the deals at one stage, when they are linked to a chat.',
-          'When the lead becomes a deal, the chat shows the deal and its status.',
-        ]}
-      />
-    </div>
+    <Checks
+      items={[
+        'Nothing is created by itself, so CRM does not fill up with every unknown number.',
+        'If CRM already has this number, an agent with CRM access links the lead or deal that is there instead.',
+        'When the lead becomes a deal, the chat shows the deal and its status.',
+      ]}
+    />
   </Section>
 
   <Section id="erpnext" tone="soft">
-    <Split weight="text" align="start">
-      <h2>What the customer owes, beside the chat.</h2>
-      <p class="lede">Turn on ERPNext and each chat is matched to its customer record there.</p>
+    <Split weight="text">
+      <h2>ERPNext: what the customer owes, beside the chat</h2>
       <Checks
         items={[
-          'Money that is overdue shows in red.',
-          "One click opens the customer's card, with their quotations, orders, deliveries, invoices and payments.",
+          "One click opens the customer's card, with their orders, deliveries, invoices and payments.",
           'Amounts show only to people ERPNext lets see them. Everyone else reads Hidden.',
           'NaradWa never changes anything in ERPNext.',
         ]}
       />
-      <div slot="visual" class="reveal">
+      <div slot="visual">
         <Card tone="page">
           <h3>WhatsApp alerts from your records</h3>
-          <p>When something happens to a record, a WhatsApp message goes out by itself.</p>
           <figure class="alert">
             <figcaption>When a sales invoice is submitted</figcaption>
             <p class="bubble">Hi Asha, your invoice INV-0042 for Rs&nbsp;12,500 is ready.</p>
           </figure>
-          <p>
-            An admin sets up each alert and switches it on. Alerts work with any kind of record, not only ERPNext's.
-            They go out paced, and by default stay quiet at night; an admin can change those hours.
-          </p>
+          <p>An admin sets up each alert. They go out paced, and by default stay quiet at night.</p>
         </Card>
       </div>
     </Split>
   </Section>
 
   <Section id="works-alone">
-    <SectionHead
-      lede="Each app has its own switch, so you connect only the apps your team uses."
-    >
-      Use NaradWa with none of them, or all three.
+    <SectionHead lede="Each app has its own switch, and every switch is off until an admin turns it on.">
+      Use none of them, or all three
     </SectionHead>
-    <div class="reveal alone">
-      <Checks
-        items={[
-          'Every switch is off until an admin turns it on.',
-          'Turn one off and its buttons hide. The links are kept for when you turn it back on.',
-          'Anyone who can see a chat can raise a ticket or a lead from it, with no login to Helpdesk or CRM.',
-          'Each person\'s role decides who may look inside tickets, leads and deals. Opening an ERPNext record still needs an ERPNext login.',
-          'Helpdesk, CRM and ERPNext connect when those apps run on the same set-up as NaradWa, so talk to us first if any of them runs somewhere else.',
-        ]}
-      />
-      <p class="more">For the inbox itself, read <a href="/product/">what NaradWa does for your team</a>. For the cost, see
-        <a href="/pricing/">what we ask before we quote</a>.</p>
-    </div>
+    <Checks
+      items={[
+        'Anyone who can see a chat can raise a ticket or a lead from it. Their role decides who may look inside one.',
+        'Helpdesk, CRM and ERPNext connect when those apps run on the same set-up as NaradWa, so talk to us first if any of them runs somewhere else.',
+      ]}
+    />
+    <p class="after"><a href="/product/">See the inbox itself</a></p>
   </Section>
 
   <Closing page={page} />
 </Base>
 
 <style>
-  .intro-split {
-    margin-block-start: var(--section);
-  }
-  .pair {
-    display: grid;
-    gap: var(--space-6);
-    margin-block-start: var(--space-8);
-    align-items: start;
-  }
-  @media (min-width: 980px) {
-    .pair {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      column-gap: var(--space-8);
-    }
-  }
   .after {
     margin-block-start: var(--space-7);
-  }
-  .alone {
-    display: grid;
-    gap: var(--space-6);
-  }
-  .more {
     color: var(--ink-2);
   }
   .alert {
@@ -211,16 +113,13 @@ const path = '/integrations/';
   .alert figcaption {
     font-size: var(--text-xs);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--muted);
   }
   .bubble {
     justify-self: start;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-card);
-    background: var(--soft);
-    box-shadow: inset 0 0 0 1px var(--line);
+    background: var(--stage);
     color: var(--ink);
   }
 </style>

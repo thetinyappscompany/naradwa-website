@@ -199,41 +199,7 @@ a:hover {
   outline-color: var(--mint);
 }
 
-/* ---------- Reveal: a gentle fade-up as a block enters the screen ----------
-   Hidden only once a script has marked the page (html.js) and src/scripts/reveal.ts is
-   watching; with scripts off every block is simply there. */
-html.js .reveal:not(.in) {
-  opacity: 0;
-  transform: translateY(1.5rem);
-}
-.reveal {
-  transition:
-    opacity var(--dur-slow) var(--ease),
-    transform var(--dur-slow) var(--ease);
-}
-
-/* Fail safe: if reveal.ts never says it is running (it failed to load, or threw), the head
-   script adds reveal-off after a moment and every block shows in its finished state. */
-html.reveal-off .reveal,
-html.reveal-off .reveal:not(.in) {
-  opacity: 1;
-  transform: none;
-}
-
-@media print {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html.js .reveal:not(.in),
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .skip-link {
     transition: none;
   }

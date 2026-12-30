@@ -60,11 +60,12 @@ const after = Astro.slots.has('after');
     .page-hero:not(.has-visual) {
       text-align: center;
     }
-    .page-hero:not(.has-visual) :is(.hero-title, .lede) {
+    /* Everything lines up on the middle; a boxed note keeps its own words to the left. */
+    .page-hero:not(.has-visual) :is(.hero-title, .lede, .hero-after > :global(*)) {
       margin-inline: auto;
     }
-    .page-hero:not(.has-visual) :global(.lede) {
-      margin-inline: auto;
+    .page-hero:not(.has-visual) :global(.note) {
+      text-align: start;
     }
     .page-hero:not(.has-visual) :global(.cta-pair) {
       justify-content: center;

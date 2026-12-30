@@ -1,6 +1,6 @@
 ---
 title: WhatsApp for service teams with client groups
-h1: Each client group is a chat with an *owner*.
+h1: Each client group is a chat with an owner
 description: For B2B service firms, agencies and support teams that look after their clients in WhatsApp groups.
 waLabel: Service teams page
 who: service teams

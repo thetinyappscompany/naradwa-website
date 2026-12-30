@@ -7,7 +7,7 @@ import { loadPages } from './dist';
 import { expectPage } from './expect-page';
 
 // The five industry pages (Task 18): one Markdown file per trade in src/content/industries/,
-// one page at /for/<id>/, linked from the header's "Who it's for" menu.
+// one page at /for/<id>/, linked from the footer and the Product page.
 const DIR = fileURLToPath(new URL('../../src/content/industries/', import.meta.url));
 const ids = TRADES.map((t) => t.path.split('/').filter(Boolean).pop()!);
 const pages = loadPages();
@@ -49,7 +49,7 @@ describe.each(ids)('/for/%s/', (id) => {
   test('has its sections in order, with groups only where the file has them', () => {
     const groups = hasGroups(id);
     expectPage(path, {
-      sections: ['pain', 'example', 'what-matters', ...(groups ? ['groups'] : []), 'answers', 'closing'],
+      sections: ['pain', 'example', 'what-matters', ...(groups ? ['groups'] : []), 'closing'],
       mustLink: ['/how-naradwa-connects/', ...(groups ? ['/whatsapp-group-management/'] : [])],
     });
   });
@@ -69,15 +69,6 @@ describe.each(ids)('/for/%s/', (id) => {
     expect(link, 'Chat on WhatsApp in closing').toBeDefined();
     const text = new URL(link!.getAttribute('href')!).searchParams.get('text') ?? '';
     expect(text).toContain(label!);
-  });
-
-  test('the answers are official, restricted and data, word for word', () => {
-    const s = pageAt(path).root.querySelector('[data-section="answers"]')!;
-    const qs = s.querySelectorAll('dt').map((d) => squash(d.text));
-    const as = s.querySelectorAll('dd').map((d) => squash(d.text));
-    const want = ['official', 'restricted', 'data'].map(answer);
-    expect(qs).toEqual(want.map((w) => w.q));
-    expect(as).toEqual(want.map((w) => w.a));
   });
 
   test('what-matters shows three or four features', () => {
@@ -157,15 +148,6 @@ test('no two industry pages share more than 40% of their sentences', () => {
   }
 });
 
-test('the header menu "Who it\'s for" lists all five trades', () => {
-  const nav = pageAt('/for/distributors/').root.querySelector('header nav[aria-label="Main"]')!;
-  const drop = nav.querySelector('details');
-  expect(drop, 'the Who it\'s for menu').not.toBeNull();
-  expect(squash(drop!.querySelector('summary')!.text)).toBe("Who it's for");
-  expect(drop!.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual(TRADES.map((t) => t.path));
-  expect(drop!.querySelectorAll('a').map((a) => squash(a.text))).toEqual(TRADES.map((t) => t.label));
-});
-
 test('no trade page calls anything NaradWa does "bulk"', () => {
   for (const id of ids) {
     const main = squash(pageAt(`/for/${id}/`).root.querySelector('main')!.text).replace(answer('restricted').a, '');
@@ -184,4 +166,10 @@ test.each([
   expect(text).not.toMatch(PROMISE);
   expect(text.length).toBeGreaterThanOrEqual(120);
   expect(text.length).toBeLessThanOrEqual(160);
+});
+
+test('the footer lists all five trades', () => {
+  const links = pageAt('/').root.querySelectorAll('footer a[href^="/for/"]');
+  expect(links.map((a) => a.getAttribute('href'))).toEqual(TRADES.map((t) => t.path));
+  expect(links.map((a) => squash(a.text))).toEqual(TRADES.map((t) => t.label));
 });

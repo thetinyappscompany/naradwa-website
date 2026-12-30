@@ -18,7 +18,7 @@ async function open(page: Page, waitUntil: 'load' | 'domcontentloaded' = 'load')
   expect(res?.status(), `${KIT} status`).toBe(200);
 }
 
-/** Scrolls through the page so every reveal has played, then waits for every animation to end. */
+/** Scrolls through the page so everything is drawn, then waits for every animation to end. */
 async function settle(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -75,13 +75,13 @@ test('the h1 is visible at once', async ({ page }) => {
   expect(await page.evaluate(() => (window as any).__h1Opacity)).toBe('1');
 });
 
-test('closing card: one data-section="closing", an h2, both buttons with the exact labels, each on one line', async ({ page }) => {
+test('closing card: one data-section="closing", an h2 and one button, on one line', async ({ page }) => {
   await open(page);
   await settle(page);
   const closing = page.locator('[data-section="closing"]');
   await expect(closing).toHaveCount(1);
   await expect(closing.locator('h2')).toHaveCount(1);
-  for (const name of ['Chat on WhatsApp', 'Book a demo']) {
+  for (const name of ['Chat on WhatsApp']) {
     const link = closing.getByRole('link', { name, exact: true });
     await expect(link).toHaveCount(1);
     await expect(link).toBeVisible();
@@ -233,7 +233,7 @@ test.describe('plain hero', () => {
         heroW: box.getBoundingClientRect().width,
         wordsW: words.getBoundingClientRect().width,
         ledeW: lede.getBoundingClientRect().width,
-        ledeMax: em(lede) * 30,
+        ledeMax: em(lede) * 34,
         h1W: h1.getBoundingClientRect().width,
         h1Max: em(h1) * 13,
       };
@@ -284,7 +284,7 @@ test('the closing card and long headlines fit a 320 px screen at 200% text', asy
       return { what: (el.textContent ?? '').trim(), left: r.left - card.left, right: card.right - r.right };
     });
   });
-  expect(inside.length).toBe(2);
+  expect(inside.length).toBe(1);
   for (const b of inside) {
     expect(b.left, `${b.what}: inside the card on the left`).toBeGreaterThanOrEqual(-1);
     expect(b.right, `${b.what}: inside the card on the right`).toBeGreaterThanOrEqual(-1);
@@ -307,7 +307,7 @@ test('the closing card and long headlines fit a 320 px screen at 200% text', asy
     expect(e.left, `${e.what}: left edge`).toBeGreaterThanOrEqual(-1);
   }
   const closing = page.locator('[data-section="closing"]');
-  for (const name of ['Chat on WhatsApp', 'Book a demo']) {
+  for (const name of ['Chat on WhatsApp']) {
     await expect(closing.getByRole('link', { name })).toBeVisible();
   }
 });

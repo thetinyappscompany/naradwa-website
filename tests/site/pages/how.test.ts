@@ -17,7 +17,7 @@ test('How it works has its sections in order', () => {
 test('title and h1 are as the brief gives them', () => {
   const root = page().root;
   expect(root.querySelector('title')?.text).toBe('How NaradWa works | NaradWa');
-  expect(squash(root.querySelector('h1')!.text)).toBe('Follow one message through your team.');
+  expect(squash(root.querySelector('h1')!.text)).toBe('Follow one message through your team');
 });
 
 test('getting started is four steps, the first one "Talk to us to get started"', () => {

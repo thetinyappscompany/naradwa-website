@@ -28,23 +28,23 @@ const qa = (...ids: string[]) => ids.map((id) => answer(id));
 const safeguards = [
   {
     title: 'Paced',
-    text: 'Automatic messages wait their turn in one queue, with a gap between each message from the same number. So does one message you send to many customers or groups.',
+    text: 'Automatic messages wait their turn, with a gap between each one from the same number.',
   },
   {
     title: 'Limited per day',
-    text: 'Each number has a daily limit for automatic messages. When the day is full, the rest wait for tomorrow.',
+    text: 'When a number reaches its daily limit, the rest wait for tomorrow.',
   },
   {
     title: 'Quiet at night',
-    text: 'Quiet hours are on from the start. Automatic messages that fall in them wait for the morning, except a quick reply to someone who has just written.',
+    text: 'By default, automatic messages wait for the morning, except a quick reply to someone who has just written.',
   },
   {
     title: 'One pause switch',
-    text: 'One switch pauses every automatic message. While it is on, a bar on the screen tells your team that sending is paused.',
+    text: 'One switch stops every automatic message.',
   },
   {
     title: 'New numbers start slowly',
-    text: 'A newly linked number may send only a few automatic messages a day. Its limit grows a little each day.',
+    text: 'A new number may send only a few automatic messages a day. Its limit grows a little each day.',
   },
   {
     title: 'A restriction is caught',
@@ -120,30 +120,18 @@ const simSources = [
   <Section id="hero">
     <PageHero
       page={PAGE}
-      lede="What the link is, where the risk lies, and what we and you each do to lower it."
+      lede="We link your number the way WhatsApp Web does, by scanning a QR code. It is not the official WhatsApp Business API."
     >
-      <Fragment slot="title">How NaradWa connects to WhatsApp.</Fragment>
+      <Fragment slot="title">How NaradWa connects to WhatsApp</Fragment>
       <Fragment slot="after"><Reviewed date={REVIEWED} by="the NaradWa team" /></Fragment>
     </PageHero>
   </Section>
 
-  <Section id="short-answer" tone="soft">
-    <SectionHead>The short answer</SectionHead>
-    <p class="statement reveal">
-      NaradWa links your WhatsApp number the way WhatsApp Web does, when you scan a QR code with the phone that owns
-      the number. It is not the official WhatsApp Business API.
-    </p>
-  </Section>
-
-  <Section id="official">
-    <SectionHead
-      lede="What you keep, what you do not get, and what the official route costs."
-    >
-      What not official means for you
-    </SectionHead>
-    <div class="pair reveal">
+  <Section id="official" tone="soft">
+    <SectionHead>What that means for you</SectionHead>
+    <div class="pair">
       <QA items={qa('official')} />
-      <Card tone="soft">
+      <Card tone="page">
         <h3>The official route, for comparison</h3>
         <p>
           On WhatsApp's official route, businesses pay for each message delivered, by type of message. This has been so
@@ -160,22 +148,20 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="restricted" tone="soft">
+  <Section id="restricted">
     <SectionHead
       lede="Yes. WhatsApp can restrict any number that sends bulk or automated messages, with any tool."
     >
       Can WhatsApp restrict my number?
     </SectionHead>
-    <div class="pair reveal">
+    <div class="pair">
       <div class="words">
         <p>
           NaradWa is for conversations with people who wrote to you or asked to hear from you. It is not for cold bulk
-          messaging. WhatsApp's help page says bans may come from machine-learning classifiers, and that receiving many
-          messages at once will not result in an account ban.
+          messaging.
         </p>
         <p>
-          NaradWa is an unofficial connection, and its own linking screen says so. The same screen warns that bulk
-          sending can get a number restricted. Read
+          Read
           <a href="/guides/why-whatsapp-restricts-numbers/">why WhatsApp restricts numbers, and what you can do about it</a>.
         </p>
       </div>
@@ -185,17 +171,17 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="what-we-do">
+  <Section id="what-we-do" tone="soft">
     <SectionHead
       lede="The daily limit, quiet hours and the pause switch never hold back your team's own replies."
     >
-      Automatic messages go out slowly, and stop when you say
+      Automatic messages go out slowly
     </SectionHead>
-    <div class="reveal">
+    <div>
       <Grid cols={3} as="ul">
         {
           safeguards.map((s) => (
-            <Card as="li" tone="soft">
+            <Card as="li" tone="page">
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </Card>
@@ -205,26 +191,26 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="what-you-do" tone="soft">
-    <SectionHead lede="NaradWa paces what it sends. These choices stay with you.">
+  <Section id="what-you-do">
+    <SectionHead>
       Three habits that lower the risk
     </SectionHead>
-    <div class="reveal"><Steps items={habits} /></div>
+    <div><Steps items={habits} /></div>
   </Section>
 
-  <Section id="phone-on">
+  <Section id="phone-on" tone="soft">
     <SectionHead>Keep the phone that owns the number on</SectionHead>
-    <div class="reveal"><QA items={qa('phone-on', 'outage')} /></div>
+    <div><QA items={qa('phone-on', 'outage')} /></div>
   </Section>
 
-  <Section id="data" tone="soft">
+  <Section id="data">
     <SectionHead>Where your chats are kept, and who sees them</SectionHead>
-    <div class="reveal"><QA items={qa('data', 'access')} /></div>
+    <div><QA items={qa('data', 'access')} /></div>
   </Section>
 
-  <Section id="sim-binding">
+  <Section id="sim-binding" tone="soft">
     <SectionHead>India's SIM-binding rule</SectionHead>
-    <div class="reveal">
+    <div>
       <Note title="Not settled yet" icon="calendar-blank">
         <p>
           India's telecom department has told messaging apps to tie accounts to the SIM in the phone, with a compliance
@@ -239,7 +225,7 @@ const simSources = [
     </div>
   </Section>
 
-  <Section id="sources" tone="soft">
+  <Section id="sources">
     <SectionHead lede="We checked each source on the date shown beside it. Rules change, so the date matters.">
       Where these facts come from
     </SectionHead>
@@ -249,9 +235,7 @@ const simSources = [
     </div>
   </Section>
 
-  <Closing page={PAGE} line="Message us on WhatsApp. We will answer plainly.">
-    <Fragment slot="title">Ask us what this means for your number.</Fragment>
-  </Closing>
+  <Closing page={PAGE} title="Ask us what this means for your number" line="Message us on WhatsApp. We will answer plainly." />
 </Base>
 
 <style>

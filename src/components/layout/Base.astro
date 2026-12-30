@@ -49,11 +49,6 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.add('js');
-      // Fail safe: unless reveal.ts says it is running, show every block in its finished state.
-      // Trade-off: on a connection slower than the timer, reveals are simply off for that visit.
-      setTimeout(function () {
-        if (!document.documentElement.dataset.reveal) document.documentElement.classList.add('reveal-off');
-      }, 2500);
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
@@ -89,7 +84,6 @@ const ldHtml = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer />}
     <MobileBar page={page} />
     <script>
-      import '../../scripts/reveal.ts';
       import '../../scripts/track-clicks.ts';
     </script>
   </body>

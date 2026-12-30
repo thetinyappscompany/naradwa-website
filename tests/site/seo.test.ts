@@ -82,7 +82,7 @@ test('there is no llms.txt', () => {
 
 test('the home share card is a file of its own, drawn with the home headline', () => {
   const src = readFileSync(join(fileURLToPath(new URL('../../src/pages/og/[name].png.ts', import.meta.url))), 'utf8');
-  expect(src).toContain('Who replied to this customer?');
+  expect(src).toContain('One WhatsApp number. Your whole team on it.');
   const stat = readFileSync(join(DIST, 'og/home.png'));
   const other = readFileSync(join(DIST, 'og/pricing.png'));
   expect(stat.equals(other)).toBe(false);

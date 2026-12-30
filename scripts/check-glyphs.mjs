@@ -1,6 +1,6 @@
 // Checks every font file the site ships or draws with has the punctuation the copy uses.
-// Fails (exit 1) if a required glyph is missing; only reports the rupee sign, which Switzer
-// lacks, so the copy writes "Rs" instead (docs/claims/README.md, rule `rupee-sign`).
+// Fails (exit 1) if a required glyph is missing; only reports the rupee sign; the copy
+// writes "Rs" everywhere (docs/claims/README.md, rule `rupee-sign`).
 // Run: npm run check:glyphs
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';

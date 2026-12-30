@@ -8,7 +8,7 @@ test.beforeEach(async ({ context }) => {
   await context.route('https://wa.me/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '' }));
 });
 
-/** Scrolls through the page so every reveal has played, then waits for every animation to end. */
+/** Scrolls through the page so everything is drawn, then waits for every animation to end. */
 async function settle(page: import('@playwright/test').Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -23,7 +23,7 @@ async function settle(page: import('@playwright/test').Page) {
   });
 }
 
-// Carried from Task 5's review: with "Who it's for" in the menu, the header must still fit.
+// Just above the width where the menu folds away, the header must still fit.
 for (const width of [980, 1024]) {
   test(`at ${width} px the header fits on one line, with no wrapped label and no overlap`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'a desktop width check');

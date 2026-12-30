@@ -1,6 +1,6 @@
 ---
 title: WhatsApp inbox for distributors and dealer orders
-h1: Every dealer order on WhatsApp gets an *owner*.
+h1: Every dealer order on WhatsApp gets an owner
 description: For distributors, wholesalers and manufacturers who sell to dealers and retailers on WhatsApp.
 waLabel: Distributors page
 who: distributors

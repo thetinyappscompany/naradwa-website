@@ -15,7 +15,7 @@ async function open(page: Page, path = '/') {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** Scrolls through the page so every reveal has played, then waits for the finite animations to end. */
+/** Scrolls through the page so everything is drawn, then waits for the finite animations to end. */
 async function settle(page: Page) {
   await page.evaluate(async () => {
     const step = innerHeight / 2;
@@ -72,30 +72,6 @@ test('axe finds no serious or critical issue', async ({ page }) => {
   expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 });
 
-test('with the trades switched on, who-for shows five cards to the trade pages', async ({ page }) => {
-  // A lab-only page renders the section with the switch forced on; site.config.ts stays as it is.
-  await open(page, '/lab/home/who-for/');
-  const links = page.locator('[data-section="who-for"] a[href^="/for/"]');
-  await expect(links).toHaveCount(5);
-  expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([
-    '/for/distributors/',
-    '/for/service-teams/',
-    '/for/ca-firms/',
-    '/for/real-estate/',
-    '/for/logistics/',
-  ]);
-});
-
-test('at 1280 px the groups heading is at most two lines', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await open(page);
-  const { h, lh } = await page.locator('[data-section="groups"] h2').evaluate((el) => ({
-    h: el.getBoundingClientRect().height,
-    lh: parseFloat(getComputedStyle(el).lineHeight),
-  }));
-  expect(h).toBeLessThanOrEqual(2.1 * lh);
-});
-
 test('at 320 px with 200% text the page does not scroll sideways, and nothing is cut off out of reach', async ({ page }) => {
   await bigText(page, '/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -103,37 +79,11 @@ test('at 320 px with 200% text the page does not scroll sideways, and nothing is
   expect(await cutBoxes(page)).toEqual([]);
 });
 
-test.describe('scripts off', () => {
-  test.use({ javaScriptEnabled: false });
-  test('at 320 px with 200% text a wide picture still scrolls in its own box, by CSS alone', async ({ page }) => {
-    await bigText(page, '/');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const boxes = await page.locator('[data-pic-box] [data-pic-in]').evaluateAll((els) =>
-      els.map((e) => ({ wide: e.scrollWidth > e.clientWidth + 1, ox: getComputedStyle(e).overflowX })),
-    );
-    expect(boxes.some((b) => b.wide)).toBe(true);
-    for (const b of boxes.filter((b) => b.wide)) expect(b.ox).toBe('auto');
-  });
-});
-
-test('the worries lines need no sideways box, and each line is read once', async ({ page }) => {
-  await open(page);
-  const worries = page.locator('[data-section="worries"]');
-  expect(await worries.locator('[data-pic-box]').count()).toBe(0);
-  const lines = await worries.locator('[data-line] .big .sr-only').allTextContents();
-  expect(lines.length).toBe(3);
-  const snap = await worries.ariaSnapshot();
-  for (const line of lines) expect(snap.split(line.trim()).length - 1, line).toBe(1);
-});
-
-test('at normal text sizes no picture box scrolls and none takes a tab stop', async ({ page }) => {
-  for (const width of [320, 360, 768, 1280]) {
+test('on a phone the phone picture shows, on a computer both do', async ({ page }) => {
+  for (const [width, desk] of [[360, false], [1280, true]] as const) {
     await page.setViewportSize({ width, height: 800 });
     await open(page);
-    const boxes = await page.locator('[data-pic-box] [data-pic-in]').evaluateAll((els) =>
-      els.map((e) => ({ scrolls: e.scrollWidth > e.clientWidth + 1, tab: e.getAttribute('tabindex') })),
-    );
-    expect(boxes.length).toBeGreaterThan(0);
-    for (const b of boxes) expect(b, `at ${width} px`).toEqual({ scrolls: false, tab: null });
+    await expect(page.locator('.stage img.desk')).toBeVisible({ visible: desk });
+    await expect(page.locator('.stage img.phone')).toBeVisible();
   }
 });
