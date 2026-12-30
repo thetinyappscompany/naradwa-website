@@ -1,0 +1,316 @@
+---
+// What the team gets: five pictures cut from the app, each a short scene that plays once when it
+// comes into view (src/scripts/play.ts) and stops on the finished picture.
+import Msg from '../bits/Msg.astro';
+import Row from '../bits/Row.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<div class="tiles">
+  <article class="tile groups" data-play>
+    <div class="say">
+      <h3>One teammate in charge of each group</h3>
+      <p>All your customer groups sit in the same inbox as your chats.</p>
+    </div>
+    <div class="pic" role="img" aria-label="Three customer groups in the inbox, with Rahul, Neha and Kavya in charge of one each.">
+      <div class="own-in" style="--i:0"><Row tone="green" name="Pune Distributors" line="Need 600 for Friday" owner={{ av: 'RV', tone: 'amber', name: 'Rahul' }} /></div>
+      <div class="own-in" style="--i:1"><Row tone="blue" name="Monsoon Dealers" line="Any update?" owner={{ av: 'NJ', tone: 'green', name: 'Neha' }} /></div>
+      <div class="own-in" style="--i:2"><Row tone="violet" name="Mehta Residence" line="Installation kab hoga?" owner={{ av: 'KR', tone: 'blue', name: 'Kavya' }} /></div>
+    </div>
+  </article>
+
+  <article class="tile wait" data-play>
+    <div class="say">
+      <h3>See who is still waiting</h3>
+      <p>The longest wait comes to the top.</p>
+    </div>
+    <div class="pic" role="img" aria-label="Three chats that need a reply. Rohan Gupta has waited 1 hour, is marked red and moves to the top. The others have waited 17 and 13 minutes.">
+      <div class="up"><Row av="RG" tone="blue" name="Rohan Gupta" line="Needs reply" wait="1 hour" hot /></div>
+      <div class="down"><Row av="VR" tone="violet" name="Vikram Rao" line="Needs reply" wait="17 min" /></div>
+      <div class="down"><Row av="NA" tone="rose" name="Nisha Agarwal" line="Needs reply" wait="13 min" /></div>
+    </div>
+  </article>
+
+  <article class="tile" data-play>
+    <div class="say">
+      <h3>Ask your team inside the chat</h3>
+      <p>The customer never sees your notes.</p>
+    </div>
+    <div class="pic" role="img" aria-label="A customer asks when the order will come. A yellow private note asks Imran if it is dispatched. Divya replies that it leaves at 5 this evening.">
+      <div class="pop" style="--at:0.1s"><Msg from="in" text="Order kab tak aayega?" /></div>
+      <div class="pop right" style="--at:0.9s"><Msg from="note" text="Imran, is this dispatched?" /></div>
+      <div class="reply">
+        <span class="typing"><i></i><i></i><i></i></span>
+        <div class="pop right" style="--at:2.7s"><Msg from="out" text="Aaj shaam 5 baje niklega." small="Divya" /></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="tile" data-play>
+    <div class="say">
+      <h3>Someone leaves, the chats stay</h3>
+      <p>Pass their customers to a teammate.</p>
+    </div>
+    <div class="pic" role="img" aria-label="A customer's chat passes from Rakesh to Neha, who answers from the old order: 200 cartons, same as October, booked.">
+      <div class="swap">
+        <Row av="ST" tone="violet" name="Shah Traders" line="Repeat my last order" owner={{ av: 'NJ', tone: 'green', name: 'Neha' }} />
+        <span class="gone">Rakesh</span>
+      </div>
+      <div class="pop right" style="--at:1.9s"><Msg from="out" text="200 cartons, same as October. Booked." small="Neha" /></div>
+    </div>
+  </article>
+
+  <article class="tile" data-play>
+    <div class="say">
+      <h3>An order becomes a task</h3>
+      <p>Give it to a teammate with a date.</p>
+    </div>
+    <div class="pic" role="img" aria-label="A customer writes: 200 cartons bhej do. The message becomes a task, Pack 200 cartons, for Imran, by Tuesday.">
+      <div class="pop" style="--at:0.1s"><Msg from="in" text="200 cartons bhej do" /></div>
+      <div class="task">
+        <span class="tick"><Icon name="check-square" weight="fill" size={30} /></span>
+        <p><b>Pack 200 cartons</b><span>Imran, by Tuesday</span></p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script>
+  import '../../scripts/play.ts';
+</script>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-block-start: var(--space-7);
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-inline-size: 0;
+    padding: clamp(1.125rem, 0.6rem + 1.9vw, 2.25rem);
+    border-radius: var(--radius-stage);
+    background: var(--soft);
+  }
+  .groups {
+    background: var(--stage);
+  }
+  .say p {
+    margin-block-start: var(--space-2);
+    color: var(--ink-2);
+  }
+  .pic {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-block: auto;
+  }
+  .reply,
+  .swap {
+    position: relative;
+  }
+  .typing,
+  .gone {
+    position: absolute;
+    opacity: 0;
+  }
+  .typing {
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: flex;
+    gap: 0.3125rem;
+    padding: 0.875rem 1rem;
+    border-radius: 18px;
+    background: var(--green);
+  }
+  .typing i {
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .gone {
+    inset-block-start: 50%;
+    inset-inline-end: var(--space-3);
+    translate: 0 -50%;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--pain-soft);
+    color: var(--pain-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .task {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: 16px;
+    background: var(--forest);
+    color: var(--on-forest);
+    line-height: 1.3;
+  }
+  .task p {
+    min-inline-size: 0;
+  }
+  .task p span {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--on-forest-2);
+  }
+  .tick {
+    display: grid;
+    color: var(--mint);
+  }
+  @media (min-width: 768px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .groups {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 640px) {
+    .groups {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: center;
+    }
+  }
+  @media (min-width: 1100px) {
+    .tiles {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .tile {
+      grid-column: span 4;
+    }
+    .groups {
+      grid-column: span 7;
+      min-block-size: 24rem;
+    }
+    .wait {
+      grid-column: span 5;
+    }
+    .groups h3 {
+      font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+      line-height: 1.08;
+    }
+  }
+</style>
+
+<!-- The scenes, on parts of Msg and Row too, so these rules are global and start at .tiles. -->
+<style is:global>
+  /* Each part waits, paused at its first moment, until its tile gets "play". */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.js .tiles .tile {
+      --state: paused;
+    }
+    html.js .tiles .tile.play {
+      --state: running;
+    }
+    html.js .tiles .pop {
+      animation: tile-pop 0.55s var(--spring) var(--at) both var(--state);
+      transform-origin: 0 100%;
+    }
+    html.js .tiles .right {
+      transform-origin: 100% 100%;
+    }
+    html.js .tiles .own-in .own {
+      animation: tile-pop 0.55s var(--spring) calc(0.35s + var(--i) * 0.4s) both var(--state);
+    }
+    html.js .tiles .typing {
+      animation: tile-typing 1.25s linear 1.5s both var(--state);
+    }
+    html.js .tiles .typing i {
+      animation: tile-dot 0.42s var(--ease) 1.5s 3 alternate both var(--state);
+    }
+    html.js .tiles .typing i:nth-child(2) {
+      animation-delay: 1.62s;
+    }
+    html.js .tiles .typing i:nth-child(3) {
+      animation-delay: 1.74s;
+    }
+    html.js .tiles .gone {
+      animation: tile-gone 0.45s var(--ease) 0.9s both var(--state);
+    }
+    html.js .tiles .swap .own {
+      animation: tile-pop 0.55s var(--spring) 1.2s both var(--state);
+    }
+    html.js .tiles .task {
+      animation: tile-from-msg 0.8s var(--ease) 0.9s both var(--state);
+      transform-origin: 0 0;
+    }
+    html.js .tiles .tick {
+      animation: tile-pop 0.55s var(--spring) 1.5s both var(--state);
+    }
+    html.js .tiles .up {
+      position: relative;
+      z-index: 1;
+      animation: tile-climb 0.9s var(--ease) 0.7s both var(--state);
+    }
+    html.js .tiles .down {
+      animation: tile-give-way 0.9s var(--ease) 0.7s both var(--state);
+    }
+    html.js .tiles .up .wait {
+      animation: tile-beat 0.6s var(--ease) 1.6s both var(--state);
+    }
+  }
+  @keyframes tile-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(0.5rem);
+    }
+  }
+  @keyframes tile-typing {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    12%,
+    92% {
+      opacity: 1;
+    }
+  }
+  @keyframes tile-dot {
+    to {
+      transform: translateY(-0.3125rem);
+    }
+  }
+  @keyframes tile-gone {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateX(1.5rem);
+    }
+  }
+  @keyframes tile-from-msg {
+    from {
+      opacity: 0;
+      transform: translateY(-3.25rem) scale(0.72);
+    }
+  }
+  /* The three rows are one height, so a place in the list is 100% of a row and the gap. */
+  @keyframes tile-climb {
+    from {
+      transform: translateY(calc(200% + 1.25rem));
+    }
+  }
+  @keyframes tile-give-way {
+    from {
+      transform: translateY(calc(-100% - 0.625rem));
+    }
+  }
+  @keyframes tile-beat {
+    40% {
+      transform: scale(1.16);
+    }
+  }
+</style>

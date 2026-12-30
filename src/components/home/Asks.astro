@@ -1,0 +1,83 @@
+---
+// The questions an owner asks before writing to us. The answers are the shared ones
+// (src/data/answers.ts), word for word; each opens on a tap, needs no script, and is always in the
+// page's HTML.
+import { answer } from '../../data/answers';
+import Icon from '../ui/Icon.astro';
+
+const items = [
+  answer('restricted'),
+  answer('phone-on'),
+  answer('access'),
+  {
+    q: 'What does it cost?',
+    a: 'The price depends on how many people reply to customers and how many WhatsApp numbers you use. Send us both and we will tell you.',
+  },
+];
+---
+
+<div class="asks">
+  {
+    items.map(({ q, a }) => (
+      <details name="asks">
+        <summary>
+          <h3>{q}</h3>
+          <span class="sign"><Icon name="plus" weight="bold" size={22} /></span>
+        </summary>
+        <p>{a}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .asks {
+    interpolate-size: allow-keywords;
+    border-block-end: 1px solid var(--line-2);
+  }
+  details {
+    border-block-start: 1px solid var(--line-2);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: 1.25rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  h3 {
+    min-inline-size: 0;
+  }
+  .sign {
+    display: grid;
+    color: var(--green);
+  }
+  details[open] .sign {
+    transform: rotate(45deg);
+  }
+  p {
+    padding-block-end: var(--space-5);
+    padding-inline-end: var(--space-6);
+    color: var(--ink-2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sign {
+      transition: transform 0.25s var(--ease);
+    }
+    details::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size 0.3s var(--ease),
+        content-visibility 0.3s allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+</style>

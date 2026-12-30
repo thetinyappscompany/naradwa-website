@@ -1,0 +1,193 @@
+---
+// Home's one big scene: five chats lying on five phones gather into one list, each with a
+// teammate's name. The scroll itself moves it (CSS scroll timelines, no script). On a wide screen
+// the band holds still while it happens; on a phone it happens as the band passes. Where the
+// browser has no scroll timelines, or the reader asked for less motion, the finished list shows.
+import Row from '../bits/Row.astro';
+import Icon from '../ui/Icon.astro';
+
+const chats = [
+  { av: 'VR', tone: 'violet', name: 'Vikram Rao', line: 'Payment sent. Please confirm.', owner: { av: 'AD', tone: 'amber', name: 'Amit' }, x: -7, y: -7, r: -7 },
+  { av: 'MI', tone: 'blue', name: 'Meera Iyer', line: 'Can you add 50 more?', owner: { av: 'NJ', tone: 'green', name: 'Neha' }, x: 6, y: -8, r: 5 },
+  { av: 'SK', tone: 'rose', name: 'Sana Khan', line: 'Where is my order?', owner: { av: 'KR', tone: 'blue', name: 'Kavya' }, x: -5, y: -1.5, r: 4 },
+  { av: 'GA', tone: 'green', name: 'Greenleaf Agro', line: 'Rate bhej dijiye', owner: { av: 'DS', tone: 'rose', name: 'Divya' }, x: 7, y: 1.5, r: -5 },
+  { av: 'ST', tone: 'amber', name: 'Shah Traders', line: 'Order kab tak aayega?', owner: { av: 'IK', tone: 'violet', name: 'Imran' }, x: -4, y: 7, r: 6 },
+] as const;
+---
+
+<section class="sort" data-section="sort" data-tone="forest">
+  <div class="hold">
+    <div class="wrap grid">
+      <div class="words">
+        <h2>From five phones to one list</h2>
+        <p class="lede">Every chat gets a teammate's name, so everyone knows whose customer it is.</p>
+      </div>
+      <div class="list" role="img" aria-label="Five customer chats, each on a different teammate's phone, come together in one list. Amit, Neha, Kavya, Divya and Imran each have one.">
+        {
+          chats.map((c, i) => (
+            <div class="chat" style={`--x:${c.x}rem;--y:${c.y}rem;--r:${c.r}deg;--i:${i}`}>
+              <span class="tag">
+                <Icon name="device-mobile" weight="bold" size={16} />
+                {c.owner.name}'s phone
+              </span>
+              <Row av={c.av} tone={c.tone} name={c.name} line={c.line} owner={c.owner} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sort {
+    --focus-ring: var(--mint);
+    background: var(--forest);
+    color: var(--on-forest);
+  }
+  .hold {
+    display: grid;
+    align-items: center;
+    padding-block: var(--section);
+    overflow: clip;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  h2 {
+    color: var(--on-forest);
+  }
+  .lede {
+    margin-block-start: var(--space-5);
+    color: var(--on-forest-2);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+  .chat {
+    position: relative;
+  }
+  /* Whose phone the chat was on. Only the scene ever shows it. */
+  .tag {
+    position: absolute;
+    inset-block-end: calc(100% - 0.6rem);
+    inset-inline-start: 0.875rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1875rem 0.625rem 0.1875rem 0.4375rem;
+    border-radius: var(--radius-pill);
+    background: var(--alert);
+    color: var(--ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  @media (min-width: 980px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
+      gap: 6rem;
+      align-items: center;
+    }
+    h2 {
+      font-size: clamp(3.25rem, 4.6vw, 4.5rem);
+      line-height: 1.02;
+    }
+  }
+  @media (min-width: 1280px) {
+    .grid {
+      max-inline-size: calc(85rem + 2 * var(--gutter));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+    }
+    .list {
+      gap: 0.875rem;
+    }
+    .chat :global(.row) {
+      padding: 1rem 1.125rem;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .sort {
+        view-timeline: --sort block;
+      }
+      .chat,
+      .tag,
+      .chat :global(.own) {
+        animation: gather linear both;
+        /* Through a variable: the CSS minifier would fold a plain name into "animation", which no browser reads. */
+        --timeline: --sort;
+        animation-timeline: var(--timeline);
+        animation-range: cover calc(24% + var(--i) * 3%) cover calc(46% + var(--i) * 3%);
+      }
+      .chat {
+        --amount: 0.32; /* a phone is narrow: smaller throws */
+        animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+      }
+      .tag {
+        animation-name: tag-off;
+      }
+      .chat :global(.own) {
+        animation-name: own-on;
+      }
+      @media (min-width: 980px) and (min-height: 600px) {
+        .sort {
+          block-size: 230vh;
+        }
+        .hold {
+          position: sticky;
+          inset-block-start: 0;
+          min-block-size: 100vh;
+          padding-block: var(--header-h) 0;
+        }
+        .chat,
+        .tag,
+        .chat :global(.own) {
+          animation-range: contain calc(4% + var(--i) * 7%) contain calc(46% + var(--i) * 7%);
+        }
+        .chat {
+          --amount: 1;
+        }
+      }
+    }
+  }
+  @keyframes gather {
+    from {
+      transform: translate(calc(var(--x) * var(--amount)), calc(var(--y) * var(--amount))) rotate(var(--r));
+    }
+  }
+  @keyframes tag-off {
+    0%,
+    60% {
+      opacity: 1;
+      transform: none;
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.9);
+    }
+  }
+  @keyframes own-on {
+    0%,
+    76% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    92% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

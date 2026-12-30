@@ -1,0 +1,90 @@
+---
+// Who it is for: each trade is a link to its own page, beside a message its customers send
+// (shortened from the example chats in src/content/industries/).
+import { TRADES } from '../../data/nav';
+import Icon from '../ui/Icon.astro';
+
+const asks: Record<string, { icon: string; says: string }> = {
+  '/for/distributors/': { icon: 'package', says: '20 carton Gold 1 litre chahiye' },
+  '/for/service-teams/': { icon: 'wrench', says: 'The AC is still not working' },
+  '/for/ca-firms/': { icon: 'files', says: 'Form 16 bhej diya tha' },
+  '/for/real-estate/': { icon: 'buildings', says: '2BHK ka price kya hai?' },
+  '/for/logistics/': { icon: 'truck', says: 'Container kab load hoga?' },
+};
+---
+
+<ul class="trades" role="list">
+  {
+    TRADES.map((t) => (
+      <li>
+        <a href={t.path}>
+          <Icon name={asks[t.path].icon} weight="fill" size={30} />
+          <b>{t.label}</b>
+          <span class="says">{asks[t.path].says}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .trades {
+    margin-block-start: var(--space-7);
+    padding: 0;
+    list-style: none;
+    border-block-end: 1px solid var(--line-2);
+  }
+  li {
+    max-inline-size: none;
+    border-block-start: 1px solid var(--line-2);
+  }
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding-block: 1.125rem;
+    text-decoration: none;
+  }
+  a :global(.icon) {
+    color: var(--green);
+  }
+  b {
+    min-inline-size: 0;
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-h2);
+    overflow-wrap: anywhere;
+  }
+  .says {
+    margin-inline-start: auto;
+    padding: 0.625rem 0.9375rem;
+    border-radius: 18px;
+    border-end-start-radius: 5px;
+    background: var(--page);
+    color: var(--ink);
+    transform-origin: 0 100%;
+  }
+  @media (max-width: 639.98px) {
+    .says {
+      margin-inline-start: calc(30px + var(--space-4));
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a :is(b, .says),
+    a :global(.icon) {
+      transition: transform 0.35s var(--ease);
+    }
+    a:hover b {
+      transform: translateX(0.75rem);
+    }
+    a:hover :global(.icon) {
+      transform: translateX(0.25rem) rotate(-8deg) scale(1.15);
+    }
+    a:hover .says {
+      transform: scale(1.06);
+    }
+  }
+</style>

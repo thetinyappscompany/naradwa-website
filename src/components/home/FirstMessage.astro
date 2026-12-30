@@ -1,0 +1,159 @@
+---
+// Home's closing: the visitor taps a team size and sees the WhatsApp message that is ready to
+// send; the button opens WhatsApp with exactly those words. Nothing is stored or sent by the site.
+// With scripts off the choices are not drawn and the button carries the usual message.
+import { waLink } from '../../lib/wa';
+import Button from '../ui/Button.astro';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  page: string;
+}
+const { page } = Astro.props;
+const first = "Hi, I'd like to know more about NaradWa.";
+const sizes = ['2 to 5', '6 to 15', 'More than 15'];
+const texts = sizes.map((s) => `${first} ${s} people reply to our customers.`);
+---
+
+<Section id="closing" tone="page">
+  <div class="closing" data-page={page} data-first-message>
+    <h2>See it with your own chats</h2>
+    <p class="line">Send us a message and we will show you NaradWa.</p>
+    <fieldset>
+      <legend>How many people reply to your customers?</legend>
+      <div class="sizes">
+        {
+          sizes.map((s, i) => (
+            <label>
+              <input type="radio" name="team-size" data-text={texts[i]} data-href={waLink(page, `${texts[i]} (${page})`)} />
+              <span>{s}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <p class="bubble" aria-live="polite"><span data-words>{first}</span></p>
+    <div class="go"><Button href={waLink(page)} variant="primary" icon="chat-circle-dots" track="cta_whatsapp" place="closing" newTab size="lg">Chat on WhatsApp</Button></div>
+  </div>
+</Section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-first-message]');
+  const words = root?.querySelector<HTMLElement>('[data-words]');
+  const go = root?.querySelector<HTMLAnchorElement>('.go a');
+  const show = (input: HTMLInputElement) => {
+    if (!words || !go) return;
+    words.textContent = input.dataset.text ?? '';
+    go.href = input.dataset.href ?? go.href;
+  };
+  root?.addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    show(input);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      words?.parentElement?.animate(
+        [{ transform: 'scale(0.94)', opacity: 0.4 }, { transform: 'none', opacity: 1 }],
+        { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' },
+      );
+  });
+  // A reload can bring back the earlier choice: the words and the button follow it.
+  const kept = root?.querySelector<HTMLInputElement>('input:checked');
+  if (kept) show(kept);
+</script>
+
+<style>
+  .closing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: clamp(2.25rem, 1rem + 5vw, 5rem) clamp(1rem, 5vw, 4rem);
+    border-radius: var(--radius-stage);
+    background: var(--stage);
+    text-align: center;
+  }
+  .line {
+    margin-block-start: var(--space-4);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: #2f463a;
+  }
+  fieldset {
+    min-inline-size: 0;
+    margin-block-start: var(--space-6);
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-inline: auto;
+    padding: 0;
+    font-weight: 600;
+  }
+  .sizes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-3);
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    z-index: 1; /* stays the tap area while the pill is pressed */
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label span {
+    display: grid;
+    place-items: center;
+    min-block-size: 3rem;
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--page);
+    box-shadow: inset 0 0 0 1.5px var(--line-2);
+    font-weight: 600;
+  }
+  input:checked + span {
+    background: var(--forest);
+    color: var(--on-forest);
+    box-shadow: none;
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  .bubble {
+    max-inline-size: 25rem;
+    margin-block: var(--space-6) var(--space-4);
+    padding: 0.875rem 1.125rem;
+    border-radius: 20px;
+    border-end-end-radius: 6px;
+    background: var(--page);
+    text-align: start;
+    font-size: var(--text-lg);
+    line-height: 1.4;
+    transform-origin: 100% 100%;
+  }
+  .go {
+    max-inline-size: 100%;
+  }
+  :global(html:not(.js)) :is(fieldset, .bubble) {
+    display: none;
+  }
+  :global(html:not(.js)) .go {
+    margin-block-start: var(--space-6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    label span {
+      transition: transform 0.16s var(--ease);
+    }
+    label:active span {
+      transform: scale(0.96);
+    }
+  }
+</style>
