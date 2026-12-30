@@ -61,7 +61,10 @@ const after = Astro.slots.has('after');
       text-align: center;
     }
     /* Everything lines up on the middle; a boxed note keeps its own words to the left. */
-    .page-hero:not(.has-visual) :is(.hero-title, .lede, .hero-after > :global(*)) {
+    .page-hero:not(.has-visual) :is(.hero-title, .lede) {
+      margin-inline: auto;
+    }
+    .page-hero:not(.has-visual) .hero-after > :global(*) {
       margin-inline: auto;
     }
     .page-hero:not(.has-visual) :global(.note) {
