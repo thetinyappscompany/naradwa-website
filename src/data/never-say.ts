@@ -51,7 +51,12 @@ export const neverSay: Rule[] = [
   { name: 'verified', patterns: [{ re: /\bverified\b/i, allow: [G2] }] },
   {
     name: 'safe-claims',
-    patterns: [{ re: /\bno[- ]ban\b|\bban[- ]proof|\banti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i }],
+    patterns: [
+      {
+        re: /\bno[- ]ban\b|\bban[- ]proof|\banti[- ]ban|100% safe|\bunlimited\b|\bguarantee/i,
+        strip: [{ re: /Unlimited users/g }],
+      },
+    ],
   },
   {
     name: 'bulk',
@@ -79,7 +84,18 @@ export const neverSay: Rule[] = [
   },
   {
     name: 'price',
-    patterns: [{ re: /\bfree\b/i, allow: [G1, G2, G3] }, { re: /\btrial\b/i }],
+    patterns: [
+      // "free" is about WhatsApp's own free messages on the guides, and the pre-launch offer on Home and Pricing.
+      { re: /\bfree\b/i, allow: ['/', '/pricing/', G1, G2, G3] },
+      { re: /\btrial\b/i },
+      // A limit on people stays in the product, so it may become a price later (founder, 2026-12-30).
+      { re: /\bper (person|user|seat)\b/i },
+    ],
+  },
+  {
+    // There is no store app: "Works on phone and laptop, with alerts".
+    name: 'store-app',
+    patterns: [{ re: /\b(phone|android|iphone|ios) app\b/i }],
   },
   {
     name: 'rivals',

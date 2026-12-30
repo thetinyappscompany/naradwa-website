@@ -21,4 +21,4 @@ Source of every answer: chapter 18, "Honest answers to hard questions". The Chap
 | `groups`: Works with groups, including groups several of your numbers are in; such a group is one chat and you choose which number replies. | 06-groups, "Shared groups: one chat, "+N" and "Reply as"" |
 | `outage`: After a short outage, messages that waited at WhatsApp come in when the connection returns. | 02-how-it-works, "When NaradWa cannot work" (Things on the server: Connector down). "Short": after a long site outage a catch-up can fail and wait for an admin's Try again (`naradwa/catchup.py` at origin/develop, 0.16.0), so nothing is promised for a long one. |
 | `outage`: If the phone that owns the number stays unused for about two weeks, WhatsApp logs the link out; then the QR code is scanned again. | facts-sheet.md §C; 02-how-it-works, "When NaradWa cannot work" (The phone is offline for a long time) |
-| `numbers-users`: No limit on numbers or team members is built into NaradWa. | 18-marketing-and-sales-messages, "Honest answers" |
+| `numbers-users`: Unlimited users on every plan; the price list goes up to 10 WhatsApp numbers. | docs/claims/pricing.md |

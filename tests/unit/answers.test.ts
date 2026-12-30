@@ -1,3 +1,4 @@
+import { PRICE } from '../../src/data/prices';
 import { expect, test } from 'vitest';
 import { ANSWERS, answer } from '../../src/data/answers';
 import { findBanned } from '../../src/lib/never-say';
@@ -75,8 +76,8 @@ test('restricted keeps to the source: the first week or two, not a few weeks', (
   expect(answer('restricted').a).not.toContain('few weeks');
 });
 
-test('numbers-users says only that no limit is built in', () => {
-  expect(answer('numbers-users').a).toBe('No limit is built into NaradWa.');
+test('numbers-users agrees with the price list', () => {
+  expect(answer('numbers-users').a).toBe(`Unlimited users on every plan. Our price list goes up to ${PRICE.maxNumbers} WhatsApp numbers; for more, message us.`);
 });
 
 test('answer() throws on an unknown id', () => {

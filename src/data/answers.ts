@@ -65,7 +65,7 @@ export const ANSWERS: Answer[] = [
   {
     id: 'numbers-users',
     q: 'How many numbers and team members can we add?',
-    a: 'No limit is built into NaradWa.',
+    a: 'Unlimited users on every plan. Our price list goes up to 10 WhatsApp numbers; for more, message us.',
     chapter: CH18,
   },
 ];

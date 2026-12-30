@@ -49,13 +49,13 @@ test('the home page has Organization and WebSite structured data', () => {
   expect(types).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
 });
 
-test('product and pricing carry SoftwareApplication with no offers and no rating', () => {
+test('product and pricing carry SoftwareApplication with the listed price and no rating', () => {
   for (const path of ['/product/', '/pricing/']) {
     const app = ldOf(pages.find((p) => p.path === path)!).find((o) => o['@type'] === 'SoftwareApplication');
     expect(app, path).toBeTruthy();
     expect(app).toMatchObject({ applicationCategory: 'BusinessApplication', operatingSystem: 'Web' });
-    expect(app, path).not.toHaveProperty('offers');
-    expect(JSON.stringify(app)).not.toMatch(/aggregateRating|"rating|offers/i);
+    expect(app!.offers, path).toMatchObject({ '@type': 'Offer', price: 2499, priceCurrency: 'INR', url: 'https://naradwa.com/pricing/' });
+    expect(JSON.stringify(app)).not.toMatch(/aggregateRating|"rating/i);
   }
 });
 

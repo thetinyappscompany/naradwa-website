@@ -1,57 +1,82 @@
 ---
-// Pricing: prices are not decided, so the page says to talk to us and what we ask in order to
-// quote. The price slot is drawn only when site.show.prices is on (empty until pricing is decided).
-// Claims: docs/claims/pricing.md. Never: an amount, "free", "trial" or a plan name.
+// Pricing: the founder's pre-launch prices of 2026-12-30, all read from src/data/prices.ts.
+// Claims and the agreed wording: docs/claims/pricing.md.
 import Base from '../components/layout/Base.astro';
-import Card from '../components/ui/Card.astro';
+import Checks from '../components/ui/Checks.astro';
 import Closing from '../components/ui/Closing.astro';
-import Grid from '../components/ui/Grid.astro';
+import Icon from '../components/ui/Icon.astro';
 import PageHero from '../components/ui/PageHero.astro';
+import PricePicker from '../components/ui/PricePicker.astro';
 import Section from '../components/ui/Section.astro';
 import SectionHead from '../components/ui/SectionHead.astro';
 import Sources from '../components/ui/Sources.astro';
-import TrustLines from '../components/ui/TrustLines.astro';
+import { PRICE, rs } from '../data/prices';
 import { breadcrumbJsonLd, softwareJsonLd } from '../lib/seo';
-import { site } from '../site.config';
 
 const page = 'Pricing';
 const path = '/pricing/';
 const seen = new Date('2026-12-06');
+const list = [
+  { what: 'Your first WhatsApp number', price: rs(PRICE.firstNumber), per: 'a month' },
+  { what: 'Each extra number', price: rs(PRICE.extraNumber), per: 'a month' },
+  { what: `Extra ${PRICE.extraStorage.gb} GB of storage, if you need it`, price: rs(PRICE.extraStorage.monthly), per: 'a month' },
+];
 ---
 
 <Base
   title="Pricing"
-  description="NaradWa's price depends on your team. Tell us how many people reply to customers and how many WhatsApp numbers you use, and we will tell you."
+  description={`NaradWa costs ${rs(PRICE.firstNumber)} a month for the first WhatsApp number and ${rs(PRICE.extraNumber)} for each extra one. Unlimited users, every feature included.`}
   path={path}
   page={page}
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: page, path }]), softwareJsonLd()]}
 >
-  <Section id="talk">
-    <PageHero
-      page={page}
-      lede="The price depends on two things, so send them to us on WhatsApp."
-    >
-      <Fragment slot="title">Tell us your team, we tell you the price</Fragment>
-      <div slot="after" class="after">
-        <TrustLines />
-        <p class="lede">To see what you would be paying for, read <a href="/product/">what NaradWa does</a>.</p>
-      </div>
+  <Section id="price">
+    <PageHero page={page} cta={false} lede="You pay for your WhatsApp numbers. Your whole team can use them.">
+      <Fragment slot="title">Every feature, one simple price</Fragment>
     </PageHero>
+    <div class="two">
+      <PricePicker />
+      <div class="offer" data-offer>
+        <Icon name="gift" weight="fill" size={48} />
+        <h2>Join before launch, get {PRICE.offer.months} months free</h2>
+        <p>Use up to {PRICE.offer.numbers} numbers and {PRICE.offer.storageGb} GB of storage in the free months.</p>
+      </div>
+    </div>
   </Section>
 
-  <Section id="what-we-ask" tone="soft">
-    <SectionHead>The two things we ask</SectionHead>
-    <div>
-      <Grid cols={2}>
-        <Card tone="page">
-          <h3>How big is your team?</h3>
-          <p>How many people will read and reply to customer chats, in sales, support or accounts.</p>
-        </Card>
-        <Card tone="page">
-          <h3>How many WhatsApp numbers?</h3>
-          <p>Count each number your customers write to, such as one for sales and one for support.</p>
-        </Card>
-      </Grid>
+  <Section id="list" tone="soft">
+    <div class="cols">
+      <div>
+        <h2>The price list</h2>
+        <dl class="list">
+          {
+            list.map((l) => (
+              <div>
+                <dt>{l.what}</dt>
+                <dd>
+                  <b>{l.price}</b> {l.per}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="small">
+          Pay yearly: pay for {PRICE.yearlyMonths} months and get 12. Taxes, if any, are extra. More than {PRICE.maxNumbers} numbers? Message us on WhatsApp for a price.
+        </p>
+      </div>
+      <div>
+        <h2>In every plan</h2>
+        <div class="checks">
+          <Checks
+            items={[
+              'Unlimited users on every plan.',
+              `${PRICE.storagePerNumberGb} GB of storage with each number, shared across all your numbers.`,
+              'Works on phone and laptop, with alerts.',
+            ]}
+          />
+        </div>
+        <p class="small"><a href="/product/">See every feature</a></p>
+      </div>
     </div>
   </Section>
 
@@ -63,7 +88,6 @@ const seen = new Date('2026-12-06');
         number the way WhatsApp Web does. Read <a href="/how-naradwa-connects/">how NaradWa connects to WhatsApp</a>
         before you decide.
       </p>
-      <p>This is about WhatsApp's charges only, not NaradWa's own price.</p>
       <Sources
         level={3}
         title="Source for the Business Platform's prices"
@@ -78,21 +102,73 @@ const seen = new Date('2026-12-06');
     </div>
   </Section>
 
-  {
-    site.show.prices && (
-      <Section id="price-slot">
-        {/* Kept empty on purpose: its shape is designed when pricing is decided. */}
-      </Section>
-    )
-  }
-
-  <Closing page={page} title="Send us your two answers" line="We will reply with a price for your team." />
+  <Closing page={page} title="Want the free months?" line="Send us a message on WhatsApp before we launch." />
 </Base>
 
 <style>
-  .after {
+  .two {
     display: grid;
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-start: var(--space-7);
+  }
+  .offer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.25rem, 0.5rem + 3vw, 2.5rem) min(clamp(1.25rem, 0.5rem + 3vw, 2.5rem), 7.5vw);
+    border-radius: var(--radius-stage);
+    background: var(--stage);
+  }
+  .offer :global(.icon) {
+    margin-block-end: auto;
+    color: var(--green);
+  }
+  .offer h2 {
+    margin-block-start: var(--space-6);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  }
+  .offer p {
+    margin-block-start: var(--space-3);
+    color: #2f463a;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  @media (min-width: 980px) {
+    .two {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-9);
+    }
+  }
+  .list {
+    margin-block-start: var(--space-6);
+    border-block-end: 1px solid var(--line-2);
+  }
+  .list div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-4);
+    border-block-start: 1px solid var(--line-2);
+  }
+  .list b {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .checks {
+    margin-block-start: var(--space-6);
+  }
+  .small {
+    margin-block-start: var(--space-4);
+    color: var(--ink-2);
   }
   /* Kept whole on one line, and broken only when the line itself is narrower than the word. */
   .nowrap {
@@ -107,5 +183,21 @@ const seen = new Date('2026-12-06');
   .fact > :global([data-sources]),
   .fact > :global(:has([data-sources])) {
     margin-block-start: var(--space-3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .offer :global(.icon) {
+      animation: gift 0.9s var(--spring) 0.7s both;
+      transform-origin: 50% 90%;
+    }
+  }
+  @keyframes gift {
+    from {
+      opacity: 0;
+      transform: scale(0.5) rotate(-18deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.12) rotate(9deg);
+    }
   }
 </style>

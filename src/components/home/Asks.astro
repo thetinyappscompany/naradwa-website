@@ -3,28 +3,32 @@
 // (src/data/answers.ts), word for word; each opens on a tap, needs no script, and is always in the
 // page's HTML.
 import { answer } from '../../data/answers';
+import { PRICE, rs } from '../../data/prices';
 import Icon from '../ui/Icon.astro';
 
-const items = [
+const items: { q: string; a: string; more?: { href: string; text: string } }[] = [
   answer('restricted'),
   answer('phone-on'),
   answer('access'),
   {
     q: 'What does it cost?',
-    a: 'The price depends on how many people reply to customers and how many WhatsApp numbers you use. Send us both and we will tell you.',
+    a: `${rs(PRICE.firstNumber)} a month for your first WhatsApp number and ${rs(PRICE.extraNumber)} for each extra one. Your whole team can use them.`,
+    more: { href: '/pricing/', text: 'See the price list' },
   },
 ];
 ---
 
 <div class="asks">
   {
-    items.map(({ q, a }) => (
+    items.map(({ q, a, more }) => (
       <details name="asks">
         <summary>
           <h3>{q}</h3>
           <span class="sign"><Icon name="plus" weight="bold" size={22} /></span>
         </summary>
-        <p>{a}</p>
+        <p>
+          {a} {more && <a href={more.href}>{more.text}</a>}
+        </p>
       </details>
     ))
   }

@@ -165,5 +165,7 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 ### Smaller points
 
 - [ ] **Founder:** the Contact page shows email and phone only once, beside the demo form.
-- [ ] **Founder:** the Pricing page says "Prices are not on this page yet." The word "yet" hints that prices will come. Keep or remove.
+- [ ] **Founder:** is the company registered for GST? The prices say "Taxes, if any, are extra" until you answer.
+- [ ] **Founder:** how long does an early customer keep today's price after the 3 free months, and is there a refund on a yearly plan? *Why: buyers will ask, and the site does not say.*
+- [ ] **Founder:** take the "join before launch" offer down on launch day (Home and Pricing).
 - [ ] **Founder:** guides show "By the team at The Tiny Apps Company" until your name is added.

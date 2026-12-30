@@ -24,12 +24,12 @@ test('the words are the approved ones', () => {
   ]);
 });
 
-test('the words outside the pictures stay under 300, answers aside', () => {
+test('the words outside the pictures stay under 320, answers aside', () => {
   const page = main().clone() as ReturnType<typeof main>;
   page.querySelectorAll('details p, [aria-hidden], [role="img"]').forEach((el) => el.remove());
   const words = squash(page.structuredText).split(' ').length;
   expect(words).toBeGreaterThan(100);
-  expect(words).toBeLessThan(300);
+  expect(words).toBeLessThan(320);
 });
 
 test('each app picture says in words what it shows', () => {

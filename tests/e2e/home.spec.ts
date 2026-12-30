@@ -136,6 +136,6 @@ test('a question opens on a tap and closes the one before', async ({ page }) => 
   await page.getByText('Can my number get banned?').click();
   await expect(page.getByText('WhatsApp can restrict any number')).toBeVisible();
   await page.getByText('What does it cost?').click();
-  await expect(page.getByText('The price depends on how many people')).toBeVisible();
+  await expect(page.getByText('Rs 2,499 a month for your first')).toBeVisible();
   await expect(page.locator('.asks details[open]')).toHaveCount(1);
 });

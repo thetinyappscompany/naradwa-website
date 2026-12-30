@@ -42,6 +42,11 @@ test('safe claims are banned everywhere', () => {
     expect(rules(t, G6)).toEqual(['safe-claims']);
   }
 });
+test('only the approved words may say unlimited, and no store app is claimed', () => {
+  expect(findBanned('Unlimited users on every plan.', '/pricing/')).toEqual([]);
+  expect(rules('unlimited numbers', '/pricing/')).toEqual(['safe-claims']);
+  for (const t of ['our phone app', 'an Android app', 'iPhone app']) expect(rules(t, '/')).toEqual(['store-app']);
+});
 test('bulk is allowed on the honest page, guide 3 and guide 6', () => {
   expect(rules('bulk sending', '/pricing/')).toEqual(['bulk']);
   for (const p of [HC, G3, G6]) expect(findBanned('bulk sending', p)).toEqual([]);
@@ -74,9 +79,10 @@ test('features that are not built stay banned, with their small allowances', () 
   expect(findBanned('analytics', '/privacy/')).toEqual([]);
   expect(rules('reports', '/privacy/')).toEqual(['not-built']);
 });
-test('free is allowed on guides 1 to 3, trial is banned everywhere', () => {
-  expect(rules('free', '/pricing/')).toEqual(['price']);
-  for (const p of [G1, G2, G3]) {
+test('free is allowed on guides 1 to 3, Home and Pricing; trial and a price per person are banned everywhere', () => {
+  expect(rules('free', '/product/')).toEqual(['price']);
+  expect(rules('you never pay per person', '/pricing/')).toEqual(['price']);
+  for (const p of ['/', '/pricing/', G1, G2, G3]) {
     expect(findBanned('free', p)).toEqual([]);
     expect(rules('a trial', p)).toEqual(['price']);
   }

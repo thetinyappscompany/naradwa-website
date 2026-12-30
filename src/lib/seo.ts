@@ -1,3 +1,4 @@
+import { PRICE } from '../data/prices';
 import { site } from '../site.config';
 import { isoDate } from './dates';
 import { isPlaceholder } from './placeholders';
@@ -67,7 +68,7 @@ export function websiteJsonLd(): object {
   };
 }
 
-/** The product as software. No offers and no rating: the site names no price and shows no review. */
+/** The product as software, with the first number's monthly price. No rating: the site shows no review. */
 export function softwareJsonLd(): object {
   return {
     '@context': 'https://schema.org',
@@ -76,6 +77,18 @@ export function softwareJsonLd(): object {
     url: HOME,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
+    offers: {
+      '@type': 'Offer',
+      url: canonical('/pricing/'),
+      price: PRICE.firstNumber,
+      priceCurrency: 'INR',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: PRICE.firstNumber,
+        priceCurrency: 'INR',
+        unitText: 'month, first WhatsApp number',
+      },
+    },
   };
 }
 

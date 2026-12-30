@@ -16,5 +16,6 @@ Home, the fuller page of 2026-12-30. Chapters are of the product document (`docs
 | An order becomes a task, given to a teammate with a date. | The same claim on Problems (docs/claims/problems.md) |
 | The last 7 days of chats come in. | The same claim on How it works (docs/claims/how-it-works.md) |
 | Our own company runs on NaradWa every day. | The founder's word; the same line on About (docs/claims/about.md) |
+| Join before launch, get 3 months free. | docs/claims/pricing.md |
 | The answers under "Before you message us". | docs/claims/answers.md; the price answer: docs/claims/pricing.md |
 | The five trades and their customers' messages. | Example chats in src/content/industries/, shortened; made-up people |
