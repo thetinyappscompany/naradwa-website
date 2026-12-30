@@ -9,7 +9,7 @@ export const PRICE = {
   yearlyMonths: 10,
   /** Above this, the price is agreed on WhatsApp. */
   maxNumbers: 10,
-  offer: { months: 3, numbers: 5, storageGb: 20 },
+  offer: { months: 3, numbers: 5, storageGb: 20, priceHeldYears: 1 },
 } as const;
 
 /** "Rs 1,04,950": amounts are always written with Rs and Indian commas. */

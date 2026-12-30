@@ -165,7 +165,7 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 ### Smaller points
 
 - [ ] **Founder:** the Contact page shows email and phone only once, beside the demo form.
-- [ ] **Founder:** is the company registered for GST? The prices say "Taxes, if any, are extra" until you answer.
-- [ ] **Founder:** how long does an early customer keep today's price after the 3 free months, and is there a refund on a yearly plan? *Why: buyers will ask, and the site does not say.*
+- [x] **Founder:** GST answered on 30 December: not registered, so the Pricing page says "We do not charge GST." If the company registers later, change that line the same day.
+- [x] **Founder:** answered on 30 December: an early customer keeps today's price for one year after the free months, and yearly plans are not refunded. *The lawyer should read the no-refund line.*
 - [ ] **Founder:** take the "join before launch" offer down on launch day (Home and Pricing).
 - [ ] **Founder:** guides show "By the team at The Tiny Apps Company" until your name is added.

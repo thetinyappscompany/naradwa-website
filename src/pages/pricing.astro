@@ -39,7 +39,7 @@ const list = [
       <div class="offer" data-offer>
         <Icon name="gift" weight="fill" size={48} />
         <h2>Join before launch, get {PRICE.offer.months} months free</h2>
-        <p>Use up to {PRICE.offer.numbers} numbers and {PRICE.offer.storageGb} GB of storage in the free months.</p>
+        <p>Use up to {PRICE.offer.numbers} numbers and {PRICE.offer.storageGb} GB of storage in the free months. After that, today's price stays the same for you for {PRICE.offer.priceHeldYears === 1 ? 'one year' : `${PRICE.offer.priceHeldYears} years`}.</p>
       </div>
     </div>
   </Section>
@@ -61,7 +61,7 @@ const list = [
           }
         </dl>
         <p class="small">
-          Pay yearly: pay for {PRICE.yearlyMonths} months and get 12. Taxes, if any, are extra. More than {PRICE.maxNumbers} numbers? Message us on WhatsApp for a price.
+          Pay yearly: pay for {PRICE.yearlyMonths} months and get 12. Yearly plans are not refunded if you stop midway. We do not charge GST. More than {PRICE.maxNumbers} numbers? Message us on WhatsApp for a price.
         </p>
       </div>
       <div>

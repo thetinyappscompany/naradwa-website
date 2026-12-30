@@ -27,8 +27,9 @@ test('the agreed wording is there', () => {
   expect(section('list')).toContain('Unlimited users on every plan.');
   expect(section('list')).toContain('Works on phone and laptop, with alerts.');
   expect(section('list')).toContain('Pay yearly: pay for 10 months and get 12.');
+  expect(section('list')).toContain('Yearly plans are not refunded if you stop midway. We do not charge GST.');
   expect(section('list')).toContain('More than 10 numbers? Message us on WhatsApp');
-  expect(squash(page().root.querySelector('[data-offer]')!.text)).toBe('Join before launch, get 3 months free Use up to 5 numbers and 20 GB of storage in the free months.');
+  expect(squash(page().root.querySelector('[data-offer]')!.text)).toBe('Join before launch, get 3 months free Use up to 5 numbers and 20 GB of storage in the free months. After that, today\'s price stays the same for you for one year.');
 });
 
 test('Home makes the same offer and links to the price list', () => {
