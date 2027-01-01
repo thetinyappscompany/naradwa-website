@@ -4,7 +4,7 @@ export const site = {
   salesWhatsApp: '919737566609',               // digits only, country code first, no "+"
   email: 'connect@naradwa.com', phone: '+91 97375 66609', address: 'Office 101, Kalp Business Center, Citylight, Surat, Gujarat 395007',
   supportHours: 'Monday to Friday, 11 am to 6 pm',
-  founder: { name: 'TODO:founder-name', role: 'Founder', photo: 'TODO:founder-photo', note: 'TODO:founder-note' },
+  founder: { name: 'TODO:founder-name', role: 'Founder' }, // only signs the guides; unset, they are by the team
   show: { trial: false, stories: false, chatIsDemo: false,
           industries: true,                    // the five pages at /for/<trade>/ (Task 18)
           trust: { gstInvoice: false, supportHours: false, dataLocation: false, madeInIndia: false } },

@@ -1,6 +1,6 @@
 # Claims: About (`/about/`)
 
-Written to product version 0.10.3. Nothing is said about the founder, the team's size, or the company's age, size or city. The founder block is `src/components/ui/Founder.astro`: until the founder fills in `site.founder`, each missing part shows a bracketed note.
+Written to product version 0.10.3. Nothing is said about the founder, the team's size, or the company's age, size or city. The founder asked on 1 January 2027 to take the founder's name, photo and note off the page.
 
 | Claim | Chapter |
 |---|---|

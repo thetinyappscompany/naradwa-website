@@ -1,12 +1,10 @@
 ---
 // About: why NaradWa exists, who makes it, and where the name comes from. Claims: docs/claims/about.md.
-// Nothing here is invented about the founder, the team or the company. The founder block is the
-// one Home shows: until site.founder is filled in, each missing part shows a bracketed note.
+// Nothing here is invented about the team or the company, and the founder is not named (founder, 2027-01-01).
 // The name story speaks of Narad the messenger only, never of what "Wa" stands for.
 import Base from '../components/layout/Base.astro';
 import Card from '../components/ui/Card.astro';
 import Closing from '../components/ui/Closing.astro';
-import Founder from '../components/ui/Founder.astro';
 import Grid from '../components/ui/Grid.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import Section from '../components/ui/Section.astro';
@@ -32,8 +30,6 @@ const path = '/about/';
       <Fragment slot="title">Why we built NaradWa</Fragment>
       <p slot="after" class="lede">Our own company runs on NaradWa every day.</p>
     </PageHero>
-
-    <div class="founder-row"><Founder /></div>
   </Section>
 
   <Section id="company" tone="soft">
@@ -84,9 +80,6 @@ const path = '/about/';
 </Base>
 
 <style>
-  .founder-row {
-    margin-block-start: var(--space-8);
-  }
   .body {
     margin-block-start: 0;
     color: var(--ink-2);

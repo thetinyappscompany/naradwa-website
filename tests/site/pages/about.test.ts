@@ -1,6 +1,4 @@
 import { expect, test } from 'vitest';
-import { isPlaceholder } from '../../../src/lib/placeholders';
-import { site } from '../../../src/site.config';
 import { loadPages } from '../dist';
 import { expectPage } from '../expect-page';
 
@@ -27,14 +25,9 @@ test('/about/ never says what "Wa" stands for', () => {
 
 const mainText = () => page().root.querySelector('main')!.text.replace(/\s+/g, ' ');
 
-test('/about/ shows the founder block, with honest placeholders', () => {
-  const words = (path: string) => {
-    const blocks = loadPages().find((p) => p.path === path)!.root.querySelectorAll('[data-founder]');
-    expect(blocks, path).toHaveLength(1);
-    return blocks[0].structuredText.replace(/\s+/g, ' ').trim();
-  };
-  expect(words('/about/')).toContain('The Tiny Apps Company');
-  if (isPlaceholder(site.founder.note)) expect(words('/about/')).toContain("[founder's note to be added]");
+test('/about/ says nothing of the founder, and has no blank left to fill in', () => {
+  expect(mainText()).not.toMatch(/founder/i);
+  expect(mainText()).not.toContain('to be added');
 });
 
 test('/about/ says who the company is, and that it runs on NaradWa only once', () => {

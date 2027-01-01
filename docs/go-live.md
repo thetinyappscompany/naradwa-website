@@ -24,8 +24,7 @@ The website is built. It is **not public yet**. This page lists what is left bef
 
 ### Your story
 
-- [ ] **Founder:** give your name, a photo and a short note on why you built NaradWa. We can draft the note after a short talk. *Why: with no customer reviews yet, you are the proof.*
-- [ ] **Developer:** put the photo in the website's `public` folder and set its address in the settings. *Why: the photo will not show without this.*
+- [x] **Founder:** decide if the site names you. On 1 January 2027 you said no: the About page has no founder name, photo or note.
 
 ### Domain, accounts and reviews
 
@@ -69,8 +68,6 @@ The developer ran `npm run golive` on 1 January 2027. It lists settings that are
 
 ```
 founder.name
-founder.photo
-founder.note
 analytics.clarityId
 ```
 
@@ -166,4 +163,4 @@ Please read these and tick the ones you agree with. Say no to any line and we wi
 - [x] **Founder:** GST answered on 30 December: not registered, so the Pricing page says "We do not charge GST." If the company registers later, change that line the same day.
 - [x] **Founder:** answered on 30 December: an early customer keeps today's price for one year after the free months, and yearly plans are not refunded. *The lawyer should read the no-refund line.*
 - [ ] **Founder:** take the "join before launch" offer down on launch day (Home and Pricing).
-- [ ] **Founder:** guides show "By the team at The Tiny Apps Company" until your name is added.
+- [ ] **Founder:** guides show "By the team at The Tiny Apps Company" until your name is added, which is fine to keep.
