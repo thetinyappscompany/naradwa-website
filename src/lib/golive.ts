@@ -4,14 +4,14 @@ import { findPlaceholders, isPlaceholderNumber } from './placeholders.ts';
 interface Settings {
   salesWhatsApp: string;
   analytics: { provider: string; clarityId?: string };
-  legalReviewed: boolean;
+  legalApproved: boolean;
 }
 
-/** Every setting still starting "TODO:", a sales number with no digits, no counting tool, no lawyer's read. */
+/** Every setting still starting "TODO:", a sales number with no digits, no counting tool, legal pages not approved. */
 export function goLiveBlanks(settings: Settings): string[] {
   const left = findPlaceholders(settings);
   if (isPlaceholderNumber(settings.salesWhatsApp) && !left.includes('salesWhatsApp')) left.unshift('salesWhatsApp');
   if (settings.analytics.provider === 'none') left.push('analytics: none');
-  if (!settings.legalReviewed) left.push('legalReviewed: false');
+  if (!settings.legalApproved) left.push('legalApproved: false');
   return left;
 }

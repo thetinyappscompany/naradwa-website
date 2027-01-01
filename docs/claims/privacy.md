@@ -1,8 +1,8 @@
 # Claims: Privacy notice (`/privacy/`)
 
-A draft for legal review. Product claims are written to version 0.10.3, except a row that names a later release: that row was checked against the product code at 0.16.0 on 2026-12-28. Claims about this website point to the website's own code. Rows marked `lawyer to confirm` are commitments of ours with no other source: the lawyer confirms or changes each before go-live.
+Approved by the founder on 1 January 2027; no lawyer has read it yet. Product claims are written to version 0.10.3, except a row that names a later release: that row was checked against the product code at 0.16.0 on 2026-12-28. Claims about this website point to the website's own code. Rows marked `lawyer to confirm` are commitments of ours with no other source: the lawyer confirms or changes each before go-live.
 
-The page's own unset details (counting tool, web host) live in `legal` in `src/site.config.ts`, so `npm run golive` lists them. The `Draft for legal review` box shows until `legalReviewed` there is true, whether or not the blanks are filled.
+The page's own unset details (counting tool, web host) live in `legal` in `src/site.config.ts`, so `npm run golive` lists them. The `Draft` box shows while `legalApproved` there is false, whether or not the blanks are filled.
 
 | Claim | Chapter |
 |---|---|
@@ -20,7 +20,7 @@ The page's own unset details (counting tool, web host) live in `legal` in `src/s
 | An admin at your company can hide a chat, which keeps its messages, or erase a hidden chat for good. | `naradwa/hiding.py`, `naradwa/api/hidden.py` at origin/develop (0.11.0) |
 | India's data law: main duties apply from mid-May 2027 (18 months after the Rules were notified in November 2025). | facts-sheet.md §H (wording as the sheet's caveat asks). The page links the secondary source we read, CorpBridge; the official page could not be opened. |
 | We use what you send on WhatsApp to reply, to arrange a demo and to follow up on your enquiry. | lawyer to confirm |
-| How we handle product data for a customer is set out in a separate agreement between that customer and us. | lawyer to confirm (design spec section 6: subscription terms are a separate document, not part of this build) |
+| How we handle the data of companies that use NaradWa is in the company's Privacy Policy. | thetinyappscompany.com/privacy, which names NaradWa since 2027-01-01. lawyer to confirm |
 | You can ask us what we hold about you, and ask us to correct it or delete it. | lawyer to confirm |
 | When what we collect changes, we will change this notice and its date. | lawyer to confirm |
 | The website has no login and no account to sign up for. | Fact about this website. Checked by `tests/site/pages/legal.test.ts`, "no built page posts a form to us or asks for a password" (no form with an action or a post method, and no password field, on any built page). |

@@ -18,7 +18,7 @@ The website is built. It is **not public yet**. This page lists what is left bef
 - [x] **Founder:** give a company email address: connect@naradwa.com. It is in the site.
 - [ ] **Founder:** make sure the mailbox connect@naradwa.com exists and someone reads it. *Why: a message to a mailbox that does not exist is lost.*
 - [x] **Founder:** give a company phone number. It is the sales number.
-- [ ] **Founder:** give the company's full legal name and office address. The site now says "The Tiny Apps Company"; check that this is right. There is no GST number, so the site shows none. *Why: buyers and the lawyer look for these.*
+- [x] **Founder:** give the company's full legal name and office address. On 1 January 2027 you chose the address that the company website shows: Office 101, Kalp Business Center, Citylight, Surat, Gujarat 395007. There is no GST number, so the site shows none.
 - [x] **Founder:** give your support hours: Monday to Friday, 11 am to 6 pm.
 - [ ] **Founder:** say which of these are true: where customer data is kept, made in India. Each line stays hidden until you confirm it. *Why: the site must not claim what is not true.*
 
@@ -40,8 +40,8 @@ The website is built. It is **not public yet**. This page lists what is left bef
 - [ ] **Lawyer:** confirm the line on law and courts: the laws of India, courts in Surat. *Why: the city is the founder's choice; a lawyer should agree.*
 - [ ] **Founder and lawyer:** confirm the one line the site now uses on bulk sending: "NaradWa is for conversations with people who wrote to you or asked to hear from you. It is not for cold bulk messaging." NaradWa can send one message to many chosen customers, or to up to 25 groups, and it does not check who is on the list. *Why: the words must match what you sell and what the lawyer accepts.*
 - [ ] **Lawyer:** note that the Privacy page names a news page, CorpBridge, as the source of the data law dates. *Why: it is not the government's own page, which we could not open.*
-- [ ] **Developer:** after the lawyer has read both pages, change `legalReviewed` to `true` in `src/site.config.ts`. Only this switch takes the "Draft for legal review" box away. Filling the blanks does not. *Why: the box is the only warning that the words are not checked.*
-- [ ] **Developer:** if the lawyer changes any words, change the date on that page too. Both pages now say 30 December 2026. *Why: the date must be the day the words last changed.*
+- [x] **Founder:** approve the words of Privacy and Terms. Done on 1 January 2027, without a lawyer, so that Razorpay can check the site. The "Draft" box is gone (`legalApproved` in `src/site.config.ts`), and no page says that a lawyer has read it. The lawyer lines above stay open.
+- [ ] **Developer:** if the lawyer changes any words, change the date on that page too. Both pages now say 1 January 2027. *Why: the date must be the day the words last changed.*
 
 ### The product must match the website
 
@@ -65,18 +65,16 @@ The website is built. It is **not public yet**. This page lists what is left bef
 
 ## 3. What the automatic go-live check says today
 
-The developer ran `npm run golive` on 30 December. It lists settings that are still blank. It said:
+The developer ran `npm run golive` on 1 January 2027. It lists settings that are still blank. It said:
 
 ```
-address
 founder.name
 founder.photo
 founder.note
 analytics.clarityId
-legalReviewed: false
 ```
 
-It ends with a "not ready" result while anything is listed. `analytics.clarityId` is the Microsoft Clarity project ID. `legalReviewed: false` means the lawyer has not finished.
+It ends with a "not ready" result while anything is listed. `analytics.clarityId` is the Microsoft Clarity project ID.
 
 It cannot see everything. It does not know if an outside fact has changed (section 4) or if you have approved the words.
 

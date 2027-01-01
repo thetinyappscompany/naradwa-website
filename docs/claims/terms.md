@@ -1,8 +1,8 @@
 # Claims: Terms of use (`/terms/`)
 
-A draft for legal review. The page makes almost no product claims. Rows marked `lawyer to confirm` are commitments of ours with no other source.
+Approved by the founder on 1 January 2027; no lawyer has read it yet. The page makes almost no product claims. Rows marked `lawyer to confirm` are commitments of ours with no other source.
 
-The page's own unset detail (governing law and courts) lives in `legal` in `src/site.config.ts`, so `npm run golive` lists it. The `Draft for legal review` box shows until `legalReviewed` there is true, whether or not the blank is filled.
+The page's own unset detail (governing law and courts) lives in `legal` in `src/site.config.ts`, so `npm run golive` lists it. The `Draft` box shows while `legalApproved` there is false, whether or not the blank is filled.
 
 | Claim | Chapter |
 |---|---|
@@ -12,7 +12,8 @@ The page's own unset detail (governing law and courts) lives in `legal` in `src/
 | Facts on the website are checked and dated, with sources linked. | Website: `Sources` and `Reviewed` on pages that state outside facts; `docs/facts-sheet.md` |
 | You may read the website, share its links and print its pages for your own use; do not copy large parts of it. | lawyer to confirm |
 | Prices here can change; the price a company agrees with us counts. | lawyer to confirm; docs/claims/pricing.md |
-| Using NaradWa is covered by a separate agreement between your company and us; these terms cover the website only. | lawyer to confirm (design spec section 6: subscription terms are a separate document) |
+| Signing up for NaradWa or paying for it is covered by the company's Terms & Conditions and Refund & Cancellation Policy. | thetinyappscompany.com/terms and /refund-policy, which name NaradWa since 2027-01-01. lawyer to confirm |
+| You can stop at any time; NaradWa works until the last paid day; a month or a year that has started is not refunded; double and failed payments are refunded in full. | Founder, 2026-12-30 (yearly) and 2027-01-01 (monthly) |
 | The website is offered as it is; as far as the law allows, we are not responsible for loss caused by relying on it. | lawyer to confirm |
 | When these terms change, we will change them here with a new date. | lawyer to confirm |
 | WhatsApp and Meta: their names belong to their owners. | lawyer to confirm |

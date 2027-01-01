@@ -1,8 +1,9 @@
 ---
-// Terms of use for this website: an honest draft for the company's lawyer to finish. Nothing
+// Terms of use for this website, approved by the founder; no lawyer has read them yet. Nothing
 // about the company is invented: unset details print as bracketed placeholders (data-placeholder).
-// Credits the Frappe Framework, as the brief asks. The draft box shows until site.legalReviewed
-// is true: filling in the blanks does not mean a lawyer has read the words.
+// Credits the Frappe Framework, as the brief asks. The draft box shows while site.legalApproved
+// is false: filling in the blanks does not mean that anyone approved the words.
+// The sign-up form asks customers to agree to this page, so it names the company's terms for buying.
 import Base from '../components/layout/Base.astro';
 import Closing from '../components/ui/Closing.astro';
 import Note from '../components/ui/Note.astro';
@@ -16,13 +17,13 @@ import { site } from '../site.config';
 
 const PAGE = 'Terms';
 const PATH = '/terms/';
-const WRITTEN = new Date('2026-12-30'); // the day these words last changed
+const WRITTEN = new Date('2027-01-01'); // the day these words last changed
 const note = (v: string, what: string) => ({ text: shown(v, what), placeholder: isPlaceholder(v) });
 const address = note(site.address, 'address');
 const email = note(site.email, 'email');
 const law = note(site.legal.governingLaw, 'governing law and courts');
 const blanks = [address, email, law].some((n) => n.placeholder);
-const draft = !site.legalReviewed;
+const draft = !site.legalApproved;
 ---
 
 <Base
@@ -38,8 +39,8 @@ const draft = !site.legalReviewed;
       {
         draft && (
           <Fragment slot="after">
-            <Note title="Draft for legal review" tone="yellow" icon="pencil-simple-line">
-              <p>These words are a draft and have not been checked by a lawyer yet.{blanks && ' Details in square brackets are still to be added.'}</p>
+            <Note title="Draft" tone="yellow" icon="pencil-simple-line">
+              <p>These words are a draft.{blanks && ' Details in square brackets are still to be added.'}</p>
             </Note>
           </Fragment>
         )
@@ -69,11 +70,18 @@ const draft = !site.legalReviewed;
       <p>Pictures of the product use made-up names and numbers.</p>
       <p>The prices here can change. The price your company agrees with us is the one that counts.</p>
 
-      <h2>Using NaradWa itself</h2>
+      <h2>Buying NaradWa, stopping and refunds</h2>
       <p>
-        Using NaradWa is covered by a separate agreement between your company and us. These terms cover this website
-        only.
+        When your company signs up for NaradWa or pays for it, the
+        <a href={`${site.companyPages}/terms`}>Terms &amp; Conditions</a> and the
+        <a href={`${site.companyPages}/refund-policy`}>Refund &amp; Cancellation Policy</a> of {site.company} apply.
       </p>
+      <p>
+        You can stop at any time. NaradWa then works until the last day you have paid for. A month or a year that has
+        started is not refunded. If you were charged twice, or money was taken for a payment that failed, we refund it in
+        full.
+      </p>
+      <p>Everything else on this page is about this website.</p>
 
       <h2>WhatsApp and other names</h2>
       <p>We name WhatsApp and Meta only to say what NaradWa works with. Their names belong to their owners.</p>

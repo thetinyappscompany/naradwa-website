@@ -6,7 +6,6 @@ import { loadPages } from '../dist';
 import { expectPage } from '../expect-page';
 
 const page = (path: string) => loadPages().find((p) => p.path === path)!;
-const hasPlaceholders = findPlaceholders(site).length > 0;
 
 test('the privacy page has its promised shape', () => {
   expectPage('/privacy/', { sections: ['hero', 'notice', 'closing'] });
@@ -17,20 +16,20 @@ test('the terms page has its promised shape', () => {
 });
 
 describe.each(['/privacy/', '/terms/'])('%s', (path) => {
-  test('is marked "Draft for legal review" exactly while the lawyer has not read it', () => {
+  test('is marked as a draft exactly while the founder has not approved it', () => {
     const hero = page(path).root.querySelector('[data-section="hero"]')!;
-    expect(hero.text.includes('Draft for legal review')).toBe(!site.legalReviewed);
+    expect(/draft/i.test(hero.text)).toBe(!site.legalApproved);
   });
 
-  test('the draft box hangs on legalReviewed alone, so filling the blanks cannot hide it', () => {
+  test('the draft box hangs on legalApproved alone, so filling the blanks cannot hide it', () => {
     const src = readFileSync(`src/pages${path.slice(0, -1)}.astro`, 'utf8');
-    expect(src).toContain('const draft = !site.legalReviewed;');
+    expect(src).toContain('const draft = !site.legalApproved;');
     expect(src).not.toContain('TODO:'); // every blank lives in site.config.ts, where golive sees it
   });
 
-  test('shows unset company details as bracketed placeholders', () => {
-    if (!hasPlaceholders) return;
-    expect(page(path).root.querySelectorAll('main [data-placeholder]').length).toBeGreaterThan(0);
+  test('shows a bracketed placeholder exactly while a detail it prints is unset', () => {
+    const unset = findPlaceholders({ address: site.address, email: site.email, legal: site.legal }).length > 0;
+    expect(page(path).root.querySelectorAll('main [data-placeholder]').length > 0).toBe(unset);
   });
 });
 
@@ -48,7 +47,7 @@ test('privacy covers counting without cookies, the demo form, product data, the 
 test('privacy links the source of the data-law date, and gives the day its words last changed', () => {
   const notice = page('/privacy/').root.querySelector('[data-section="notice"]')!;
   expect(notice.querySelector('a[href="https://corpbridge.in/compliance/dpdp-updates"]')).not.toBeNull();
-  expect(notice.querySelector('time[data-draft-date]')?.getAttribute('datetime')).toBe('2026-12-30');
+  expect(notice.querySelector('time[data-draft-date]')?.getAttribute('datetime')).toBe('2027-01-01');
 });
 
 test('terms credit the Frappe Framework', () => {
@@ -56,11 +55,22 @@ test('terms credit the Frappe Framework', () => {
   expect(notice.text).toContain('Frappe Framework');
 });
 
-test('the draft banner claims no review that has not happened', () => {
-  for (const path of ['/privacy/', '/terms/']) {
-    const hero = page(path).root.querySelector('[data-section="hero"]')!.text.replace(/\s+/g, ' ');
-    expect(hero).not.toContain('A lawyer is checking');
-  }
+test('no page claims that a lawyer has read it', () => {
+  for (const path of ['/privacy/', '/terms/']) expect(page(path).text).not.toMatch(/lawyer/i);
+});
+
+test('the legal pages link the company terms, refund policy and privacy policy', () => {
+  const links = (path: string) => page(path).root.querySelectorAll('main a').map((a) => a.getAttribute('href'));
+  expect(links('/terms/')).toEqual(expect.arrayContaining([
+    'https://thetinyappscompany.com/terms', 'https://thetinyappscompany.com/refund-policy',
+  ]));
+  expect(links('/privacy/')).toContain('https://thetinyappscompany.com/privacy');
+});
+
+test('terms say what happens to the money when a customer stops', () => {
+  const t = page('/terms/').text.replace(/\s+/g, ' ');
+  expect(t).toContain('works until the last day you have paid for');
+  expect(t).toContain('A month or a year that has started is not refunded.');
 });
 
 // Backs the privacy notice's "It has no login and no account to sign up for."
@@ -78,4 +88,7 @@ test('the contact details and the courts are the founder\'s own', () => {
   const contact = page('/contact/');
   expect(contact.root.querySelector('main a[href="tel:+919737566609"]')).not.toBeNull();
   expect(contact.text).toContain('Monday to Friday, 11 am to 6 pm');
+  for (const path of ['/contact/', '/privacy/', '/terms/']) {
+    expect(page(path).text).toContain('Office 101, Kalp Business Center, Citylight, Surat, Gujarat 395007');
+  }
 });

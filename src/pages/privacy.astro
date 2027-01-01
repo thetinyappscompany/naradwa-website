@@ -1,8 +1,8 @@
 ---
-// Privacy notice: an honest draft for the company's lawyer to finish. Nothing about the company
+// Privacy notice, approved by the founder; no lawyer has read it yet. Nothing about the company
 // is invented: unset details print as bracketed placeholders (data-placeholder), as in the footer.
-// The data-law dates follow docs/facts-sheet.md section H word for word. The draft box shows until
-// site.legalReviewed is true: filling in the blanks does not mean a lawyer has read the words.
+// The data-law dates follow docs/facts-sheet.md section H word for word. The draft box shows while
+// site.legalApproved is false: filling in the blanks does not mean that anyone approved the words.
 import Base from '../components/layout/Base.astro';
 import Closing from '../components/ui/Closing.astro';
 import Note from '../components/ui/Note.astro';
@@ -16,7 +16,7 @@ import { site } from '../site.config';
 
 const PAGE = 'Privacy';
 const PATH = '/privacy/';
-const WRITTEN = new Date('2026-12-30'); // the day these words last changed
+const WRITTEN = new Date('2027-01-01'); // the day these words last changed
 const LAW_SEEN = new Date('2026-12-06');
 const note = (v: string, what: string) => ({ text: shown(v, what), placeholder: isPlaceholder(v) });
 const address = note(site.address, 'address');
@@ -24,7 +24,7 @@ const email = note(site.email, 'email');
 const countingTool = note(site.legal.countingTool, 'counting tool');
 const webHost = note(site.legal.webHost, 'web host');
 const blanks = [address, email, countingTool, webHost].some((n) => n.placeholder);
-const draft = !site.legalReviewed;
+const draft = !site.legalApproved;
 ---
 
 <Base
@@ -40,8 +40,8 @@ const draft = !site.legalReviewed;
       {
         draft && (
           <Fragment slot="after">
-            <Note title="Draft for legal review" tone="yellow" icon="pencil-simple-line">
-              <p>These words are a draft and have not been checked by a lawyer yet.{blanks && ' Details in square brackets are still to be added.'}</p>
+            <Note title="Draft" tone="yellow" icon="pencil-simple-line">
+              <p>These words are a draft.{blanks && ' Details in square brackets are still to be added.'}</p>
             </Note>
           </Fragment>
         )
@@ -99,8 +99,9 @@ const draft = !site.legalReviewed;
         company can hide a chat, which keeps its messages, or erase a hidden chat for good.
       </p>
       <p>
-        How we handle product data for a customer is set out in a separate agreement between that customer and us. This
-        notice covers the website only.
+        How we handle the data of companies that use NaradWa is in the
+        <a href={`${site.companyPages}/privacy`}>Privacy Policy</a> of {site.company}. This notice covers the website
+        only.
       </p>
 
       <h2>India's data protection law</h2>
